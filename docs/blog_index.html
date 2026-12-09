@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en" data-theme="paper">
 <head>
@@ -21,15 +22,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
 <meta name="description" content="All posts on Puyu&#39;s Personal Blog, by category.">
-<link href="/styles.css?v=0ca9502b45" rel="stylesheet">
+<link href="/styles.css?v=2bcbf60168" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="Puyu&#39;s Personal Blog" href="/feed.xml">
 <link rel="alternate" type="application/ld+json" title="Puyu&#39;s Personal Blog — post metadata" href="/posts_metadata.jsonld">
 
 <title>Blog — Puyu&#39;s Personal Blog</title>
 
 </head>
-<body>
-
+<body class="chart-page">
 
   
   
@@ -391,727 +391,181 @@
 
 
 
-<!-- Blog Index Section -->
-<section class="py-10">
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
 
-    <!-- Page heading -->
-    <div class="enter mb-6">
-      <h1 class="text-3xl font-bold tracking-tight">Explore Categories</h1>
-      <div class="flex items-center gap-3 mt-2 flex-wrap">
-        <p class="text-base-content/50 text-sm">Discover articles organised by topics</p>
-        <span class="text-base-content/20">·</span>
-        <span class="text-xs text-base-content/45">5 categories</span>
-        <span class="text-base-content/20">·</span>
-        <span class="text-xs text-base-content/45">9 posts</span>
+
+
+
+<main class="chart" style="--cols: 3; --cols-md: 3">
+
+  <header class="chart-head">
+    <h1>Categories</h1>
+    <p>
+      Every post, one block each, grouped by what it is about.
+      The longer the bar, the more there is to read.
+    </p>
+  </header>
+
+  <ol class="chart-rows">
+    
+    
+    <li class="chart-row" style="--c:var(--cat-zh);--on:var(--cat-zh-on)">
+
+      <a class="chart-label" href="/blog_%E4%B8%AD%E6%96%87.html">
+        <span class="name" lang="zh">中文</span>
         
-        <span class="text-base-content/20">·</span>
-        <span class="text-xs text-base-content/45">latest Sep 2026</span>
-        
-      </div>
-
-      
-      <div class="flex items-center gap-2 mt-4 flex-wrap">
-        <a href="/feed.html" class="btn btn-sm btn-outline btn-primary gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M3 2.5a1 1 0 0 1 1-1A10.5 10.5 0 0 1 14.5 12a1 1 0 1 1-2 0A8.5 8.5 0 0 0 4 3.5a1 1 0 0 1-1-1z"/>
-            <path d="M3 7.25a1 1 0 0 1 1-1A5.75 5.75 0 0 1 9.75 12a1 1 0 1 1-2 0A3.75 3.75 0 0 0 4 8.25a1 1 0 0 1-1-1z"/>
-            <circle cx="4.4" cy="11.6" r="1.6"/>
-          </svg>
-          Subscribe via RSS
-        </a>
-        <a href="/posts_metadata.jsonld" class="btn btn-sm btn-ghost text-base-content/50 hover:text-primary font-mono text-xs">
-          JSON-LD
-        </a>
-      </div>
-    </div>
-
-    <!-- Tab switcher -->
-    <div class="enter flex gap-1 mb-8 bg-base-200 rounded-xl p-1 w-fit" style="--i: 1" role="tablist" aria-label="Browse posts">
-      <button id="tab-categories" onclick="switchTab('categories')"
-        role="tab" aria-selected="true" aria-controls="panel-categories"
-        class="tab-btn px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-base-100 shadow-sm text-base-content">
-        Categories
-      </button>
-      <button id="tab-allposts" onclick="switchTab('allposts')"
-        role="tab" aria-selected="false" aria-controls="panel-allposts"
-        class="tab-btn px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-base-content/50 hover:text-base-content">
-        All Posts <span class="ml-1.5 text-xs font-normal text-base-content/40">9</span>
-      </button>
-    </div>
-
-
-    <!-- Tab: Categories — 2-col grid on desktop -->
-    <div id="panel-categories" role="tabpanel" aria-labelledby="tab-categories"
-         class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      
-      <a href="/blog_Blog.html" style="--i: 2"
-        class="enter flex flex-col bg-base-100 rounded-xl shadow-sm overflow-hidden border border-base-300 hover:border-base-content/25 hover:shadow-md transition-all duration-200 group">
-
-        <div class="px-6 pt-6 pb-4 flex-1">
-          <!-- Header: name + count -->
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <h3 class="text-xl font-bold text-base-content group-hover:text-primary transition-colors leading-tight">Blog</h3>
-            <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-base-200 text-base-content/60 mt-0.5">
-              2 posts
-            </span>
-          </div>
-
-          <!-- Latest post -->
-          <div class="mb-4">
-            <p class="text-xs font-bold uppercase tracking-widest text-base-content/35 mb-1.5">Latest post</p>
-            <p class="text-sm font-medium text-base-content leading-snug line-clamp-2">I bought a Windows Phone in 2026</p>
-          </div>
-
-          <!-- Tags (the category's tag list repeats per post, so de-duplicate) -->
-          <div class="flex items-center gap-1.5 flex-wrap">
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">WindowsPhone</span>
-              
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">RandomThoughts</span>
-              
-            
-          </div>
-        </div>
-
-        <!-- Card footer -->
-        <div class="px-6 py-3 bg-base-200/50 border-t border-base-200 flex items-center justify-between mt-auto">
-          <span class="text-xs text-base-content/45">Updated Sep 17, 2026</span>
-          <span class="text-xs font-semibold text-base-content/35 group-hover:text-primary transition-colors flex items-center gap-1">
-            Browse all
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </span>
-        </div>
-
+        <span class="count">3 posts · 2017–2024 <span aria-hidden="true">→</span></span>
       </a>
-      
-      <a href="/blog_Recipe.html" style="--i: 3"
-        class="enter flex flex-col bg-base-100 rounded-xl shadow-sm overflow-hidden border border-base-300 hover:border-base-content/25 hover:shadow-md transition-all duration-200 group">
 
-        <div class="px-6 pt-6 pb-4 flex-1">
-          <!-- Header: name + count -->
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <h3 class="text-xl font-bold text-base-content group-hover:text-primary transition-colors leading-tight">Recipe</h3>
-            <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-base-200 text-base-content/60 mt-0.5">
-              1 post
-            </span>
-          </div>
-
-          <!-- Latest post -->
-          <div class="mb-4">
-            <p class="text-xs font-bold uppercase tracking-widest text-base-content/35 mb-1.5">Latest post</p>
-            <p class="text-sm font-medium text-base-content leading-snug line-clamp-2">Garlic Butter Prawns</p>
-          </div>
-
-          <!-- Tags (the category's tag list repeats per post, so de-duplicate) -->
-          <div class="flex items-center gap-1.5 flex-wrap">
+      <ul class="chart-bar" aria-label="Posts in 中文">
+        
+        <li>
+          <a class="chart-block" href="/post/20241125.html">
+            <time datetime="2024-11-25T12:00:00+00:00">Nov 2024</time>
+            <span class="t" lang="zh">悼念贾舜尧</span>
+            <span class="s" lang="zh">贾舜尧，一个才华横溢的年轻人，不幸离世。</span>
             
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">Prawn</span>
-              
+          </a>
+        </li>
+        
+        <li>
+          <a class="chart-block" href="/post/LifeWriting.html">
+            <time datetime="2020-09-10T12:00:00+00:00">Sep 2020</time>
+            <span class="t">LifeWriting 课程小结</span>
+            <span class="s">Life Writing课程小结</span>
             
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">Butter</span>
-              
+          </a>
+        </li>
+        
+        <li>
+          <a class="chart-block" href="/post/2017.html">
+            <time datetime="2017-01-01T12:00:00+00:00">Jan 2017</time>
+            <span class="t" lang="zh">看勳伯格的和聲學</span>
+            <span class="s" lang="zh">這些天我一直在看SCHOENBERG的書</span>
             
-          </div>
-        </div>
+          </a>
+        </li>
+        
+      </ul>
 
-        <!-- Card footer -->
-        <div class="px-6 py-3 bg-base-200/50 border-t border-base-200 flex items-center justify-between mt-auto">
-          <span class="text-xs text-base-content/45">Updated Aug 22, 2026</span>
-          <span class="text-xs font-semibold text-base-content/35 group-hover:text-primary transition-colors flex items-center gap-1">
-            Browse all
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </span>
-        </div>
+    </li>
+    
+    
+    <li class="chart-row" style="--c:var(--cat-blog);--on:var(--cat-blog-on)">
 
+      <a class="chart-label" href="/blog_Blog.html">
+        <span class="name">Blog</span>
+        
+        <span class="count">2 posts · 2024–2026 <span aria-hidden="true">→</span></span>
       </a>
-      
-      <a href="/blog_Story.html" style="--i: 4"
-        class="enter flex flex-col bg-base-100 rounded-xl shadow-sm overflow-hidden border border-base-300 hover:border-base-content/25 hover:shadow-md transition-all duration-200 group">
 
-        <div class="px-6 pt-6 pb-4 flex-1">
-          <!-- Header: name + count -->
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <h3 class="text-xl font-bold text-base-content group-hover:text-primary transition-colors leading-tight">Story</h3>
-            <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-base-200 text-base-content/60 mt-0.5">
-              1 post
-            </span>
-          </div>
-
-          <!-- Latest post -->
-          <div class="mb-4">
-            <p class="text-xs font-bold uppercase tracking-widest text-base-content/35 mb-1.5">Latest post</p>
-            <p class="text-sm font-medium text-base-content leading-snug line-clamp-2">Silver Age</p>
-          </div>
-
-          <!-- Tags (the category's tag list repeats per post, so de-duplicate) -->
-          <div class="flex items-center gap-1.5 flex-wrap">
+      <ul class="chart-bar" aria-label="Posts in Blog">
+        
+        <li>
+          <a class="chart-block" href="/post/20260917-DailyPost.html">
+            <time datetime="2026-09-17T00:00:00+01:00">Sep 2026</time>
+            <span class="t">I bought a Windows Phone in 2026</span>
+            <span class="s">I bought a Windows Phone in 2026. Am I being nostalgic? Maybe.</span>
+            <span class="sticker">Latest</span>
+          </a>
+        </li>
+        
+        <li>
+          <a class="chart-block" href="/post/20240724.html">
+            <time datetime="2024-07-24T12:00:00+00:00">Jul 2024</time>
+            <span class="t">Note for 24-07-24</span>
+            <span class="s">Note for 24-07-24 updates</span>
             
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">Story</span>
-              
-            
-          </div>
-        </div>
+          </a>
+        </li>
+        
+      </ul>
 
-        <!-- Card footer -->
-        <div class="px-6 py-3 bg-base-200/50 border-t border-base-200 flex items-center justify-between mt-auto">
-          <span class="text-xs text-base-content/45">Updated Jul 17, 2026</span>
-          <span class="text-xs font-semibold text-base-content/35 group-hover:text-primary transition-colors flex items-center gap-1">
-            Browse all
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </span>
-        </div>
+    </li>
+    
+    
+    <li class="chart-row" style="--c:var(--cat-notes);--on:var(--cat-notes-on)">
 
+      <a class="chart-label" href="/blog_Notes.html">
+        <span class="name">Notes</span>
+        
+        <span class="count">2 posts · 2024 <span aria-hidden="true">→</span></span>
       </a>
-      
-      <a href="/blog_%E4%B8%AD%E6%96%87.html" style="--i: 5"
-        class="enter flex flex-col bg-base-100 rounded-xl shadow-sm overflow-hidden border border-base-300 hover:border-base-content/25 hover:shadow-md transition-all duration-200 group">
 
-        <div class="px-6 pt-6 pb-4 flex-1">
-          <!-- Header: name + count -->
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <h3 class="text-xl font-bold text-base-content group-hover:text-primary transition-colors leading-tight">中文</h3>
-            <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-base-200 text-base-content/60 mt-0.5">
-              3 posts
-            </span>
-          </div>
+      <ul class="chart-bar" aria-label="Posts in Notes">
+        
+        <li>
+          <a class="chart-block" href="/post/20240720_Chinese_Coinage.html">
+            <time datetime="2024-07-20T12:00:00+00:00">Jul 2024</time>
+            <span class="t">Chinese Coinage</span>
+            <span class="s">A note on reading a book about Chinese Coinage</span>
+            
+          </a>
+        </li>
+        
+        <li>
+          <a class="chart-block" href="/post/reading202407.html">
+            <time datetime="2024-07-20T12:00:00+00:00">Jul 2024</time>
+            <span class="t">Reading</span>
+            <span class="s">Reading notes on Mencius, 梁惠王上 (King Hui of Liang), in Chinese with an English translation.</span>
+            
+          </a>
+        </li>
+        
+      </ul>
 
-          <!-- Latest post -->
-          <div class="mb-4">
-            <p class="text-xs font-bold uppercase tracking-widest text-base-content/35 mb-1.5">Latest post</p>
-            <p class="text-sm font-medium text-base-content leading-snug line-clamp-2">悼念贾舜尧</p>
-          </div>
+    </li>
+    
+    
+    <li class="chart-row" style="--c:var(--cat-recipe);--on:var(--cat-recipe-on)">
 
-          <!-- Tags (the category's tag list repeats per post, so de-duplicate) -->
-          <div class="flex items-center gap-1.5 flex-wrap">
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">悼念</span>
-              
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">哲学</span>
-              
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">LifeWriting</span>
-              
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/35">···</span>
-              
-            
-              
-            
-          </div>
-        </div>
-
-        <!-- Card footer -->
-        <div class="px-6 py-3 bg-base-200/50 border-t border-base-200 flex items-center justify-between mt-auto">
-          <span class="text-xs text-base-content/45">Updated Nov 25, 2024</span>
-          <span class="text-xs font-semibold text-base-content/35 group-hover:text-primary transition-colors flex items-center gap-1">
-            Browse all
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </span>
-        </div>
-
+      <a class="chart-label" href="/blog_Recipe.html">
+        <span class="name">Recipe</span>
+        
+        <span class="count">1 post · 2026 <span aria-hidden="true">→</span></span>
       </a>
-      
-      <a href="/blog_Notes.html" style="--i: 6"
-        class="enter flex flex-col bg-base-100 rounded-xl shadow-sm overflow-hidden border border-base-300 hover:border-base-content/25 hover:shadow-md transition-all duration-200 group">
 
-        <div class="px-6 pt-6 pb-4 flex-1">
-          <!-- Header: name + count -->
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <h3 class="text-xl font-bold text-base-content group-hover:text-primary transition-colors leading-tight">Notes</h3>
-            <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-base-200 text-base-content/60 mt-0.5">
-              2 posts
-            </span>
-          </div>
-
-          <!-- Latest post -->
-          <div class="mb-4">
-            <p class="text-xs font-bold uppercase tracking-widest text-base-content/35 mb-1.5">Latest post</p>
-            <p class="text-sm font-medium text-base-content leading-snug line-clamp-2">Chinese Coinage</p>
-          </div>
-
-          <!-- Tags (the category's tag list repeats per post, so de-duplicate) -->
-          <div class="flex items-center gap-1.5 flex-wrap">
+      <ul class="chart-bar" aria-label="Posts in Recipe">
+        
+        <li>
+          <a class="chart-block" href="/post/20260822-GarlicButterPrawns.html">
+            <time datetime="2026-08-22T00:00:00+01:00">Aug 2026</time>
+            <span class="t">Garlic Butter Prawns</span>
+            <span class="s">I cooked this at a friend&#39;s place. According to myself and my friend, it was good.</span>
             
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">Chinese</span>
-              
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">Coinage</span>
-              
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">Reading</span>
-              
-            
-          </div>
-        </div>
+          </a>
+        </li>
+        
+      </ul>
 
-        <!-- Card footer -->
-        <div class="px-6 py-3 bg-base-200/50 border-t border-base-200 flex items-center justify-between mt-auto">
-          <span class="text-xs text-base-content/45">Updated Jul 20, 2024</span>
-          <span class="text-xs font-semibold text-base-content/35 group-hover:text-primary transition-colors flex items-center gap-1">
-            Browse all
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </span>
-        </div>
+    </li>
+    
+    
+    <li class="chart-row" style="--c:var(--cat-story);--on:var(--cat-story-on)">
 
+      <a class="chart-label" href="/blog_Story.html">
+        <span class="name">Story</span>
+        
+        <span class="count">1 post · 2026 <span aria-hidden="true">→</span></span>
       </a>
-      
-    </div>
 
-    <!-- Tab: All Posts -->
-    <div id="panel-allposts" role="tabpanel" aria-labelledby="tab-allposts" class="hidden">
-
-      
-      <!-- Filter -->
-      <div class="flex items-center gap-3 mb-5 flex-wrap">
-        <input id="post-filter" type="search" autocomplete="off"
-               placeholder="Filter by title, summary, category or tag…"
-               aria-label="Filter posts"
-               class="input input-sm w-full max-w-sm">
-        <span id="filter-count" class="text-xs text-base-content/45"></span>
-      </div>
-      
-
-      <div class="space-y-3 mb-5">
+      <ul class="chart-bar" aria-label="Posts in Story">
         
-        <a href="/post/20260917-DailyPost.html" style="--i: 0"
-          data-search="i bought a windows phone in 2026 i bought a windows phone in 2026. am i being nostalgic? maybe. blog windowsphone"
-          class="enter post-item flex flex-col bg-base-100 rounded-xl border border-base-300 px-5 py-4 shadow-sm hover:border-base-content/20 hover:shadow-md transition-all duration-200 group">
-
-          <!-- Meta row -->
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <time class="text-xs text-base-content/45 tabular-nums">17 Sep 2026</time>
-            <span class="text-base-content/20">·</span>
-            <span class="text-xs font-medium text-base-content/55">Blog</span>
+        <li>
+          <a class="chart-block" href="/post/silver_age.html">
+            <time datetime="2026-07-17T12:00:00+00:00">Jul 2026</time>
+            <span class="t">Silver Age</span>
+            <span class="s">A short story about a deduplication officer in a world where reality can duplicate, exploring themes of memory, choice, and the nature of reality.</span>
             
-            <span class="text-base-content/20">·</span>
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">WindowsPhone</span>
-              
-            
-            
-          </div>
-
-          <h3 class="text-sm font-semibold text-base-content group-hover:text-primary transition-colors leading-snug mb-1">
-            I bought a Windows Phone in 2026
-          </h3>
-
-          
-          <p class="text-xs text-base-content/55 leading-relaxed line-clamp-2">I bought a Windows Phone in 2026. Am I being nostalgic? Maybe.</p>
-          
-
-        </a>
+          </a>
+        </li>
         
-        <a href="/post/20260822-GarlicButterPrawns.html" style="--i: 1"
-          data-search="garlic butter prawns i cooked this at a friend&#39;s place. according to myself and my friend, it was good. recipe prawn butter"
-          class="enter post-item flex flex-col bg-base-100 rounded-xl border border-base-300 px-5 py-4 shadow-sm hover:border-base-content/20 hover:shadow-md transition-all duration-200 group">
+      </ul>
 
-          <!-- Meta row -->
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <time class="text-xs text-base-content/45 tabular-nums">22 Aug 2026</time>
-            <span class="text-base-content/20">·</span>
-            <span class="text-xs font-medium text-base-content/55">Recipe</span>
-            
-            <span class="text-base-content/20">·</span>
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">Prawn</span>
-              
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">Butter</span>
-              
-            
-            
-          </div>
+    </li>
+    
+  </ol>
 
-          <h3 class="text-sm font-semibold text-base-content group-hover:text-primary transition-colors leading-snug mb-1">
-            Garlic Butter Prawns
-          </h3>
-
-          
-          <p class="text-xs text-base-content/55 leading-relaxed line-clamp-2">I cooked this at a friend&#39;s place. According to myself and my friend, it was good.</p>
-          
-
-        </a>
-        
-        <a href="/post/silver_age.html" style="--i: 2"
-          data-search="silver age a short story about a deduplication officer in a world where reality can duplicate, exploring themes of memory, choice, and the nature of reality. story story"
-          class="enter post-item flex flex-col bg-base-100 rounded-xl border border-base-300 px-5 py-4 shadow-sm hover:border-base-content/20 hover:shadow-md transition-all duration-200 group">
-
-          <!-- Meta row -->
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <time class="text-xs text-base-content/45 tabular-nums">17 Jul 2026</time>
-            <span class="text-base-content/20">·</span>
-            <span class="text-xs font-medium text-base-content/55">Story</span>
-            
-            <span class="text-base-content/20">·</span>
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">Story</span>
-              
-            
-            
-          </div>
-
-          <h3 class="text-sm font-semibold text-base-content group-hover:text-primary transition-colors leading-snug mb-1">
-            Silver Age
-          </h3>
-
-          
-          <p class="text-xs text-base-content/55 leading-relaxed line-clamp-2">A short story about a deduplication officer in a world where reality can duplicate, exploring themes of memory, choice, and the nature of reality.</p>
-          
-
-        </a>
-        
-        <a href="/post/20241125.html" style="--i: 3"
-          data-search="悼念贾舜尧 贾舜尧，一个才华横溢的年轻人，不幸离世。 中文 悼念 哲学"
-          class="enter post-item flex flex-col bg-base-100 rounded-xl border border-base-300 px-5 py-4 shadow-sm hover:border-base-content/20 hover:shadow-md transition-all duration-200 group">
-
-          <!-- Meta row -->
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <time class="text-xs text-base-content/45 tabular-nums">25 Nov 2024</time>
-            <span class="text-base-content/20">·</span>
-            <span class="text-xs font-medium text-base-content/55">中文</span>
-            
-            <span class="text-base-content/20">·</span>
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">悼念</span>
-              
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">哲学</span>
-              
-            
-            
-          </div>
-
-          <h3 class="text-sm font-semibold text-base-content group-hover:text-primary transition-colors leading-snug mb-1">
-            悼念贾舜尧
-          </h3>
-
-          
-          <p class="text-xs text-base-content/55 leading-relaxed line-clamp-2">贾舜尧，一个才华横溢的年轻人，不幸离世。</p>
-          
-
-        </a>
-        
-        <a href="/post/20240724.html" style="--i: 4"
-          data-search="note for 24-07-24 note for 24-07-24 updates blog randomthoughts"
-          class="enter post-item flex flex-col bg-base-100 rounded-xl border border-base-300 px-5 py-4 shadow-sm hover:border-base-content/20 hover:shadow-md transition-all duration-200 group">
-
-          <!-- Meta row -->
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <time class="text-xs text-base-content/45 tabular-nums">24 Jul 2024</time>
-            <span class="text-base-content/20">·</span>
-            <span class="text-xs font-medium text-base-content/55">Blog</span>
-            
-            <span class="text-base-content/20">·</span>
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">RandomThoughts</span>
-              
-            
-            
-          </div>
-
-          <h3 class="text-sm font-semibold text-base-content group-hover:text-primary transition-colors leading-snug mb-1">
-            Note for 24-07-24
-          </h3>
-
-          
-          <p class="text-xs text-base-content/55 leading-relaxed line-clamp-2">Note for 24-07-24 updates</p>
-          
-
-        </a>
-        
-        <a href="/post/20240720_Chinese_Coinage.html" style="--i: 5"
-          data-search="chinese coinage a note on reading a book about chinese coinage notes chinese coinage"
-          class="enter post-item flex flex-col bg-base-100 rounded-xl border border-base-300 px-5 py-4 shadow-sm hover:border-base-content/20 hover:shadow-md transition-all duration-200 group">
-
-          <!-- Meta row -->
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <time class="text-xs text-base-content/45 tabular-nums">20 Jul 2024</time>
-            <span class="text-base-content/20">·</span>
-            <span class="text-xs font-medium text-base-content/55">Notes</span>
-            
-            <span class="text-base-content/20">·</span>
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">Chinese</span>
-              
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">Coinage</span>
-              
-            
-            
-          </div>
-
-          <h3 class="text-sm font-semibold text-base-content group-hover:text-primary transition-colors leading-snug mb-1">
-            Chinese Coinage
-          </h3>
-
-          
-          <p class="text-xs text-base-content/55 leading-relaxed line-clamp-2">A note on reading a book about Chinese Coinage</p>
-          
-
-        </a>
-        
-        <a href="/post/reading202407.html" style="--i: 6"
-          data-search="reading reading notes on mencius, 梁惠王上 (king hui of liang), in chinese with an english translation. notes reading"
-          class="enter post-item flex flex-col bg-base-100 rounded-xl border border-base-300 px-5 py-4 shadow-sm hover:border-base-content/20 hover:shadow-md transition-all duration-200 group">
-
-          <!-- Meta row -->
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <time class="text-xs text-base-content/45 tabular-nums">20 Jul 2024</time>
-            <span class="text-base-content/20">·</span>
-            <span class="text-xs font-medium text-base-content/55">Notes</span>
-            
-            <span class="text-base-content/20">·</span>
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">Reading</span>
-              
-            
-            
-          </div>
-
-          <h3 class="text-sm font-semibold text-base-content group-hover:text-primary transition-colors leading-snug mb-1">
-            Reading
-          </h3>
-
-          
-          <p class="text-xs text-base-content/55 leading-relaxed line-clamp-2">Reading notes on Mencius, 梁惠王上 (King Hui of Liang), in Chinese with an English translation.</p>
-          
-
-        </a>
-        
-        <a href="/post/LifeWriting.html" style="--i: 7"
-          data-search="lifewriting 课程小结 life writing课程小结 中文 lifewriting"
-          class="enter post-item flex flex-col bg-base-100 rounded-xl border border-base-300 px-5 py-4 shadow-sm hover:border-base-content/20 hover:shadow-md transition-all duration-200 group">
-
-          <!-- Meta row -->
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <time class="text-xs text-base-content/45 tabular-nums">10 Sep 2020</time>
-            <span class="text-base-content/20">·</span>
-            <span class="text-xs font-medium text-base-content/55">中文</span>
-            
-            <span class="text-base-content/20">·</span>
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">LifeWriting</span>
-              
-            
-            
-          </div>
-
-          <h3 class="text-sm font-semibold text-base-content group-hover:text-primary transition-colors leading-snug mb-1">
-            LifeWriting 课程小结
-          </h3>
-
-          
-          <p class="text-xs text-base-content/55 leading-relaxed line-clamp-2">Life Writing课程小结</p>
-          
-
-        </a>
-        
-        <a href="/post/2017.html" style="--i: 8"
-          data-search="看勳伯格的和聲學 這些天我一直在看schoenberg的書 中文 music schoenberg"
-          class="enter post-item flex flex-col bg-base-100 rounded-xl border border-base-300 px-5 py-4 shadow-sm hover:border-base-content/20 hover:shadow-md transition-all duration-200 group">
-
-          <!-- Meta row -->
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <time class="text-xs text-base-content/45 tabular-nums">01 Jan 2017</time>
-            <span class="text-base-content/20">·</span>
-            <span class="text-xs font-medium text-base-content/55">中文</span>
-            
-            <span class="text-base-content/20">·</span>
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">Music</span>
-              
-            
-              
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">Schoenberg</span>
-              
-            
-            
-          </div>
-
-          <h3 class="text-sm font-semibold text-base-content group-hover:text-primary transition-colors leading-snug mb-1">
-            看勳伯格的和聲學
-          </h3>
-
-          
-          <p class="text-xs text-base-content/55 leading-relaxed line-clamp-2">這些天我一直在看SCHOENBERG的書</p>
-          
-
-        </a>
-        
-      </div>
-
-      <!-- Shown only when the filter matches nothing -->
-      <p id="no-results" class="hidden text-sm text-base-content/50 py-6">
-        Nothing matches that. <button onclick="clearFilter()" class="link link-primary">Clear the filter</button>
-      </p>
-
-      <!-- Pagination -->
-      <div id="pagination" class="flex items-center justify-center gap-2">
-        <button id="btn-prev" onclick="changePage(-1)" aria-label="Previous page" class="btn btn-sm btn-ghost border border-base-300">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-          </svg>
-        </button>
-        <div id="page-numbers" class="flex gap-1"></div>
-        <button id="btn-next" onclick="changePage(1)" aria-label="Next page" class="btn btn-sm btn-ghost border border-base-300">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-          </svg>
-        </button>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<script>
-  const POSTS_PER_PAGE = 10;
-
-  const allItems = Array.from(document.querySelectorAll('.post-item'));
-  let matching = allItems.slice();   // items passing the current filter
-  let currentPage = 0;
-
-  function totalPages() {
-    return Math.max(1, Math.ceil(matching.length / POSTS_PER_PAGE));
-  }
-
-  function renderPage(page) {
-    currentPage = Math.min(Math.max(page, 0), totalPages() - 1);
-
-    // Filtered-out items stay hidden; the rest show only on the current page
-    allItems.forEach(el => el.classList.add('hidden'));
-    matching
-      .slice(currentPage * POSTS_PER_PAGE, (currentPage + 1) * POSTS_PER_PAGE)
-      .forEach(el => el.classList.remove('hidden'));
-
-    // (With no posts at all, the "No posts yet" line already says so.)
-    document.getElementById('no-results').classList.toggle('hidden', matching.length > 0 || allItems.length === 0);
-
-    // A single page of results needs no pager at all
-    const pager = document.getElementById('pagination');
-    pager.classList.toggle('hidden', totalPages() < 2);
-    document.getElementById('btn-prev').disabled = currentPage === 0;
-    document.getElementById('btn-next').disabled = currentPage >= totalPages() - 1;
-
-    const container = document.getElementById('page-numbers');
-    container.innerHTML = '';
-    for (let i = 0; i < totalPages(); i++) {
-      const btn = document.createElement('button');
-      btn.textContent = i + 1;
-      btn.setAttribute('aria-label', 'Page ' + (i + 1));
-      if (i === currentPage) btn.setAttribute('aria-current', 'page');
-      btn.className = 'btn btn-sm border ' + (i === currentPage
-        ? 'btn-primary border-primary'
-        : 'btn-ghost border-base-300');
-      btn.onclick = () => renderPage(i);
-      container.appendChild(btn);
-    }
-  }
-
-  // The prev/next buttons call this; it was missing from the original.
-  function changePage(delta) {
-    renderPage(currentPage + delta);
-  }
-
-  function applyFilter(query) {
-    const needle = query.trim().toLowerCase();
-    matching = needle
-      ? allItems.filter(el => el.dataset.search.includes(needle))
-      : allItems.slice();
-
-    const label = document.getElementById('filter-count');
-    if (label) {
-      label.textContent = needle
-        ? matching.length + ' of ' + allItems.length + ' posts'
-        : '';
-    }
-    renderPage(0);
-  }
-
-  function clearFilter() {
-    const input = document.getElementById('post-filter');
-    if (input) { input.value = ''; input.focus(); }
-    applyFilter('');
-  }
-
-  function switchTab(tab, updateHash = true) {
-    const isCategories = tab === 'categories';
-    document.getElementById('panel-categories').classList.toggle('hidden', !isCategories);
-    document.getElementById('panel-allposts').classList.toggle('hidden', isCategories);
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      const active = btn.id === 'tab-' + tab;
-      btn.classList.toggle('bg-base-100', active);
-      btn.classList.toggle('shadow-sm', active);
-      btn.classList.toggle('text-base-content', active);
-      btn.classList.toggle('text-base-content/50', !active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-      btn.tabIndex = active ? 0 : -1;   // Tab reaches the open tab only; arrows move between them
-    });
-
-    // Keep the open tab in the URL, so it survives a reload and can be linked
-    if (updateHash) {
-      history.replaceState(null, '', isCategories ? location.pathname : '#all');
-    }
-    if (!isCategories) renderPage(currentPage);
-  }
-
-  // Arrow keys move between the two tabs, as the ARIA tabs pattern expects
-  document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    const next = e.target.id === 'tab-categories' ? 'allposts' : 'categories';
-    switchTab(next);
-    document.getElementById('tab-' + next).focus();
-  });
-
-  const filterInput = document.getElementById('post-filter');
-  if (filterInput) {
-    filterInput.addEventListener('input', e => applyFilter(e.target.value));
-  }
-
-  // Open on the tab named by the URL (#all), otherwise on Categories
-  switchTab(location.hash === '#all' ? 'allposts' : 'categories', false);
-</script>
-  <!-- <div class="divider"></div> -->
+</main>
 
   
 

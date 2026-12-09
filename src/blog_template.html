@@ -1,6 +1,15 @@
-{# Blog index (docs/blog_index.html).
+{# Blog index (docs/blog_index.html): the categories, as a bar chart
+   made of the posts themselves.
    Context: title, phrases, categories, posts (newest first).
-   Note: `meta_data` is NOT passed to this template. #}
+   Note: `meta_data` is NOT passed to this template.
+
+   One row per category, biggest first. The row's bar is built from its
+   posts: one block per post, in the category's colour (cat_style in
+   macros.html), with its title and summary, and a link to it. Blocks
+   line up in columns, so the bars read as a chart: the longest is
+   where most of the writing is, and every post is right there.
+   Styles: .chart-* in styles.css. #}
+{% import 'macros.html' as m %}
 <!DOCTYPE html>
 <html lang="en" data-theme="paper">
 <head>
@@ -15,311 +24,61 @@
 <title>Blog — {{ title | e }}</title>
 
 </head>
-<body>
-
+<body class="chart-page">
 
   {% set nav_active = 'blog' %}
   {% include 'header.html' %}
 
-{# oxie builds `categories` by iterating a Python set, so its order changes
-   between builds. Sort it here: most recently updated first, and the built
-   file stops churning between runs. #}
-{% set ordered_categories = categories | sort(attribute='last_post.date', reverse=true) %}
+{# Biggest category first; among equals, the most recently updated.
+   (Jinja's sort is stable, so sort by date, then by count.) #}
+{% set rows = categories | sort(attribute='last_post.date', reverse=true) | sort(attribute='count', reverse=true) %}
+{% set most = rows[0].count if rows else 1 %}
+{# Columns: the biggest category's count, up to 4 on a wide screen;
+   a bigger category wraps onto more lines. #}
+{% set cols = [[most, 4] | min, 2] | max %}
+{% set latest = posts[0] if posts else none %}
 
-<!-- Blog Index Section -->
-<section class="py-10">
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+<main class="chart" style="--cols: {{ cols }}; --cols-md: {{ [cols, 3] | min }}">
 
-    <!-- Page heading -->
-    <div class="enter mb-6">
-      <h1 class="text-3xl font-bold tracking-tight">Explore Categories</h1>
-      <div class="flex items-center gap-3 mt-2 flex-wrap">
-        <p class="text-base-content/50 text-sm">Discover articles organised by topics</p>
-        <span class="text-base-content/20">·</span>
-        <span class="text-xs text-base-content/45">{{ categories | length }} categories</span>
-        <span class="text-base-content/20">·</span>
-        <span class="text-xs text-base-content/45">{{ posts | length }} posts</span>
-        {% if posts %}
-        <span class="text-base-content/20">·</span>
-        <span class="text-xs text-base-content/45">latest {{ posts[0].date.strftime("%b %Y") }}</span>
-        {% endif %}
-      </div>
+  <header class="chart-head">
+    <h1>Categories</h1>
+    <p>
+      Every post, one block each, grouped by what it is about.
+      The longer the bar, the more there is to read.
+    </p>
+  </header>
 
-      {# Spelled out here rather than left to <head> autodiscovery, because
-         this is the page someone is on when they decide to follow the blog.
-         /feed.html is the readable subscribe page; it hands over the feed
-         address and links the raw XML. #}
-      <div class="flex items-center gap-2 mt-4 flex-wrap">
-        <a href="/feed.html" class="btn btn-sm btn-outline btn-primary gap-2">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M3 2.5a1 1 0 0 1 1-1A10.5 10.5 0 0 1 14.5 12a1 1 0 1 1-2 0A8.5 8.5 0 0 0 4 3.5a1 1 0 0 1-1-1z"/>
-            <path d="M3 7.25a1 1 0 0 1 1-1A5.75 5.75 0 0 1 9.75 12a1 1 0 1 1-2 0A3.75 3.75 0 0 0 4 8.25a1 1 0 0 1-1-1z"/>
-            <circle cx="4.4" cy="11.6" r="1.6"/>
-          </svg>
-          Subscribe via RSS
-        </a>
-        <a href="/posts_metadata.jsonld" class="btn btn-sm btn-ghost text-base-content/50 hover:text-primary font-mono text-xs">
-          JSON-LD
-        </a>
-      </div>
-    </div>
+  <ol class="chart-rows">
+    {% for category in rows %}
+    {% set cat_href = '/' ~ (category.link | urlencode) %}
+    <li class="chart-row" style="{{ m.cat_style(category.category) }}">
 
-    <!-- Tab switcher -->
-    <div class="enter flex gap-1 mb-8 bg-base-200 rounded-xl p-1 w-fit" style="--i: 1" role="tablist" aria-label="Browse posts">
-      <button id="tab-categories" onclick="switchTab('categories')"
-        role="tab" aria-selected="true" aria-controls="panel-categories"
-        class="tab-btn px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-base-100 shadow-sm text-base-content">
-        Categories
-      </button>
-      <button id="tab-allposts" onclick="switchTab('allposts')"
-        role="tab" aria-selected="false" aria-controls="panel-allposts"
-        class="tab-btn px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-base-content/50 hover:text-base-content">
-        All Posts <span class="ml-1.5 text-xs font-normal text-base-content/40">{{ posts | length }}</span>
-      </button>
-    </div>
-
-
-    <!-- Tab: Categories — 2-col grid on desktop -->
-    <div id="panel-categories" role="tabpanel" aria-labelledby="tab-categories"
-         class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      {% for category in ordered_categories %}
-      <a href="/{{ category.link | urlencode }}" style="--i: {{ [loop.index0 + 2, 10] | min }}"
-        class="enter flex flex-col bg-base-100 rounded-xl shadow-sm overflow-hidden border border-base-300 hover:border-base-content/25 hover:shadow-md transition-all duration-200 group">
-
-        <div class="px-6 pt-6 pb-4 flex-1">
-          <!-- Header: name + count -->
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <h3 class="text-xl font-bold text-base-content group-hover:text-primary transition-colors leading-tight">{{ category.category | e }}</h3>
-            <span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-base-200 text-base-content/60 mt-0.5">
-              {{ category.count }} post{{ 's' if category.count != 1 }}
-            </span>
-          </div>
-
-          <!-- Latest post -->
-          <div class="mb-4">
-            <p class="text-xs font-bold uppercase tracking-widest text-base-content/35 mb-1.5">Latest post</p>
-            <p class="text-sm font-medium text-base-content leading-snug line-clamp-2">{{ category.last_post.title | e }}</p>
-          </div>
-
-          <!-- Tags (the category's tag list repeats per post, so de-duplicate) -->
-          <div class="flex items-center gap-1.5 flex-wrap">
-            {% for tag in category.tags | unique %}
-              {% if loop.index <= 3 %}
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/65">{{ tag | e }}</span>
-              {% elif loop.index == 4 %}
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/35">···</span>
-              {% endif %}
-            {% endfor %}
-          </div>
-        </div>
-
-        <!-- Card footer -->
-        <div class="px-6 py-3 bg-base-200/50 border-t border-base-200 flex items-center justify-between mt-auto">
-          <span class="text-xs text-base-content/45">Updated {{ category.last_post.date.strftime("%b %d, %Y") }}</span>
-          <span class="text-xs font-semibold text-base-content/35 group-hover:text-primary transition-colors flex items-center gap-1">
-            Browse all
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </span>
-        </div>
-
+      <a class="chart-label" href="{{ cat_href }}">
+        <span class="name"{{ m.zh_lang(category.category) }}>{{ category.category | e }}</span>
+        {% set y0 = category.posts[-1].date.year %}{% set y1 = category.posts[0].date.year %}
+        <span class="count">{{ category.count }} post{{ 's' if category.count != 1 }} · {{ y0 }}{% if y1 != y0 %}–{{ y1 }}{% endif %} <span aria-hidden="true">→</span></span>
       </a>
-      {% else %}
-      <p class="text-base-content/50 text-sm">
-        No categories yet — they come from the <code>Category:</code> line in each post's frontmatter.
-      </p>
-      {% endfor %}
-    </div>
 
-    <!-- Tab: All Posts -->
-    <div id="panel-allposts" role="tabpanel" aria-labelledby="tab-allposts" class="hidden">
-
-      {% if posts %}
-      <!-- Filter -->
-      <div class="flex items-center gap-3 mb-5 flex-wrap">
-        <input id="post-filter" type="search" autocomplete="off"
-               placeholder="Filter by title, summary, category or tag…"
-               aria-label="Filter posts"
-               class="input input-sm w-full max-w-sm">
-        <span id="filter-count" class="text-xs text-base-content/45"></span>
-      </div>
-      {% endif %}
-
-      <div class="space-y-3 mb-5">
-        {% for post in posts %}
-        <a href="{{ post.link | urlencode }}" style="--i: {{ loop.index0 % 10 }}"
-          data-search="{{ (post.title ~ ' ' ~ (post.summary or '') ~ ' ' ~ (post.category or '') ~ ' ' ~ (post.tags | join(' '))) | lower | e }}"
-          class="enter post-item flex flex-col bg-base-100 rounded-xl border border-base-300 px-5 py-4 shadow-sm hover:border-base-content/20 hover:shadow-md transition-all duration-200 group">
-
-          <!-- Meta row -->
-          <div class="flex items-center gap-2 mb-2 flex-wrap">
-            <time class="text-xs text-base-content/45 tabular-nums">{{ post.date.strftime("%d %b %Y") }}</time>
-            <span class="text-base-content/20">·</span>
-            <span class="text-xs font-medium text-base-content/55">{{ post.category | e }}</span>
-            {% if post.tags %}
-            <span class="text-base-content/20">·</span>
-            {% for tag in post.tags %}
-              {% if loop.index <= 3 %}
-              <span class="px-2 py-0.5 text-xs rounded-full bg-base-200 text-base-content/60">{{ tag | e }}</span>
-              {% elif loop.index == 4 %}
-              <span class="text-xs text-base-content/35">+{{ post.tags | length - 3 }} more</span>
-              {% endif %}
-            {% endfor %}
-            {% endif %}
-          </div>
-
-          <h3 class="text-sm font-semibold text-base-content group-hover:text-primary transition-colors leading-snug mb-1">
-            {{ post.title | e }}
-          </h3>
-
-          {% if post.summary %}
-          <p class="text-xs text-base-content/55 leading-relaxed line-clamp-2">{{ post.summary | e }}</p>
-          {% endif %}
-
-        </a>
-        {% else %}
-        <p class="text-base-content/50 text-sm">
-          No posts yet. Add a Markdown file to <code>source/post/</code>.
-        </p>
+      <ul class="chart-bar" aria-label="Posts in {{ category.category | e }}">
+        {% for post in category.posts %}
+        <li>
+          <a class="chart-block" href="{{ post.link | urlencode }}">
+            <time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime('%b %Y') }}</time>
+            <span class="t"{{ m.zh_lang(post.title) }}>{{ post.title | e }}</span>
+            {% if post.summary and post.summary != post.title %}<span class="s"{{ m.zh_lang(post.summary) }}>{{ post.summary | e }}</span>{% endif %}
+            {% if latest and post.link == latest.link %}<span class="sticker">Latest</span>{% endif %}
+          </a>
+        </li>
         {% endfor %}
-      </div>
+      </ul>
 
-      <!-- Shown only when the filter matches nothing -->
-      <p id="no-results" class="hidden text-sm text-base-content/50 py-6">
-        Nothing matches that. <button onclick="clearFilter()" class="link link-primary">Clear the filter</button>
-      </p>
+    </li>
+    {% else %}
+    <li class="chart-none">No categories yet — they come from the <code>Category:</code> line in each post's frontmatter.</li>
+    {% endfor %}
+  </ol>
 
-      <!-- Pagination -->
-      <div id="pagination" class="flex items-center justify-center gap-2">
-        <button id="btn-prev" onclick="changePage(-1)" aria-label="Previous page" class="btn btn-sm btn-ghost border border-base-300">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-          </svg>
-        </button>
-        <div id="page-numbers" class="flex gap-1"></div>
-        <button id="btn-next" onclick="changePage(1)" aria-label="Next page" class="btn btn-sm btn-ghost border border-base-300">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-          </svg>
-        </button>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<script>
-  const POSTS_PER_PAGE = 10;
-
-  const allItems = Array.from(document.querySelectorAll('.post-item'));
-  let matching = allItems.slice();   // items passing the current filter
-  let currentPage = 0;
-
-  function totalPages() {
-    return Math.max(1, Math.ceil(matching.length / POSTS_PER_PAGE));
-  }
-
-  function renderPage(page) {
-    currentPage = Math.min(Math.max(page, 0), totalPages() - 1);
-
-    // Filtered-out items stay hidden; the rest show only on the current page
-    allItems.forEach(el => el.classList.add('hidden'));
-    matching
-      .slice(currentPage * POSTS_PER_PAGE, (currentPage + 1) * POSTS_PER_PAGE)
-      .forEach(el => el.classList.remove('hidden'));
-
-    // (With no posts at all, the "No posts yet" line already says so.)
-    document.getElementById('no-results').classList.toggle('hidden', matching.length > 0 || allItems.length === 0);
-
-    // A single page of results needs no pager at all
-    const pager = document.getElementById('pagination');
-    pager.classList.toggle('hidden', totalPages() < 2);
-    document.getElementById('btn-prev').disabled = currentPage === 0;
-    document.getElementById('btn-next').disabled = currentPage >= totalPages() - 1;
-
-    const container = document.getElementById('page-numbers');
-    container.innerHTML = '';
-    for (let i = 0; i < totalPages(); i++) {
-      const btn = document.createElement('button');
-      btn.textContent = i + 1;
-      btn.setAttribute('aria-label', 'Page ' + (i + 1));
-      if (i === currentPage) btn.setAttribute('aria-current', 'page');
-      btn.className = 'btn btn-sm border ' + (i === currentPage
-        ? 'btn-primary border-primary'
-        : 'btn-ghost border-base-300');
-      btn.onclick = () => renderPage(i);
-      container.appendChild(btn);
-    }
-  }
-
-  // The prev/next buttons call this; it was missing from the original.
-  function changePage(delta) {
-    renderPage(currentPage + delta);
-  }
-
-  function applyFilter(query) {
-    const needle = query.trim().toLowerCase();
-    matching = needle
-      ? allItems.filter(el => el.dataset.search.includes(needle))
-      : allItems.slice();
-
-    const label = document.getElementById('filter-count');
-    if (label) {
-      label.textContent = needle
-        ? matching.length + ' of ' + allItems.length + ' posts'
-        : '';
-    }
-    renderPage(0);
-  }
-
-  function clearFilter() {
-    const input = document.getElementById('post-filter');
-    if (input) { input.value = ''; input.focus(); }
-    applyFilter('');
-  }
-
-  function switchTab(tab, updateHash = true) {
-    const isCategories = tab === 'categories';
-    document.getElementById('panel-categories').classList.toggle('hidden', !isCategories);
-    document.getElementById('panel-allposts').classList.toggle('hidden', isCategories);
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      const active = btn.id === 'tab-' + tab;
-      btn.classList.toggle('bg-base-100', active);
-      btn.classList.toggle('shadow-sm', active);
-      btn.classList.toggle('text-base-content', active);
-      btn.classList.toggle('text-base-content/50', !active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-      btn.tabIndex = active ? 0 : -1;   // Tab reaches the open tab only; arrows move between them
-    });
-
-    // Keep the open tab in the URL, so it survives a reload and can be linked
-    if (updateHash) {
-      history.replaceState(null, '', isCategories ? location.pathname : '#all');
-    }
-    if (!isCategories) renderPage(currentPage);
-  }
-
-  // Arrow keys move between the two tabs, as the ARIA tabs pattern expects
-  document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    const next = e.target.id === 'tab-categories' ? 'allposts' : 'categories';
-    switchTab(next);
-    document.getElementById('tab-' + next).focus();
-  });
-
-  const filterInput = document.getElementById('post-filter');
-  if (filterInput) {
-    filterInput.addEventListener('input', e => applyFilter(e.target.value));
-  }
-
-  // Open on the tab named by the URL (#all), otherwise on Categories
-  switchTab(location.hash === '#all' ? 'allposts' : 'categories', false);
-</script>
-  <!-- <div class="divider"></div> -->
+</main>
 
   {% include 'footer.html' %}
 
