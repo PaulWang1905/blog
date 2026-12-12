@@ -1,15 +1,8 @@
-{# Home page (docs/index.html).
-   Context: title, author, date, description, phrases, content, posts,
-   pages, updates.
-   Note: `meta_data` is NOT passed to this template.
-
-   An index in colour (.home-* in styles.css). Every category has one
-   colour (cat_style in macros.html). At rest a row shows its colour as a
-   short bar; on hover or focus the bar floods the row. Above the index:
-   the tagline (index.md's Summary, English then Chinese, split at " · "),
-   the "now" line (index.md's body) and the latest post as one tilted
-   card. The aphorisms are in the footer, as on every page. #}
+{# Home page (docs/index.html). Oxie supplies posts newest first, and
+   source/index.md supplies the bilingual heading and the "now" line. #}
 {% import 'macros.html' as m %}
+{% set nav_active = 'home' %}
+{% set tagline = (description or title).split(' · ', 1) %}
 <!DOCTYPE html>
 <html lang="en" data-theme="paper">
 <head>
@@ -22,128 +15,135 @@
 {% if description %}<meta property="og:description" content="{{ description | e }}">{% endif %}
 <meta property="og:type" content="website">
 <link href="/styles.css" rel="stylesheet">
-{# Feed autodiscovery; `meta_data` is not in this context, so the feed is
-   titled after the page. #}
 <link rel="alternate" type="application/rss+xml" title="{{ title | e }}" href="/feed.xml">
 <link rel="alternate" type="application/ld+json" title="{{ title | e }} — post metadata" href="/posts_metadata.jsonld">
-
 <title>{{ title | e }}</title>
-
 </head>
 <body class="home">
-
-  {% set nav_active = 'home' %}
   {% include 'header.html' %}
 
   <main>
-
-    <!-- ===================== The tagline, and the latest post ===================== -->
-    {% set tagline = (description or title).split(' · ') %}
-    <section class="home-hero">
-      <div>
-        <h1 class="home-title">
-          {{- tagline[0] | e -}}
-          {% if tagline | length > 1 %} <span class="home-title-zh"{{ m.zh_lang(tagline[1]) }}>{{ tagline[1:] | join(' · ') | e }}</span>{% endif -%}
-        </h1>
-        {# Whatever is written in source/index.md: a line, no more #}
-        {% if content %}
-        <div class="home-now"><span class="dot" aria-hidden="true"></span><div>{{ content }}</div></div>
-        {% endif %}
-      </div>
-
-      {% if posts %}
-      {% set latest = posts[0] %}
-      <a class="home-latest" href="{{ latest.link | urlencode }}" style="{{ m.cat_style(latest.category) }}">
-        <span class="sticker">Latest</span>
-        <span class="meta">
-          <span>{{ latest.category | e }}</span>
-          <time datetime="{{ latest.date.isoformat() }}">{{ latest.date.strftime('%d %b %Y') }}</time>
-        </span>
-        <span class="t"{{ m.zh_lang(latest.title) }}>{{ latest.title | e }}</span>
-        {% if latest.summary %}<span class="s">{{ latest.summary | e }}</span>{% endif %}
-        <span class="go">Read the post <span aria-hidden="true">→</span></span>
-      </a>
-      {% endif %}
-    </section>
-
-    <!-- ===================== The index ===================== -->
-    <section class="home-index" id="index" aria-labelledby="index-title">
-      <div class="home-index-head">
-        <h2 id="index-title">Index<sup id="index-total">{{ posts | length }}</sup></h2>
-        {# The categories, in their colours. Each is a link to that
-           category's page; with the script running, a click shows just
-           that category here instead. #}
+    <div class="home-sidebar">
+      <h1 class="home-title" id="home-title">
+        {{ tagline[0] | e }}
+        {%- if tagline | length > 1 %}
+        <span class="home-title-zh"{{ m.zh_lang(tagline[1]) }}>{{ tagline[1] | e }}</span>
+        {%- endif %}
+      </h1>
+      {%- if content %}
+      <div class="home-now">{{ content }}</div>
+      {%- endif %}
+      {%- if posts %}
+      <div class="home-tools">
+        <label class="home-search" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input id="post-search" type="search" aria-label="Search posts" placeholder="Search posts" aria-controls="home-rows" aria-keyshortcuts="/">
+          <kbd aria-hidden="true">/</kbd>
+        </label>
         <nav class="home-filters" id="home-filters" aria-label="Categories">
-          <a href="/blog_index.html" data-cat="*" aria-current="true">All <span class="n">{{ posts | length }}</span></a>
-          {% for group in posts | selectattr('category') | groupby('category') %}
-          <a href="/blog_{{ group.grouper | urlencode }}.html" data-cat="{{ group.grouper | e }}" style="{{ m.cat_style(group.grouper) }}">
-            <i></i><span{{ m.zh_lang(group.grouper) }}>{{ group.grouper | e }}</span> <span class="n">{{ group.list | length }}</span>
+          <a href="/blog_index.html" data-cat="*" aria-current="true">All posts <span>{{ posts | length }}</span></a>
+          {%- for group in posts | selectattr('category') | groupby('category') %}
+          <a href="/blog_{{ group.grouper | urlencode }}.html" data-cat="{{ group.grouper | e }}" style="{{ m.cat_style(group.grouper) }}"{{ m.zh_lang(group.grouper) }}>
+            {{ group.grouper | e }} <span>{{ group.list | length }}</span>
           </a>
-          {% endfor %}
+          {%- endfor %}
         </nav>
       </div>
-
-      {% if posts %}
-      <ol class="home-rows" id="home-rows">
-        {% for post in posts %}
-        <li class="home-row" data-cat="{{ post.category | e }}" style="{{ m.cat_style(post.category) }}">
-          <a href="{{ post.link | urlencode }}">
-            <span class="no">{{ '%02d' | format(posts | length - loop.index0) }}</span>
-            <span class="meta">
-              <time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime('%d %b %Y') }}</time>
-              {% if post.category %}<span class="cat"{{ m.zh_lang(post.category) }}>{{ post.category | e }}</span>{% endif %}
-            </span>
-            <span class="t"{{ m.zh_lang(post.title) }}>{{ post.title | e }}</span>
-            <span class="s">{{ post.summary | e if post.summary else '' }}</span>
-            <span class="arr" aria-hidden="true">→</span>
-          </a>
-        </li>
-        {% endfor %}
-      </ol>
-      {% else %}
-      <p class="home-index-head">No posts yet. Add a Markdown file to <code>source/post/</code>.</p>
-      {% endif %}
-    </section>
-
-    <!-- ===================== Ways on ===================== -->
-    <div class="home-more">
-      <a class="home-table-link" href="/table.html">
-        <span class="home-fan" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span><b>The table →</b><br>Every post dealt out as cards, and a deck of aphorisms to draw from.</span>
-      </a>
-      <a class="plain" href="/blog_index.html">All posts by category →</a>
+      {%- endif %}
     </div>
 
+    <section class="home-index" id="index" aria-labelledby="index-title">
+      <h2 class="sr-only" id="index-title">Posts, newest first</h2>
+      {%- if posts %}
+      <p id="index-total" class="sr-only" role="status"></p>
+      <ol class="home-rows" id="home-rows">
+        {%- for post in posts %}
+        <li class="home-row" data-cat="{{ post.category | e }}" style="{{ m.cat_style(post.category) }}">
+          <a href="{{ post.link | urlencode }}">
+            <div class="home-meta">
+              {%- if loop.first %}
+              <strong>Latest</strong>
+              {%- endif %}
+              {% if post.category %}<span{{ m.zh_lang(post.category) }}>{{ post.category | e }}</span>{% endif %}
+              <time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime('%d %b %Y') }}</time>
+            </div>
+            <div class="home-entry">
+              <h3{{ m.zh_lang(post.title) }}>{{ post.title | e }}</h3>
+              {%- if post.summary and post.summary != post.title %}
+              <p{{ m.zh_lang(post.summary) }}>{{ post.summary | e }}</p>
+              {%- endif %}
+            </div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        {%- endfor %}
+      </ol>
+      <div class="home-empty" hidden>
+        <p>No posts match your search.</p>
+        <button type="button">Clear filters</button>
+      </div>
+      {%- else %}
+      <p class="home-empty">No posts yet.</p>
+      {%- endif %}
+    </section>
+
+    <div class="home-more">
+      <a href="/table.html">The table →</a>
+      <a href="/blog_index.html">All posts by category →</a>
+    </div>
   </main>
 
   {% include 'footer.html' %}
 
 <script>
   (() => {
-    // ----- Categories: show one category in the index, without leaving
+    const search = document.getElementById('post-search');
+    if (!search) return;
     const filters = document.getElementById('home-filters');
-    const rows = document.getElementById('home-rows');
+    const rows = document.querySelectorAll('.home-row');
     const total = document.getElementById('index-total');
-    if (filters && rows) {
-      filters.addEventListener('click', (e) => {
-        const chip = e.target.closest('a[data-cat]');
-        if (!chip) return;
-        e.preventDefault();
-        const cat = chip.dataset.cat;
-        let shown = 0;
-        filters.querySelectorAll('a').forEach((a) => {
-          if (a === chip) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-        rows.querySelectorAll('.home-row').forEach((row) => {
-          row.hidden = cat !== '*' && row.dataset.cat !== cat;
-          if (!row.hidden) shown += 1;
-        });
-        total.textContent = shown;
-      });
+    const empty = document.querySelector('.home-empty');
+
+    function update() {
+      const category = filters.querySelector('[aria-current]').dataset.cat;
+      const query = search.value.trim().toLowerCase();
+      let shown = 0;
+      for (const row of rows) {
+        row.hidden = (category !== '*' && row.dataset.cat !== category)
+          || !row.textContent.toLowerCase().includes(query);
+        if (!row.hidden) shown++;
+      }
+      total.textContent = shown + (shown === 1 ? ' post' : ' posts');
+      empty.hidden = shown > 0;
     }
+
+    function selectCategory(link) {
+      filters.querySelector('[aria-current]').removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'true');
+      update();
+    }
+
+    filters.addEventListener('click', (event) => {
+      const link = event.target.closest('a[data-cat]');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectCategory(link);
+    });
+    empty.querySelector('button').addEventListener('click', () => {
+      search.value = '';
+      selectCategory(filters.querySelector('[data-cat="*"]'));
+      search.focus();
+    });
+    search.closest('label').hidden = false;
+    search.addEventListener('input', update);
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey
+          || event.target.matches('input, textarea, [contenteditable]')) return;
+      event.preventDefault();
+      search.focus();
+    });
+    window.addEventListener('pageshow', update);
   })();
 </script>
-
 </body>
 </html>

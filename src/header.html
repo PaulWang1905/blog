@@ -112,7 +112,17 @@
   <header class="site-nav" id="site-nav">
 
     <a href="/index.html" class="site-brand" aria-label="Puyu's Blog — home">
+      {% if nav_active == 'home' -%}
+      <svg class="home-seal" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="8" fill="currentColor"/>
+        <g fill="none" stroke="#fffcf2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 25 15 12 23 23 M14 28 26 16 34 27 M8 31 Q15 28 21 30 T32 30"/>
+          <circle cx="25" cy="9.5" r="2" fill="#fffcf2"/>
+        </g>
+      </svg>
+      {%- else -%}
       <span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      {%- endif %}
       Puyu's Blog
     </a>
 
