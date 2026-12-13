@@ -28,7 +28,7 @@
 <meta property="og:title" content="Puyu&#39;s Blog">
 <meta property="og:description" content="Notes · 想法">
 <meta property="og:type" content="website">
-<link href="/styles.css?v=c3e1cc58e1" rel="stylesheet">
+<link href="/styles.css?v=befd69ad5d" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="Puyu&#39;s Blog" href="/feed.xml">
 <link rel="alternate" type="application/ld+json" title="Puyu&#39;s Blog — post metadata" href="/posts_metadata.jsonld">
 <title>Puyu&#39;s Blog</title>
@@ -396,173 +396,116 @@
   })();
 </script>
 
-  <main>
-    <div class="home-sidebar">
-      <h1 class="home-title" id="home-title">
-        Notes
-        <span class="home-title-zh" lang="zh">想法</span>
-      </h1>
-      <div class="home-now"><p><strong>Now:</strong> writing the rest of the Windows Phone post.</p></div>
-      <div class="home-tools">
-        <label class="home-search" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-          <input id="post-search" type="search" aria-label="Search posts" placeholder="Search posts" aria-controls="home-rows" aria-keyshortcuts="/">
-          <kbd aria-hidden="true">/</kbd>
-        </label>
-        <nav class="home-filters" id="home-filters" aria-label="Categories">
-          <a href="/blog_index.html" data-cat="*" aria-current="true">All posts <span>9</span></a>
-          <a href="/blog_Blog.html" data-cat="Blog" style="--c:var(--cat-blog);--on:var(--cat-blog-on)">
-            Blog <span>2</span>
-          </a>
-          <a href="/blog_Notes.html" data-cat="Notes" style="--c:var(--cat-notes);--on:var(--cat-notes-on)">
-            Notes <span>2</span>
-          </a>
-          <a href="/blog_Recipe.html" data-cat="Recipe" style="--c:var(--cat-recipe);--on:var(--cat-recipe-on)">
-            Recipe <span>1</span>
-          </a>
-          <a href="/blog_Story.html" data-cat="Story" style="--c:var(--cat-story);--on:var(--cat-story-on)">
-            Story <span>1</span>
-          </a>
-          <a href="/blog_%E4%B8%AD%E6%96%87.html" data-cat="中文" style="--c:var(--cat-zh);--on:var(--cat-zh-on)" lang="zh">
-            中文 <span>3</span>
-          </a>
-        </nav>
-      </div>
+  <main class="ix">
+    <header class="ix-head">
+      <h1 id="home-title">Notes <span lang="zh">想法</span></h1>
+      <div class="ix-now"><p><strong>Now:</strong> writing the rest of the Windows Phone post.</p></div>
+      <p class="ix-ways">There is an <a href="/feed.html">RSS feed</a>. Every post is also on <a href="/table.html">the table</a>, or <a href="/blog_index.html">sorted by category</a>.</p>
+    </header>
+    <div class="ix-tools">
+      <label class="home-search ix-search" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>
+        <input id="post-search" type="search" aria-label="Search posts" placeholder="Search posts" aria-controls="home-rows" aria-keyshortcuts="/">
+      </label>
+      <nav class="home-filters ix-filters" id="home-filters" aria-label="Categories">
+        <a href="/blog_index.html" data-cat="*" aria-current="true">All <span>9</span></a>
+        <a href="/blog_Blog.html" data-cat="Blog">Blog <span>2</span>
+        </a>
+        <a href="/blog_Notes.html" data-cat="Notes">Notes <span>2</span>
+        </a>
+        <a href="/blog_Recipe.html" data-cat="Recipe">Recipe <span>1</span>
+        </a>
+        <a href="/blog_Story.html" data-cat="Story">Story <span>1</span>
+        </a>
+        <a href="/blog_%E4%B8%AD%E6%96%87.html" data-cat="中文" lang="zh">中文 <span>3</span>
+        </a>
+      </nav>
     </div>
 
-    <section class="home-index" id="index" aria-labelledby="index-title">
-      <h2 class="sr-only" id="index-title">Posts, newest first</h2>
+    <section aria-labelledby="index-title">
+      <h2 class="sr-only" id="index-title">Posts, by year</h2>
       <p id="index-total" class="sr-only" role="status"></p>
-      <ol class="home-rows" id="home-rows">
-        <li class="home-row" data-cat="Blog" style="--c:var(--cat-blog);--on:var(--cat-blog-on)">
-          <a href="/post/20260917-DailyPost.html">
-            <div class="home-meta">
-              <strong>Latest</strong>
-              <span>Blog</span>
-              <time datetime="2026-09-17T00:00:00+01:00">17 Sep 2026</time>
-            </div>
-            <div class="home-entry">
-              <h3>I bought a Windows Phone in 2026</h3>
+      <div class="home-rows" id="home-rows">
+        <section class="ix-year" aria-label="2026">
+          <h3 class="ix-yr">2026</h3>
+          <ol>
+            <li class="home-row ix-post" data-cat="Blog">
+              <a href="/post/20260917-DailyPost.html">I bought a Windows Phone in 2026</a>
               <p>I bought a Windows Phone in 2026. Am I being nostalgic? Maybe.</p>
-            </div>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </a>
-        </li>
-        <li class="home-row" data-cat="Recipe" style="--c:var(--cat-recipe);--on:var(--cat-recipe-on)">
-          <a href="/post/20260822-GarlicButterPrawns.html">
-            <div class="home-meta">
-              <span>Recipe</span>
-              <time datetime="2026-08-22T00:00:00+01:00">22 Aug 2026</time>
-            </div>
-            <div class="home-entry">
-              <h3>Garlic Butter Prawns</h3>
+              <p class="ix-meta">
+                  <time datetime="2026-09-17T00:00:00+01:00">17 Sep</time><span>Blog</span><span>1 min read</span><span>Updated 10 Nov 2026</span></p>
+            </li>
+            <li class="home-row ix-post" data-cat="Recipe">
+              <a href="/post/20260822-GarlicButterPrawns.html">Garlic Butter Prawns</a>
               <p>I cooked this at a friend&#39;s place. According to myself and my friend, it was good.</p>
-            </div>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </a>
-        </li>
-        <li class="home-row" data-cat="Story" style="--c:var(--cat-story);--on:var(--cat-story-on)">
-          <a href="/post/silver_age.html">
-            <div class="home-meta">
-              <span>Story</span>
-              <time datetime="2026-07-17T12:00:00+00:00">17 Jul 2026</time>
-            </div>
-            <div class="home-entry">
-              <h3>Silver Age</h3>
+              <p class="ix-meta">
+                  <time datetime="2026-08-22T00:00:00+01:00">22 Aug</time><span>Recipe</span><span>1 min read</span></p>
+            </li>
+            <li class="home-row ix-post" data-cat="Story">
+              <a href="/post/silver_age.html">Silver Age</a>
               <p>A short story about a deduplication officer in a world where reality can duplicate, exploring themes of memory, choice, and the nature of reality.</p>
-            </div>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </a>
-        </li>
-        <li class="home-row" data-cat="中文" style="--c:var(--cat-zh);--on:var(--cat-zh-on)">
-          <a href="/post/20241125.html">
-            <div class="home-meta">
-              <span lang="zh">中文</span>
-              <time datetime="2024-11-25T12:00:00+00:00">25 Nov 2024</time>
-            </div>
-            <div class="home-entry">
-              <h3 lang="zh">悼念贾舜尧</h3>
-              <p lang="zh">贾舜尧，一个才华横溢的年轻人，不幸离世。</p>
-            </div>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </a>
-        </li>
-        <li class="home-row" data-cat="Blog" style="--c:var(--cat-blog);--on:var(--cat-blog-on)">
-          <a href="/post/20240724.html">
-            <div class="home-meta">
-              <span>Blog</span>
-              <time datetime="2024-07-24T12:00:00+00:00">24 Jul 2024</time>
-            </div>
-            <div class="home-entry">
-              <h3>Note for 24-07-24</h3>
+              <p class="ix-meta">
+                  <time datetime="2026-07-17T12:00:00+00:00">17 Jul</time><span>Story</span><span>9 min read</span></p>
+            </li>
+          </ol>
+        </section>
+        <section class="ix-year" aria-label="2024">
+          <h3 class="ix-yr">2024</h3>
+          <ol>
+            <li class="home-row ix-post" data-cat="中文">
+              <a href="/post/20241125.html" lang="zh-Hans">悼念贾舜尧</a>
+              <p lang="zh-Hans">贾舜尧，一个才华横溢的年轻人，不幸离世。</p>
+              <p class="ix-meta">
+                  <time datetime="2024-11-25T12:00:00+00:00">25 Nov</time><span lang="zh">中文</span><span lang="zh-Hans">简体</span><span>4 min read</span></p>
+            </li>
+            <li class="home-row ix-post" data-cat="Blog">
+              <a href="/post/20240724.html">Note for 24-07-24</a>
               <p>Note for 24-07-24 updates</p>
-            </div>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </a>
-        </li>
-        <li class="home-row" data-cat="Notes" style="--c:var(--cat-notes);--on:var(--cat-notes-on)">
-          <a href="/post/20240720_Chinese_Coinage.html">
-            <div class="home-meta">
-              <span>Notes</span>
-              <time datetime="2024-07-20T12:00:00+00:00">20 Jul 2024</time>
-            </div>
-            <div class="home-entry">
-              <h3>Chinese Coinage</h3>
+              <p class="ix-meta">
+                  <time datetime="2024-07-24T12:00:00+00:00">24 Jul</time><span>Blog</span><span>1 min read</span></p>
+            </li>
+            <li class="home-row ix-post" data-cat="Notes">
+              <a href="/post/20240720_Chinese_Coinage.html">Chinese Coinage</a>
               <p>A note on reading a book about Chinese Coinage</p>
-            </div>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </a>
-        </li>
-        <li class="home-row" data-cat="Notes" style="--c:var(--cat-notes);--on:var(--cat-notes-on)">
-          <a href="/post/reading202407.html">
-            <div class="home-meta">
-              <span>Notes</span>
-              <time datetime="2024-07-20T12:00:00+00:00">20 Jul 2024</time>
-            </div>
-            <div class="home-entry">
-              <h3>Reading</h3>
+              <p class="ix-meta">
+                  <time datetime="2024-07-20T12:00:00+00:00">20 Jul</time><span>Notes</span><span>1 min read</span><span>Updated 5 Apr 2025</span></p>
+            </li>
+            <li class="home-row ix-post" data-cat="Notes">
+              <a href="/post/reading202407.html">Reading</a>
               <p>Reading notes on Mencius, 梁惠王上 (King Hui of Liang), in Chinese with an English translation.</p>
-            </div>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </a>
-        </li>
-        <li class="home-row" data-cat="中文" style="--c:var(--cat-zh);--on:var(--cat-zh-on)">
-          <a href="/post/LifeWriting.html">
-            <div class="home-meta">
-              <span lang="zh">中文</span>
-              <time datetime="2020-09-10T12:00:00+00:00">10 Sep 2020</time>
-            </div>
-            <div class="home-entry">
-              <h3>LifeWriting 课程小结</h3>
-              <p>Life Writing课程小结</p>
-            </div>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </a>
-        </li>
-        <li class="home-row" data-cat="中文" style="--c:var(--cat-zh);--on:var(--cat-zh-on)">
-          <a href="/post/2017.html">
-            <div class="home-meta">
-              <span lang="zh">中文</span>
-              <time datetime="2017-01-01T12:00:00+00:00">01 Jan 2017</time>
-            </div>
-            <div class="home-entry">
-              <h3 lang="zh">看勳伯格的和聲學</h3>
-              <p lang="zh">這些天我一直在看SCHOENBERG的書</p>
-            </div>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </a>
-        </li>
-      </ol>
-      <div class="home-empty" hidden>
-        <p>No posts match your search.</p>
-        <button type="button">Clear filters</button>
+              <p class="ix-meta">
+                  <time datetime="2024-07-20T12:00:00+00:00">20 Jul</time><span>Notes</span><span>2 min read</span></p>
+            </li>
+          </ol>
+        </section>
+        <section class="ix-year" aria-label="2020">
+          <h3 class="ix-yr">2020</h3>
+          <ol>
+            <li class="home-row ix-post" data-cat="中文">
+              <a href="/post/LifeWriting.html" lang="zh-Hans">LifeWriting 课程小结</a>
+              <p lang="zh-Hans">Life Writing课程小结</p>
+              <p class="ix-meta">
+                  <time datetime="2020-09-10T12:00:00+00:00">10 Sep</time><span lang="zh">中文</span><span lang="zh-Hans">简体</span><span>7 min read</span></p>
+            </li>
+          </ol>
+        </section>
+        <section class="ix-year" aria-label="2017">
+          <h3 class="ix-yr">2017</h3>
+          <ol>
+            <li class="home-row ix-post" data-cat="中文">
+              <a href="/post/2017.html" lang="zh-Hant">看勳伯格的和聲學</a>
+              <p lang="zh-Hant">這些天我一直在看SCHOENBERG的書</p>
+              <p class="ix-meta">
+                  <time datetime="2017-01-01T12:00:00+00:00">1 Jan</time><span lang="zh">中文</span><span lang="zh-Hant">繁體</span><span>3 min read</span><span>Updated 28 Nov 2024</span></p>
+            </li>
+          </ol>
+        </section>
+      </div>
+      <div class="home-empty ix-empty" hidden>
+        <p>Nothing matches.</p>
+        <button type="button">Show everything</button>
       </div>
     </section>
-
-    <div class="home-more">
-      <a href="/table.html">The table →</a>
-      <a href="/blog_index.html">All posts by category →</a>
-    </div>
   </main>
 
   

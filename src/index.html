@@ -22,75 +22,86 @@
 <body class="home">
   {% include 'header.html' %}
 
-  <main>
-    <div class="home-sidebar">
-      <h1 class="home-title" id="home-title">
-        {{ tagline[0] | e }}
-        {%- if tagline | length > 1 %}
-        <span class="home-title-zh"{{ m.zh_lang(tagline[1]) }}>{{ tagline[1] | e }}</span>
-        {%- endif %}
+  {#- The home page: a short note, then every post by year, newest
+      first. Each post says what a reader wants to know before opening
+      it: when, which category, how long it takes to read, which
+      script it is in (when Chinese), and when it was last
+      updated (when that was well after it was written).
+      Reading time: about 230 English words or 400 Chinese characters a
+      minute. groupby sorts the years oldest first, hence the reverse. -#}
+  {%- set languages = {'zh-Hans': '简体', 'zh-Hant': '繁體', 'zh': '中文'} %}
+
+  <main class="ix">
+    <header class="ix-head">
+      <h1 id="home-title">
+        {{- tagline[0] | e }}
+        {%- if tagline | length > 1 %} <span{{ m.zh_lang(tagline[1]) }}>{{ tagline[1] | e }}</span>{% endif -%}
       </h1>
       {%- if content %}
-      <div class="home-now">{{ content }}</div>
+      <div class="ix-now">{{ content }}</div>
       {%- endif %}
-      {%- if posts %}
-      <div class="home-tools">
-        <label class="home-search" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-          <input id="post-search" type="search" aria-label="Search posts" placeholder="Search posts" aria-controls="home-rows" aria-keyshortcuts="/">
-          <kbd aria-hidden="true">/</kbd>
-        </label>
-        <nav class="home-filters" id="home-filters" aria-label="Categories">
-          <a href="/blog_index.html" data-cat="*" aria-current="true">All posts <span>{{ posts | length }}</span></a>
-          {%- for group in posts | selectattr('category') | groupby('category') %}
-          <a href="/blog_{{ group.grouper | urlencode }}.html" data-cat="{{ group.grouper | e }}" style="{{ m.cat_style(group.grouper) }}"{{ m.zh_lang(group.grouper) }}>
-            {{ group.grouper | e }} <span>{{ group.list | length }}</span>
-          </a>
-          {%- endfor %}
-        </nav>
-      </div>
-      {%- endif %}
-    </div>
+      <p class="ix-ways">There is an <a href="/feed.html">RSS feed</a>. Every post is also on <a href="/table.html">the table</a>, or <a href="/blog_index.html">sorted by category</a>.</p>
+    </header>
 
-    <section class="home-index" id="index" aria-labelledby="index-title">
-      <h2 class="sr-only" id="index-title">Posts, newest first</h2>
-      {%- if posts %}
-      <p id="index-total" class="sr-only" role="status"></p>
-      <ol class="home-rows" id="home-rows">
-        {%- for post in posts %}
-        <li class="home-row" data-cat="{{ post.category | e }}" style="{{ m.cat_style(post.category) }}">
-          <a href="{{ post.link | urlencode }}">
-            <div class="home-meta">
-              {%- if loop.first %}
-              <strong>Latest</strong>
-              {%- endif %}
-              {% if post.category %}<span{{ m.zh_lang(post.category) }}>{{ post.category | e }}</span>{% endif %}
-              <time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime('%d %b %Y') }}</time>
-            </div>
-            <div class="home-entry">
-              <h3{{ m.zh_lang(post.title) }}>{{ post.title | e }}</h3>
-              {%- if post.summary and post.summary != post.title %}
-              <p{{ m.zh_lang(post.summary) }}>{{ post.summary | e }}</p>
-              {%- endif %}
-            </div>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          </a>
-        </li>
+    {%- if posts %}
+    <div class="ix-tools">
+      <label class="home-search ix-search" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg>
+        <input id="post-search" type="search" aria-label="Search posts" placeholder="Search posts" aria-controls="home-rows" aria-keyshortcuts="/">
+      </label>
+      <nav class="home-filters ix-filters" id="home-filters" aria-label="Categories">
+        <a href="/blog_index.html" data-cat="*" aria-current="true">All <span>{{ posts | length }}</span></a>
+        {%- for group in posts | selectattr('category') | groupby('category') %}
+        <a href="/blog_{{ group.grouper | urlencode }}.html" data-cat="{{ group.grouper | e }}"{{ m.zh_lang(group.grouper) }}>
+          {{- group.grouper | e }} <span>{{ group.list | length }}</span>
+        </a>
         {%- endfor %}
-      </ol>
-      <div class="home-empty" hidden>
-        <p>No posts match your search.</p>
-        <button type="button">Clear filters</button>
-      </div>
-      {%- else %}
-      <p class="home-empty">No posts yet.</p>
-      {%- endif %}
-    </section>
-
-    <div class="home-more">
-      <a href="/table.html">The table →</a>
-      <a href="/blog_index.html">All posts by category →</a>
+      </nav>
     </div>
+
+    <section aria-labelledby="index-title">
+      <h2 class="sr-only" id="index-title">Posts, by year</h2>
+      <p id="index-total" class="sr-only" role="status"></p>
+      <div class="home-rows" id="home-rows">
+        {%- for year in posts | groupby('date.year') | reverse %}
+        <section class="ix-year" aria-label="{{ year.grouper }}">
+          <h3 class="ix-yr">{{ year.grouper }}</h3>
+          <ol>
+            {%- for post in year.list %}
+            {%- set lang = post.post_meta_data.get('Language') or 'en' %}
+            {%- set text = post.content | striptags %}
+            {%- if lang.startswith('zh') %}
+            {%- set minutes = ((text | length) / 400) | round(0, 'ceil') | int %}
+            {%- else %}
+            {%- set minutes = ((text | wordcount) / 230) | round(0, 'ceil') | int %}
+            {%- endif %}
+            {%- set zh = ' lang="' ~ lang ~ '"' if lang.startswith('zh') else m.zh_lang(post.title) %}
+            <li class="home-row ix-post" data-cat="{{ post.category | e }}">
+              <a href="{{ post.link | urlencode }}"{{ zh }}>{{ post.title | e }}</a>
+              {%- if post.summary and post.summary != post.title %}
+              <p{{ zh }}>{{ post.summary | e }}</p>
+              {%- endif %}
+              <p class="ix-meta">
+                  <time datetime="{{ post.date.isoformat() }}">{{ post.date.strftime('%-d %b') }}</time>
+                  {%- if post.category %}<span{{ m.zh_lang(post.category) }}>{{ post.category | e }}</span>{% endif -%}
+                  {%- if lang in languages %}<span lang="{{ lang }}">{{ languages[lang] }}</span>{% endif -%}
+                  <span>{{ [minutes, 1] | max }} min read</span>
+                  {%- if (post.last_modified.date() - post.date.date()).days > 1 %}<span>Updated {{ post.last_modified.strftime('%-d %b %Y') }}</span>{% endif -%}
+              </p>
+            </li>
+            {%- endfor %}
+          </ol>
+        </section>
+        {%- endfor %}
+      </div>
+      <div class="home-empty ix-empty" hidden>
+        <p>Nothing matches.</p>
+        <button type="button">Show everything</button>
+      </div>
+    </section>
+    {%- else %}
+    <p class="home-empty ix-empty">Nothing here yet.</p>
+    {%- endif %}
   </main>
 
   {% include 'footer.html' %}
