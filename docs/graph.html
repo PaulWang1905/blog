@@ -1,0 +1,2616 @@
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // Theme, part 1 of 2 (included in every page's <head>, so it runs before
+  // anything is drawn): use the visitor's saved choice, or else the device's
+  // light/dark setting. Part 2, in header.html, keeps the switch in step and
+  // saves changes. The choice lives in localStorage, in the browser only.
+  (() => {
+    let theme = null;
+    try { theme = localStorage.getItem('theme'); } catch (e) {}
+    if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'paper';
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<meta name="description" content="What the posts on Puyu&#39;s Personal Blog mention, and what connects them.">
+<link rel="canonical" href="https://blog.puyuwang.org/graph.html">
+<link href="/styles.css?v=0bc72fc637" rel="stylesheet">
+<link rel="alternate" type="application/rss+xml" title="Puyu&#39;s Personal Blog" href="/feed.xml">
+<link rel="alternate" type="application/ld+json" title="Puyu&#39;s Personal Blog — post metadata" href="/posts_metadata.jsonld">
+<title>The graph — Puyu&#39;s Personal Blog</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+{"@context": {"@vocab": "https://schema.org/", "wdt": "http://www.wikidata.org/prop/direct/"}, "@graph": [{"@id": "https://blog.puyuwang.org/post/20260917-DailyPost.html", "@type": "BlogPosting", "mentions": [{"@id": "http://www.wikidata.org/entity/Q30340"}, {"@id": "http://www.wikidata.org/entity/Q4885200"}, {"@id": "http://www.wikidata.org/entity/Q17637202"}, {"@id": "http://www.wikidata.org/entity/Q617418"}, {"@id": "http://www.wikidata.org/entity/Q15104802"}, {"@id": "http://www.wikidata.org/entity/Q18845397"}, {"@id": "http://www.wikidata.org/entity/Q283233"}, {"@id": "http://www.wikidata.org/entity/Q1164682"}], "name": "I bought a Windows Phone in 2026"}, {"@id": "https://blog.puyuwang.org/post/20260822-GarlicButterPrawns.html", "@type": "BlogPosting", "mentions": [{"@id": "http://www.wikidata.org/entity/Q34172"}, {"@id": "http://www.wikidata.org/entity/Q7504001"}, {"@id": "http://www.wikidata.org/entity/Q21546392"}, {"@id": "http://www.wikidata.org/entity/Q3215980"}, {"@id": "http://www.wikidata.org/entity/Q38859"}, {"@id": "http://www.wikidata.org/entity/Q65522500"}, {"@id": "http://www.wikidata.org/entity/Q68315046"}, {"@id": "http://www.wikidata.org/entity/Q3406628"}, {"@id": "http://www.wikidata.org/entity/Q41534"}], "name": "Garlic Butter Prawns"}, {"@id": "https://blog.puyuwang.org/post/20240724.html", "@type": "BlogPosting", "mentions": [{"@id": "http://www.wikidata.org/entity/Q184750"}, {"@id": "http://www.wikidata.org/entity/Q1724007"}], "name": "Note for 24-07-24"}, {"@id": "https://blog.puyuwang.org/post/20240720_Chinese_Coinage.html", "@type": "BlogPosting", "mentions": [{"@id": "https://book.douban.com/subject/35724195/"}, {"@id": "http://www.wikidata.org/entity/Q4752816"}, {"@id": "http://www.wikidata.org/entity/Q631286"}], "name": "Chinese Coinage"}, {"@id": "https://blog.puyuwang.org/post/reading202407.html", "@type": "BlogPosting", "mentions": [{"@id": "http://www.wikidata.org/entity/Q188903"}, {"@id": "http://www.wikidata.org/entity/Q477291"}], "name": "Reading"}, {"@id": "https://blog.puyuwang.org/post/LifeWriting.html", "@type": "BlogPosting", "mentions": [{"@id": "http://www.wikidata.org/entity/Q64734865"}, {"@id": "http://www.wikidata.org/entity/Q82925"}, {"@id": "http://www.wikidata.org/entity/Q334086"}, {"@id": "http://www.wikidata.org/entity/Q314210"}, {"@id": "http://www.wikidata.org/entity/Q1154748"}, {"@id": "http://www.wikidata.org/entity/Q7635294"}, {"@id": "http://www.wikidata.org/entity/Q220480"}, {"@id": "http://www.wikidata.org/entity/Q7091"}, {"@id": "http://www.wikidata.org/entity/Q154770"}, {"@id": "http://www.wikidata.org/entity/Q389624"}, {"@id": "http://www.wikidata.org/entity/Q23114"}, {"@id": "http://www.wikidata.org/entity/Q1357701"}, {"@id": "http://www.wikidata.org/entity/Q5071586"}, {"@id": "http://www.wikidata.org/entity/Q14981259"}, {"@id": "http://www.wikidata.org/entity/Q1541161"}, {"@id": "http://www.wikidata.org/entity/Q17148152"}], "name": "LifeWriting \u8bfe\u7a0b\u5c0f\u7ed3"}, {"@id": "https://blog.puyuwang.org/post/2017.html", "@type": "BlogPosting", "mentions": [{"@id": "http://www.wikidata.org/entity/Q154770"}, {"@id": "http://www.wikidata.org/entity/Q27607412"}, {"@id": "http://www.wikidata.org/entity/Q3029382"}], "name": "\u770b\u52f3\u4f2f\u683c\u7684\u548c\u8072\u5b78"}, {"@id": "http://www.wikidata.org/entity/Q30340", "@type": "Place", "description": "capital of Henan, China", "name": "Zhengzhou"}, {"@id": "http://www.wikidata.org/entity/Q4885200", "@type": "Thing", "description": "mobile operating system by Microsoft", "name": "Windows Phone"}, {"@id": "http://www.wikidata.org/entity/Q17637202", "@type": "Thing", "description": "smartphone", "name": "Nokia Lumia 635", "wdt:P306": [{"@id": "http://www.wikidata.org/entity/Q4885200"}]}, {"@id": "http://www.wikidata.org/entity/Q617418", "@type": "Thing", "description": "smartphone", "name": "Huawei Ascend W1"}, {"@id": "http://www.wikidata.org/entity/Q15104802", "@type": "Thing", "description": "Windows Phone smartphone by Nokia", "name": "Nokia Lumia 1320", "wdt:P306": [{"@id": "http://www.wikidata.org/entity/Q4885200"}]}, {"@id": "http://www.wikidata.org/entity/Q18845397", "@type": "Thing", "description": "mobile operating system by Microsoft", "name": "Windows 10 Mobile", "wdt:P179": [{"@id": "http://www.wikidata.org/entity/Q4885200"}]}, {"@id": "http://www.wikidata.org/entity/Q283233", "@type": "Thing", "description": "messaging, social media and payment app", "name": "WeChat"}, {"@id": "http://www.wikidata.org/entity/Q1164682", "@type": "Thing", "description": "music streaming service", "name": "MixRadio", "wdt:P306": [{"@id": "http://www.wikidata.org/entity/Q4885200"}, {"@id": "http://www.wikidata.org/entity/Q18845397"}]}, {"@id": "http://www.wikidata.org/entity/Q34172", "@type": "Thing", "description": "dairy product", "name": "Butter"}, {"@id": "http://www.wikidata.org/entity/Q7504001", "@type": "Thing", "description": "seafood", "name": "Shrimp and prawn"}, {"@id": "http://www.wikidata.org/entity/Q21546392", "@type": "Thing", "description": "culinary ingredient", "name": "Garlic"}, {"@id": "http://www.wikidata.org/entity/Q3215980", "@type": "Thing", "description": "culinary and medicinal herb", "name": "Thyme"}, {"@id": "http://www.wikidata.org/entity/Q38859", "@type": "Thing", "description": "herb", "name": "Basil"}, {"@id": "http://www.wikidata.org/entity/Q65522500", "@type": "Thing", "description": "green leafy herb", "name": "Parsley"}, {"@id": "http://www.wikidata.org/entity/Q68315046", "@type": "Thing", "description": "culinary and medicinal herb", "name": "Rosemary"}, {"@id": "http://www.wikidata.org/entity/Q3406628", "@type": "Thing", "description": "vegetable", "name": "Onion"}, {"@id": "http://www.wikidata.org/entity/Q41534", "@type": "Thing", "description": "carbohydrate", "name": "Starch"}, {"@id": "http://www.wikidata.org/entity/Q184750", "@type": "Person", "description": "Slovenian philosopher, born 1949", "name": "Slavoj \u017di\u017eek", "wdt:P106": [{"@id": "http://www.wikidata.org/entity/Q28389"}, {"@id": "http://www.wikidata.org/entity/Q82955"}, {"@id": "http://www.wikidata.org/entity/Q4964182"}, {"@id": "http://www.wikidata.org/entity/Q11774202"}]}, {"@id": "http://www.wikidata.org/entity/Q1724007", "@type": "DefinedTerm", "description": "philosophy originating with Immanuel Kant", "name": "Kantianism"}, {"@id": "https://book.douban.com/subject/35724195/", "@type": "CreativeWork", "description": "book, on Douban", "name": "\u300a\u4e2d\u56fd\u8d27\u5e01\u53f2\u300b"}, {"@id": "http://www.wikidata.org/entity/Q4752816", "@type": "DefinedTerm", "description": "coins of ancient China", "name": "Ancient Chinese coinage"}, {"@id": "http://www.wikidata.org/entity/Q631286", "@type": "DefinedTerm", "description": "study of coins and paper money", "name": "Numismatics"}, {"@id": "http://www.wikidata.org/entity/Q188903", "@type": "Person", "description": "Confucian philosopher, 372\u2013289 BC", "name": "Mencius", "wdt:P106": [{"@id": "http://www.wikidata.org/entity/Q4964182"}]}, {"@id": "http://www.wikidata.org/entity/Q477291", "@type": "Person", "description": "ruler of Wei, 369\u2013319 BC", "name": "King Hui of Wei", "wdt:P106": [{"@id": "http://www.wikidata.org/entity/Q82955"}]}, {"@id": "http://www.wikidata.org/entity/Q64734865", "@type": "Person", "description": "writer", "name": "Yunte Huang"}, {"@id": "http://www.wikidata.org/entity/Q82925", "@type": "Person", "description": "Polish-British writer, 1857\u20131924", "name": "Joseph Conrad", "wdt:P106": [{"@id": "http://www.wikidata.org/entity/Q28389"}, {"@id": "http://www.wikidata.org/entity/Q11774202"}]}, {"@id": "http://www.wikidata.org/entity/Q334086", "@type": "Person", "description": "novelist and philosopher, 1895\u20131976", "name": "Lin Yutang"}, {"@id": "http://www.wikidata.org/entity/Q314210", "@type": "Person", "description": "poet, 365\u2013427", "name": "Tao Yuanming"}, {"@id": "http://www.wikidata.org/entity/Q1154748", "@type": "Person", "description": "Chinese writer", "name": "Jin Shengtan", "wdt:P106": [{"@id": "http://www.wikidata.org/entity/Q4964182"}]}, {"@id": "http://www.wikidata.org/entity/Q7635294", "@type": "Person", "description": "Canadian writer, 1865\u20131914", "name": "Sui Sin Far"}, {"@id": "http://www.wikidata.org/entity/Q220480", "@type": "Person", "description": "novelist and folklorist, 1891\u20131960", "name": "Zora Neale Hurston"}, {"@id": "http://www.wikidata.org/entity/Q7091", "@type": "Person", "description": "mathematician, 1811\u20131832", "name": "\u00c9variste Galois"}, {"@id": "http://www.wikidata.org/entity/Q154770", "@type": "Person", "description": "composer, 1874\u20131951", "name": "Arnold Schoenberg"}, {"@id": "http://www.wikidata.org/entity/Q389624", "@type": "Person", "description": "fictional character", "name": "Charlie Chan", "wdt:P941": [{"@id": "http://www.wikidata.org/entity/Q5071586"}]}, {"@id": "http://www.wikidata.org/entity/Q23114", "@type": "Person", "description": "novelist and essayist, 1881\u20131936", "name": "Lu Xun", "wdt:P106": [{"@id": "http://www.wikidata.org/entity/Q11774202"}]}, {"@id": "http://www.wikidata.org/entity/Q1357701", "@type": "Person", "description": "villain of Sax Rohmer\u0027s novels", "name": "Fu Manchu"}, {"@id": "http://www.wikidata.org/entity/Q5071586", "@type": "Person", "description": "Chinese American police officer", "name": "Chang Apana"}, {"@id": "http://www.wikidata.org/entity/Q14981259", "@type": "CreativeWork", "description": "by Maxine Hong Kingston, 1976", "name": "The Woman Warrior"}, {"@id": "http://www.wikidata.org/entity/Q1541161", "@type": "Place", "description": "university in Hong Kong", "name": "Lingnan University"}, {"@id": "http://www.wikidata.org/entity/Q17148152", "@type": "DefinedTerm", "description": "recording of memories and experiences", "name": "Life writing"}, {"@id": "http://www.wikidata.org/entity/Q27607412", "@type": "CreativeWork", "description": "book by Arnold Schoenberg, 1911", "name": "Harmonielehre", "wdt:P50": [{"@id": "http://www.wikidata.org/entity/Q154770"}]}, {"@id": "http://www.wikidata.org/entity/Q3029382", "@type": "DefinedTerm", "description": "categories of sounds heard together", "name": "Consonance and dissonance"}, {"@id": "http://www.wikidata.org/entity/Q28389", "name": "screenwriter"}, {"@id": "http://www.wikidata.org/entity/Q82955", "name": "politician"}, {"@id": "http://www.wikidata.org/entity/Q4964182", "name": "philosopher"}, {"@id": "http://www.wikidata.org/entity/Q11774202", "name": "essayist"}]}
+</script>
+<style>
+  .g { --muted: color-mix(in srgb, var(--color-base-content) 66%, transparent); --rule: color-mix(in srgb, var(--color-base-content) 14%, transparent); padding: clamp(48px, 6vw, 80px) var(--edge) 0; }
+  .g h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 900; font-stretch: 112%; line-height: .95; letter-spacing: -.045em; }
+  .g h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+  .g-intro { margin-top: 18px; max-width: 56ch; font-family: var(--font-text); font-size: 18px; line-height: 1.5; }
+  .g-intro span { color: var(--muted); }
+  .g :focus-visible { outline: 2px solid var(--color-base-content); outline-offset: 2px; }
+
+  /* One row of tools over the graph: search, what to show, zoom. All of it
+     needs the script, which takes the `hidden` off. */
+  .g-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 32px; }
+  .g-tools[hidden] { display: none; }
+  .g-search { flex: 0 1 240px; min-width: 0; height: 38px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; font-size: 15px; color: inherit; }
+  .g-search::placeholder { color: var(--muted); opacity: 1; }
+  .g-tools button { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .g-tools button:hover { background: color-mix(in srgb, var(--color-base-content) 9%, transparent); }
+  .g-tools button span { font-weight: 400; color: var(--muted); }
+  .g-tools i { width: 10px; height: 10px; border-radius: 50%; background: var(--k); }
+  .g-tools i.line { width: 16px; height: 2px; border-radius: 0; background: var(--muted); }
+  .g-tools [aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+  .g-tools [aria-pressed="false"] i { background: transparent; box-shadow: inset 0 0 0 2px var(--k, var(--muted)); }
+  .g-zoom { display: flex; margin-left: auto; }
+  .g-zoom button { min-width: 38px; justify-content: center; padding: 0 10px; font-size: 16px; }
+
+  .g-board { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; margin-top: 16px; }
+  .g-stage { overflow: hidden; border-radius: var(--radius-box); background: var(--sheet); touch-action: pan-y; }
+  .g-stage svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+  .g-stage.zoomed { cursor: grab; touch-action: none; }
+  .g-stage.moving { cursor: grabbing; }
+
+  /* Lines: a mention in the colour of what is mentioned, a fact in ink */
+  .g-line { stroke: var(--k, var(--color-base-content)); stroke-width: 1.75px; stroke-linecap: round; opacity: .6; transition: opacity .2s, stroke-width .2s; }
+  .g-line.fact, .g-line.shared { stroke-width: 1.25px; opacity: .4; }
+  .g-says { font: 600 11px var(--font-sans); fill: var(--color-base-content); text-anchor: middle; paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; opacity: 0; transition: opacity .2s; pointer-events: none; }
+
+  .g-node { cursor: pointer; transition: opacity .2s; }
+  .g-node text { text-anchor: middle; fill: var(--color-base-content); }
+  .g-node .hit { fill: transparent; }
+  .g-post rect { fill: var(--color-base-content); }
+  .g-post text { font: 700 14px var(--font-sans); fill: var(--color-base-100); }
+  /* An outline of the sheet's own colour keeps a label clear of the lines */
+  .g-thing text, .g-shared text { font-family: var(--font-text); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+  .g-thing text { font-size: 13px; font-weight: 500; }
+  .g-shared text { font-size: 12px; font-style: italic; }
+  .g-thing .dot { fill: var(--k); stroke: var(--sheet); stroke-width: 2px; }
+  .g-shared .dot { fill: var(--sheet); stroke: color-mix(in srgb, var(--color-base-content) 55%, var(--sheet)); stroke-width: 2px; }
+  .g-node:focus { outline: none; }
+  .g-node.picked .ring { stroke: var(--gaslight); stroke-width: 4px; }
+  .g-node:focus-visible .ring { stroke: var(--color-base-content); stroke-width: 2px; }
+  .g-node .ring { fill: none; }
+
+  /* Something is picked, pointed at or searched for: the rest steps back */
+  .focused .g-node:not(.on) { opacity: .16; }
+  .focused .g-line:not(.on) { opacity: .07; }
+  .focused .g-line.on { opacity: 1; stroke-width: 2.5px; }
+  .focused .g-says.on { opacity: 1; }
+  .g-stage .off { display: none; }
+
+  .g-panel { font-family: var(--font-text); font-size: 15px; line-height: 1.5; }
+  .g-panel h2 { font-family: var(--font-display); font-size: 24px; }
+  .g-panel .what { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .g-panel .what i { width: 10px; height: 10px; border-radius: 50%; background: var(--k, var(--color-base-content)); }
+  .g-panel .what button { margin-left: auto; padding: 4px 8px; border-radius: 999px; cursor: pointer; }
+  .g-panel .what button:hover { background: color-mix(in srgb, var(--color-base-content) 9%, transparent); }
+  .g-panel h3 { margin-top: 18px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .g-panel li { padding: 5px 0; border-bottom: 1px solid var(--rule); }
+  .g-panel .words { color: var(--muted); }
+  .g-panel a, .g-list a, .g-pairs a { font-weight: 600; text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; }
+  .g-panel a:hover, .g-list a:hover, .g-pairs a:hover { text-decoration-color: currentColor; }
+  .g-panel .go { display: inline-block; margin-top: 18px; }
+  .g-panel .hint { color: var(--muted); }
+
+  .g-section { margin-top: 72px; }
+  .g-section > p { margin-top: 10px; max-width: 60ch; font-family: var(--font-text); color: var(--muted); }
+  .g-pairs { margin-top: 24px; border-top: 1px solid var(--rule); font-family: var(--font-text); font-size: 16px; line-height: 1.5; }
+  .g-pairs > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .g-pairs h3 { font-family: var(--font-display); font-size: 18px; font-weight: 800; line-height: 1.3; }
+  .g-pairs h3 span { font-weight: 400; color: var(--muted); }
+  .g-pairs h3 a { font-weight: inherit; }
+  .g-pairs button { margin-left: 6px; padding: 2px 10px; border: 1px solid var(--rule); border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .g-pairs button:hover { background: color-mix(in srgb, var(--color-base-content) 9%, transparent); }
+
+  .g-list { columns: 3 300px; column-gap: 40px; margin-top: 24px; font-family: var(--font-text); font-size: 15px; line-height: 1.5; }
+  .g-list section { margin-bottom: 32px; }
+  .g-list h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; break-after: avoid; font-family: var(--font-display); font-size: 18px; font-weight: 800; }
+  .g-list h3 i { width: 11px; height: 11px; border-radius: 50%; background: var(--k); }
+  .g-list h3 span { font-size: 15px; font-weight: 400; color: var(--muted); }
+  .g-list li { break-inside: avoid; padding: 8px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 90px; }
+  .g-list li:target { background: color-mix(in srgb, var(--gaslight) 30%, transparent); }
+  .g-list p { color: var(--muted); }
+  .g-list p a { font-weight: 400; }
+  .g-source { margin-top: 28px; font-size: 14px; color: var(--muted); }
+  .g-source a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Too narrow for a panel beside the drawing: it becomes a card at the
+     bottom of the screen, there while something is picked */
+  @media (max-width: 1180px) {
+    .g-board { grid-template-columns: minmax(0, 1fr); }
+    .g-panel:not(.open) { display: none; }
+    .g-panel { position: sticky; z-index: 5; bottom: 12px; max-height: 46vh; overflow-y: auto; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--radius-box); background: var(--color-base-100); box-shadow: 0 14px 40px -14px rgba(16, 27, 63, .5); }
+  }
+  /* Phones: the tall drawing takes over (the script swaps them). Without the
+     script the wide one scrolls sideways. */
+  @media (max-width: 860px) {
+    .g-stage:not(.scripted) { overflow-x: auto; touch-action: auto; }
+    .g-stage:not(.scripted) svg { width: 900px; max-width: none; }
+    .g-stage.tall svg { max-width: 560px; margin: 0 auto; }
+    .g-search { flex: 1 1 100%; }
+    .g-pairs > li { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .g-line, .g-node, .g-says { transition: none; } }
+</style>
+</head>
+<body>
+
+  
+  
+
+
+
+
+
+
+
+
+
+<svg class="site-glass-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="site-glass-lens" filterUnits="userSpaceOnUse" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="soft"/>
+    <feImage result="bend" x="0" y="0" width="1" height="1" preserveAspectRatio="none"/>
+    <feDisplacementMap in="soft" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G" result="r0"/>
+    <feDisplacementMap in="soft" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G" result="g0"/>
+    <feDisplacementMap in="soft" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G" result="b0"/>
+    <feColorMatrix in="r0" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feColorMatrix in="g0" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="b0" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
+    <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1" result="seen"/>
+    <feColorMatrix in="seen" type="saturate" values="6" result="vivid"/>
+    <feImage result="light" x="0" y="0" width="1" height="1" preserveAspectRatio="none"/>
+    <feComposite in="vivid" in2="light" operator="in" result="rim"/>
+    <feMerge>
+      <feMergeNode in="seen"/>
+      <feMergeNode in="rim"/>
+    </feMerge>
+  </filter>
+
+  <filter id="site-glass-lens-menu" filterUnits="userSpaceOnUse" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="soft"/>
+    <feImage result="bend" x="0" y="0" width="1" height="1" preserveAspectRatio="none"/>
+    <feDisplacementMap in="soft" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G" result="r0"/>
+    <feDisplacementMap in="soft" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G" result="g0"/>
+    <feDisplacementMap in="soft" in2="bend" scale="0" xChannelSelector="R" yChannelSelector="G" result="b0"/>
+    <feColorMatrix in="r0" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feColorMatrix in="g0" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="b0" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
+    <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1" result="seen"/>
+    <feColorMatrix in="seen" type="saturate" values="6" result="vivid"/>
+    <feImage result="light" x="0" y="0" width="1" height="1" preserveAspectRatio="none"/>
+    <feComposite in="vivid" in2="light" operator="in" result="rim"/>
+    <feMerge>
+      <feMergeNode in="seen"/>
+      <feMergeNode in="rim"/>
+    </feMerge>
+  </filter>
+
+</svg>
+
+
+<div class="site-top">
+  
+<span class="site-glass" aria-hidden="true"><i></i><b></b></span>
+
+
+  <header class="site-nav" id="site-nav">
+
+    <a href="/index.html" class="site-brand" aria-label="Puyu's Blog — home">
+      <span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      Puyu's Blog
+    </a>
+
+    <nav class="site-links" aria-label="Main">
+      
+
+<a href="/index.html" >Home</a>
+
+<a href="/blog_index.html" >Blog</a>
+
+<a href="/table.html" >Table</a>
+
+<a href="/graph.html" aria-current="page">Graph</a>
+
+<a href="/page/about.html" >About</a>
+
+<a href="https://puyuwang.org" >Main site <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+     style="width:.75rem;height:.75rem;opacity:.5" fill="none" stroke="currentColor"
+     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+     ><path d="M6 3h7v7"/><path d="M13 3 4.5 11.5"/><path d="M11 13H3V5"/></svg></a>
+
+
+    </nav>
+
+    <!-- RSS: the readable subscribe page, which hands over the /feed.xml
+         address that every page also announces in its <head> -->
+    <a href="/feed.html" class="site-icon" aria-label="Subscribe by RSS" title="Subscribe by RSS">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path d="M3 2.5a1 1 0 0 1 1-1A10.5 10.5 0 0 1 14.5 12a1 1 0 1 1-2 0A8.5 8.5 0 0 0 4 3.5a1 1 0 0 1-1-1z"/>
+        <path d="M3 7.25a1 1 0 0 1 1-1A5.75 5.75 0 0 1 9.75 12a1 1 0 1 1-2 0A3.75 3.75 0 0 0 4 8.25a1 1 0 0 1-1-1z"/>
+        <circle cx="4.4" cy="11.6" r="1.6"/>
+      </svg>
+    </a>
+
+    <!-- Light/dark: flips the page's data-theme via daisyUI's theme-controller.
+         theme_head.html picks the starting theme; the script below keeps it. -->
+    <label class="site-icon swap" title="Dark mode">
+      <input type="checkbox" class="theme-controller" value="dark" aria-label="Dark mode" />
+      <svg class="swap-off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>
+      </svg>
+      <svg class="swap-on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/>
+      </svg>
+    </label>
+
+    <!-- Phone: opens the menu panel under the pill -->
+    <button type="button" class="site-icon site-menu" aria-label="Menu" aria-expanded="false" aria-controls="site-menu-panel">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+  </header>
+</div>
+
+
+<nav class="site-menu-panel" id="site-menu-panel" aria-label="Main">
+  
+<span class="site-glass" aria-hidden="true"><i></i><b></b></span>
+
+  
+
+<a href="/index.html" >Home</a>
+
+<a href="/blog_index.html" >Blog</a>
+
+<a href="/table.html" >Table</a>
+
+<a href="/graph.html" aria-current="page">Graph</a>
+
+<a href="/page/about.html" >About</a>
+
+<a href="https://puyuwang.org" >Main site <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"
+     style="width:.75rem;height:.75rem;opacity:.5" fill="none" stroke="currentColor"
+     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+     ><path d="M6 3h7v7"/><path d="M13 3 4.5 11.5"/><path d="M11 13H3V5"/></svg></a>
+
+
+</nav>
+
+<script>
+  (() => {
+    const header = document.getElementById('site-nav');
+    const panel = document.getElementById('site-menu-panel');
+
+    // Theme, part 2 of 2: theme_head.html has already set the theme in
+    // <head>; this ticks the switch to match, saves the visitor's choice
+    // when they flip it, and follows the device's setting until they do.
+    const toggle = header.querySelector('.theme-controller');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const saved = () => {
+      try { return localStorage.getItem('theme'); } catch (e) { return null; }
+    };
+    const apply = (theme) => {
+      toggle.checked = theme === 'dark';
+      document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'paper';
+    };
+    apply(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+    toggle.addEventListener('change', () => {
+      const theme = toggle.checked ? 'dark' : 'light';
+      apply(theme);
+      try { localStorage.setItem('theme', theme); } catch (e) {}
+    });
+    systemDark.addEventListener('change', (event) => {
+      if (!saved()) apply(event.matches ? 'dark' : 'light');
+    });
+    // Back/Forward can restore this page from the browser's cache exactly
+    // as it was left, so a theme switched on another page since then would
+    // not show. Re-read the choice whenever that happens.
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) apply(saved() || (systemDark.matches ? 'dark' : 'light'));
+    });
+
+    // Liquid glass (see the notes on glass() above). The glass is a flat
+    // slab BASE px thick, its rim rounded over the outer BEZEL px: rising
+    // RISE px more in a squircle, steep at the very edge and flattening
+    // out inward. Looking straight down at a point t px in from the rim,
+    // the line of sight meets the surface at a slant (the steeper the
+    // surface, the more), bends there by Snell's law, and reaches what is
+    // behind the glass further in, by the slab's depth there times the
+    // tangent of the bend. That pull is worked out once for every depth
+    // (pull below). Right at the rim it reaches far in; closer in, less
+    // and less, falling faster than t grows at first, so the rim shows
+    // what is far in, mirrored, and then what is a little further in,
+    // enlarged, until the glass is flat. Each piece of glass is a
+    // rectangle with round corners (the pill's are half its height, so its
+    // ends are round; the phone menu's are smaller); for each point of it
+    // the script finds t and which way the rim faces there (the outward
+    // normal, nx, ny). The pull, inward along the normal, is written into
+    // the map as red (across) and green (down), 128 meaning no move, and
+    // the filter's scale turns the map's ±127 back into ±most px. The
+    // second map is the ring of light, a thin line just inside the rim,
+    // brightest where the rim faces the light (from the top, a little to
+    // the left) or faces straight away from it. Both maps are drawn at
+    // twice the glass's size, so the steep rim stays smooth on any screen.
+    // Chromium only (navigator.userAgentData is Chromium's own).
+    const pill = document.querySelector('.site-top');
+    if (navigator.userAgentData && CSS.supports('backdrop-filter', 'url(#site-glass-lens)')) {
+      const BASE = 20;                 // px: the flat slab's thickness
+      const RISE = 19;                 // px: how much the rounded rim rises over it
+      const BEZEL = 24;                // px in from the rim, where the glass is flat
+      const INDEX = 1.5;               // how strongly glass bends light
+      const FRINGE = [1, 1.04, 1.08];  // red, green and blue bend this much
+      const LIGHT = [-0.5, -0.866];    // the light's direction: from the top, a little left
+      const DENSITY = 2;               // map pixels per CSS pixel
+
+      const STEP = 0.05;
+      const pull = new Float32Array(Math.ceil(BEZEL / STEP) + 1);
+      pull.forEach((_, k) => {
+        const u = Math.min(1, (k * STEP) / BEZEL);
+        const g = 1 - (1 - u) ** 4;    // the rim's height is RISE * g^¼
+        const slope = u === 0 ? Infinity : (RISE / BEZEL) * g ** -0.75 * (1 - u) ** 3;
+        const meet = Math.atan(slope);                 // the slant the line of sight meets
+        const onward = Math.asin(Math.sin(meet) / INDEX);  // and goes on at, in the glass
+        pull[k] = (BASE + RISE * g ** 0.25) * Math.tan(meet - onward);
+      });
+      const most = Math.max(...pull);
+      const pullAt = (t) => {
+        if (t >= BEZEL) return 0;
+        const k = Math.floor(t / STEP);
+        return pull[k] + (pull[k + 1] - pull[k]) * (t / STEP - k);
+      };
+
+      // The two maps for glass w × h px, its corners rounded to radius round
+      const draw = (w, h, round) => {
+        const cw = w * DENSITY;
+        const ch = h * DENSITY;
+        const canvas = document.createElement('canvas');
+        canvas.width = cw;
+        canvas.height = ch;
+        const ctx = canvas.getContext('2d');
+        const bend = ctx.createImageData(cw, ch);
+        const light = ctx.createImageData(cw, ch);
+        const sx = w / 2 - round;   // half the straight part of the top and bottom
+        const sy = h / 2 - round;   // and of the sides
+        for (let y = 0; y < ch; y += 1) {
+          for (let x = 0; x < cw; x += 1) {
+            const px = (x + 0.5) / DENSITY - w / 2;   // from the middle
+            const py = (y + 0.5) / DENSITY - h / 2;
+            const qx = Math.abs(px) - sx;   // how far past the straight parts
+            const qy = Math.abs(py) - sy;
+            let t;
+            let nx = 0;
+            let ny = 0;
+            if (qx > 0 && qy > 0) {         // in a round corner
+              const d = Math.hypot(qx, qy);
+              t = round - d;
+              nx = (Math.sign(px) * qx) / d;
+              ny = (Math.sign(py) * qy) / d;
+            } else if (qx > qy) {           // nearest a side
+              t = round - qx;
+              nx = Math.sign(px);
+            } else {                        // nearest the top or bottom
+              t = round - qy;
+              ny = Math.sign(py);
+            }
+            t = Math.max(0, t);
+            const inward = pullAt(t) / most;
+            const i = (y * cw + x) * 4;
+            bend.data[i] = 128 - Math.round(127 * nx * inward);
+            bend.data[i + 1] = 128 - Math.round(127 * ny * inward);
+            bend.data[i + 2] = 128;
+            bend.data[i + 3] = 255;
+            const facing = (nx * LIGHT[0] + ny * LIGHT[1]) ** 2;
+            const ring = Math.max(0, 1 - (t - 1.2) ** 2);   // a line about 2px wide
+            light.data[i] = light.data[i + 1] = light.data[i + 2] = 255;
+            light.data[i + 3] = Math.round(255 * facing * ring);
+          }
+        }
+        ctx.putImageData(bend, 0, 0);
+        const bendUrl = canvas.toDataURL();
+        ctx.putImageData(light, 0, 0);
+        return [bendUrl, canvas.toDataURL()];
+      };
+
+      // Fit the glass in host, and its lens filter, to host's size; and
+      // again whenever that changes. Returns the fitting, to call ahead.
+      const follow = (host, lens) => {
+        const glass = host.querySelector('.site-glass');
+        let size = '';
+        const fit = (width, height) => {
+          const w = Math.round(width);
+          const h = Math.round(height);
+          if (!w || !h || size === `${w}x${h}`) return;
+          size = `${w}x${h}`;
+          const round = Math.min(parseFloat(getComputedStyle(host).borderTopLeftRadius) || 0, w / 2, h / 2);
+          const urls = draw(w, h, round);
+          lens.setAttribute('width', w);
+          lens.setAttribute('height', h);
+          lens.querySelectorAll('feImage').forEach((map, k) => {
+            map.setAttribute('width', w);
+            map.setAttribute('height', h);
+            map.setAttribute('href', urls[k]);
+          });
+          lens.querySelectorAll('feDisplacementMap').forEach((step, c) => {
+            step.setAttribute('scale', (most * FRINGE[c] * 255) / 127);
+          });
+          glass.querySelector('b').style.backgroundImage = `url(${urls[1]})`;
+          glass.classList.add('refract');
+        };
+        new ResizeObserver(([entry]) => {
+          fit(entry.borderBoxSize[0].inlineSize, entry.borderBoxSize[0].blockSize);
+        }).observe(host);
+        return fit;
+      };
+
+      follow(pill, document.getElementById('site-glass-lens'));
+      const fitMenu = follow(panel, document.getElementById('site-glass-lens-menu'));
+
+      // The phone menu is hidden until opened, so it has no size to fit
+      // to. To have it open as glass straight away, lay it out once,
+      // unseen, when the page's fonts are in (they set the links' height)
+      // and the page is idle, and fit its glass then. Phones only.
+      document.fonts.ready.then(() => requestIdleCallback(() => {
+        if (panel.classList.contains('open')) return;
+        if (getComputedStyle(header.querySelector('.site-menu')).display === 'none') return;
+        panel.style.setProperty('display', 'flex');
+        panel.style.setProperty('visibility', 'hidden');
+        const box = panel.getBoundingClientRect();
+        panel.style.removeProperty('display');
+        panel.style.removeProperty('visibility');
+        fitMenu(box.width, box.height);
+      }, { timeout: 3000 }));
+    }
+
+    // The highlight follows the pointer across the pill and the menu
+    [header, panel].forEach((glass) => {
+      glass.addEventListener('pointermove', (e) => {
+        const r = glass.getBoundingClientRect();
+        glass.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        glass.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+      glass.addEventListener('pointerleave', () => {
+        glass.style.removeProperty('--mx');
+        glass.style.removeProperty('--my');
+      });
+    });
+
+    // Phone menu: open and close the panel; Escape or a click elsewhere
+    // closes it.
+    const menu = header.querySelector('.site-menu');
+    const setOpen = (open) => {
+      panel.classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', open);
+    };
+    menu.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target) && !panel.contains(e.target)) setOpen(false);
+    });
+  })();
+</script>
+
+  <main class="g">
+    <h1>The graph</h1>
+    <p class="g-intro">What the posts mention, and what connects them. Pick anything to follow its lines.
+      <span>7 of 9 posts, 42 things, 17 facts from Wikidata.</span></p>
+
+    <div class="g-tools" id="g-tools" hidden>
+      <input class="g-search" id="g-search" type="search" aria-label="Find on the graph" placeholder="Find a person, a book, 勋伯格…">
+      
+      <button type="button" data-kind="person" data-show="person" aria-pressed="true"><i></i>People <span>16</span></button>
+      
+      <button type="button" data-kind="work" data-show="work" aria-pressed="true"><i></i>Works <span>3</span></button>
+      
+      <button type="button" data-kind="place" data-show="place" aria-pressed="true"><i></i>Places <span>2</span></button>
+      
+      <button type="button" data-kind="idea" data-show="idea" aria-pressed="true"><i></i>Ideas <span>5</span></button>
+      
+      <button type="button" data-kind="thing" data-show="thing" aria-pressed="true"><i></i>Things <span>16</span></button>
+      
+      <button type="button" data-show="facts" aria-pressed="true"><i class="line"></i>Facts <span>17</span></button>
+      <div class="g-zoom" role="group" aria-label="Zoom">
+        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        <button type="button" data-zoom="reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="g-board">
+      <div class="g-stage" id="g-stage">
+        <svg id="g-svg" viewBox="0 0 900 673" role="group" aria-label="The graph. Everything on it is also in the list below.">
+          <g id="g-view">
+            <g aria-hidden="true">
+              
+              
+              <line class="g-line mention" data-edge="0" data-kind="place" x1="207.5" y1="552.4" x2="270.4" y2="620.9"/>
+              
+              
+              <line class="g-line mention" data-edge="1" data-kind="thing" x1="207.5" y1="552.4" x2="78.3" y2="564.5"/>
+              
+              
+              <line class="g-line mention" data-edge="2" data-kind="thing" x1="207.5" y1="552.4" x2="89.4" y2="615.9"/>
+              
+              
+              <line class="g-line mention" data-edge="3" data-kind="thing" x1="207.5" y1="552.4" x2="224.4" y2="465.8"/>
+              
+              
+              <line class="g-line mention" data-edge="4" data-kind="thing" x1="207.5" y1="552.4" x2="178.3" y2="612.4"/>
+              
+              
+              <line class="g-line mention" data-edge="5" data-kind="thing" x1="207.5" y1="552.4" x2="114.2" y2="467.7"/>
+              
+              
+              <line class="g-line mention" data-edge="6" data-kind="thing" x1="207.5" y1="552.4" x2="309.5" y2="533.0"/>
+              
+              
+              <line class="g-line mention" data-edge="7" data-kind="thing" x1="207.5" y1="552.4" x2="93.4" y2="524.2"/>
+              
+              
+              <line class="g-line mention" data-edge="8" data-kind="thing" x1="480.4" y1="555.9" x2="393.0" y2="550.3"/>
+              
+              
+              <line class="g-line mention" data-edge="9" data-kind="thing" x1="480.4" y1="555.9" x2="582.2" y2="519.9"/>
+              
+              
+              <line class="g-line mention" data-edge="10" data-kind="thing" x1="480.4" y1="555.9" x2="565.8" y2="576.5"/>
+              
+              
+              <line class="g-line mention" data-edge="11" data-kind="thing" x1="480.4" y1="555.9" x2="403.8" y2="602.5"/>
+              
+              
+              <line class="g-line mention" data-edge="12" data-kind="thing" x1="480.4" y1="555.9" x2="446.7" y2="497.1"/>
+              
+              
+              <line class="g-line mention" data-edge="13" data-kind="thing" x1="480.4" y1="555.9" x2="457.2" y2="595.5"/>
+              
+              
+              <line class="g-line mention" data-edge="14" data-kind="thing" x1="480.4" y1="555.9" x2="502.1" y2="495.4"/>
+              
+              
+              <line class="g-line mention" data-edge="15" data-kind="thing" x1="480.4" y1="555.9" x2="507.8" y2="596.1"/>
+              
+              
+              <line class="g-line mention" data-edge="16" data-kind="thing" x1="480.4" y1="555.9" x2="393.0" y2="510.0"/>
+              
+              
+              <line class="g-line mention" data-edge="17" data-kind="person" x1="194.8" y1="228.5" x2="259.6" y2="270.9"/>
+              
+              
+              <line class="g-line mention" data-edge="18" data-kind="idea" x1="194.8" y1="228.5" x2="168.9" y2="168.3"/>
+              
+              
+              <line class="g-line mention" data-edge="19" data-kind="work" x1="789.4" y1="555.3" x2="794.3" y2="592.7"/>
+              
+              
+              <line class="g-line mention" data-edge="20" data-kind="idea" x1="789.4" y1="555.3" x2="683.2" y2="544.2"/>
+              
+              
+              <line class="g-line mention" data-edge="21" data-kind="idea" x1="789.4" y1="555.3" x2="830.7" y2="505.2"/>
+              
+              
+              <line class="g-line mention" data-edge="22" data-kind="person" x1="236.3" y1="416.0" x2="316.7" y2="369.5"/>
+              
+              
+              <line class="g-line mention" data-edge="23" data-kind="person" x1="236.3" y1="416.0" x2="137.2" y2="386.2"/>
+              
+              
+              <line class="g-line mention" data-edge="24" data-kind="person" x1="620.9" y1="250.3" x2="772.9" y2="292.1"/>
+              
+              
+              <line class="g-line mention" data-edge="25" data-kind="person" x1="620.9" y1="250.3" x2="404.1" y2="212.1"/>
+              
+              
+              <line class="g-line mention" data-edge="26" data-kind="person" x1="620.9" y1="250.3" x2="531.8" y2="289.9"/>
+              
+              
+              <line class="g-line mention" data-edge="27" data-kind="person" x1="620.9" y1="250.3" x2="640.4" y2="117.7"/>
+              
+              
+              <line class="g-line mention" data-edge="28" data-kind="person" x1="620.9" y1="250.3" x2="424.6" y2="308.3"/>
+              
+              
+              <line class="g-line mention" data-edge="29" data-kind="person" x1="620.9" y1="250.3" x2="742.4" y2="241.1"/>
+              
+              
+              <line class="g-line mention" data-edge="30" data-kind="person" x1="620.9" y1="250.3" x2="533.2" y2="175.3"/>
+              
+              
+              <line class="g-line mention" data-edge="31" data-kind="person" x1="620.9" y1="250.3" x2="640.1" y2="370.5"/>
+              
+              
+              <line class="g-line mention" data-edge="32" data-kind="person" x1="620.9" y1="250.3" x2="542.6" y2="111.9"/>
+              
+              
+              <line class="g-line mention" data-edge="33" data-kind="person" x1="620.9" y1="250.3" x2="766.0" y2="199.9"/>
+              
+              
+              <line class="g-line mention" data-edge="34" data-kind="person" x1="620.9" y1="250.3" x2="455.3" y2="252.4"/>
+              
+              
+              <line class="g-line mention" data-edge="35" data-kind="person" x1="620.9" y1="250.3" x2="568.2" y2="330.2"/>
+              
+              
+              <line class="g-line mention" data-edge="36" data-kind="person" x1="620.9" y1="250.3" x2="718.9" y2="159.6"/>
+              
+              
+              <line class="g-line mention" data-edge="37" data-kind="work" x1="620.9" y1="250.3" x2="736.6" y2="333.1"/>
+              
+              
+              <line class="g-line mention" data-edge="38" data-kind="place" x1="620.9" y1="250.3" x2="648.7" y2="312.8"/>
+              
+              
+              <line class="g-line mention" data-edge="39" data-kind="idea" x1="620.9" y1="250.3" x2="570.5" y2="54.6"/>
+              
+              
+              <line class="g-line mention" data-edge="40" data-kind="person" x1="435.5" y1="30.8" x2="542.6" y2="111.9"/>
+              
+              
+              <line class="g-line mention" data-edge="41" data-kind="work" x1="435.5" y1="30.8" x2="442.3" y2="130.6"/>
+              
+              
+              <line class="g-line mention" data-edge="42" data-kind="idea" x1="435.5" y1="30.8" x2="359.9" y2="62.4"/>
+              
+              
+              <line class="g-line fact" data-edge="43" x1="766.0" y1="199.9" x2="718.9" y2="159.6"/>
+              
+              
+              <line class="g-line fact" data-edge="44" x1="93.4" y1="524.2" x2="78.3" y2="564.5"/>
+              
+              
+              <line class="g-line fact" data-edge="45" x1="93.4" y1="524.2" x2="114.2" y2="467.7"/>
+              
+              
+              <line class="g-line fact" data-edge="46" x1="178.3" y1="612.4" x2="78.3" y2="564.5"/>
+              
+              
+              <line class="g-line fact" data-edge="47" x1="89.4" y1="615.9" x2="78.3" y2="564.5"/>
+              
+              
+              <line class="g-line fact" data-edge="48" x1="114.2" y1="467.7" x2="78.3" y2="564.5"/>
+              
+              
+              <line class="g-line fact" data-edge="49" x1="442.3" y1="130.6" x2="542.6" y2="111.9"/>
+              
+              
+              <line class="g-line shared" data-edge="50" x1="404.1" y1="212.1" x2="292.6" y2="214.7"/>
+              
+              
+              <line class="g-line shared" data-edge="51" x1="259.6" y1="270.9" x2="292.6" y2="214.7"/>
+              
+              
+              <line class="g-line shared" data-edge="52" x1="259.6" y1="270.9" x2="200.7" y2="316.6"/>
+              
+              
+              <line class="g-line shared" data-edge="53" x1="137.2" y1="386.2" x2="200.7" y2="316.6"/>
+              
+              
+              <line class="g-line shared" data-edge="54" x1="259.6" y1="270.9" x2="320.3" y2="326.8"/>
+              
+              
+              <line class="g-line shared" data-edge="55" x1="316.7" y1="369.5" x2="320.3" y2="326.8"/>
+              
+              
+              <line class="g-line shared" data-edge="56" x1="424.6" y1="308.3" x2="320.3" y2="326.8"/>
+              
+              
+              <line class="g-line shared" data-edge="57" x1="455.3" y1="252.4" x2="349.2" y2="253.3"/>
+              
+              
+              <line class="g-line shared" data-edge="58" x1="404.1" y1="212.1" x2="349.2" y2="253.3"/>
+              
+              
+              <line class="g-line shared" data-edge="59" x1="259.6" y1="270.9" x2="349.2" y2="253.3"/>
+              
+            </g>
+            
+            
+            <a class="g-node g-post" href="#p-20260917-DailyPost" data-node="p-20260917-DailyPost" transform="translate(207.5 552.4)" aria-label="I bought a Windows Phone in 2026, post">
+              
+              <rect class="box" x="-70.9" y="-34.25" width="141.8" height="68.5" rx="12"/>
+              <rect class="ring" x="-73.9" y="-37.25" width="147.8" height="74.5" rx="15"/>
+              
+              <text><tspan x="0" y="-12.6">I bought a</tspan><tspan x="0" y="4.9">Windows Phone</tspan><tspan x="0" y="22.4">in 2026</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q30340" data-node="Q30340" data-kind="place" transform="translate(270.4 620.9)" aria-label="Zhengzhou, capital of Henan, China">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Zhengzhou</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q4885200" data-node="Q4885200" data-kind="thing" transform="translate(78.3 564.5)" aria-label="Windows Phone, mobile operating system by Microsoft">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Windows Phone</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q17637202" data-node="Q17637202" data-kind="thing" transform="translate(89.4 615.9)" aria-label="Nokia Lumia 635, smartphone">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Nokia Lumia</tspan><tspan x="0" y="38.2">635</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q617418" data-node="Q617418" data-kind="thing" transform="translate(224.4 465.8)" aria-label="Huawei Ascend W1, smartphone">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Huawei Ascend</tspan><tspan x="0" y="38.2">W1</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q15104802" data-node="Q15104802" data-kind="thing" transform="translate(178.3 612.4)" aria-label="Nokia Lumia 1320, Windows Phone smartphone by Nokia">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Nokia Lumia</tspan><tspan x="0" y="38.2">1320</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q18845397" data-node="Q18845397" data-kind="thing" transform="translate(114.2 467.7)" aria-label="Windows 10 Mobile, mobile operating system by Microsoft">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Windows 10</tspan><tspan x="0" y="38.2">Mobile</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q283233" data-node="Q283233" data-kind="thing" transform="translate(309.5 533.0)" aria-label="WeChat, messaging, social media and payment app">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">WeChat</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q1164682" data-node="Q1164682" data-kind="thing" transform="translate(93.4 524.2)" aria-label="MixRadio, music streaming service">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">MixRadio</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-post" href="#p-20260822-GarlicButterPrawns" data-node="p-20260822-GarlicButterPrawns" transform="translate(480.4 555.9)" aria-label="Garlic Butter Prawns, post">
+              
+              <rect class="box" x="-58.55" y="-25.5" width="117.1" height="51.0" rx="12"/>
+              <rect class="ring" x="-61.55" y="-28.5" width="123.1" height="57.0" rx="15"/>
+              
+              <text><tspan x="0" y="-3.9">Garlic Butter</tspan><tspan x="0" y="13.6">Prawns</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q34172" data-node="Q34172" data-kind="thing" transform="translate(393.0 550.3)" aria-label="Butter, dairy product">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Butter</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q7504001" data-node="Q7504001" data-kind="thing" transform="translate(582.2 519.9)" aria-label="Shrimp and prawn, seafood">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Shrimp and</tspan><tspan x="0" y="38.2">prawn</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q21546392" data-node="Q21546392" data-kind="thing" transform="translate(565.8 576.5)" aria-label="Garlic, culinary ingredient">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Garlic</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q3215980" data-node="Q3215980" data-kind="thing" transform="translate(403.8 602.5)" aria-label="Thyme, culinary and medicinal herb">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Thyme</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q38859" data-node="Q38859" data-kind="thing" transform="translate(446.7 497.1)" aria-label="Basil, herb">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Basil</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q65522500" data-node="Q65522500" data-kind="thing" transform="translate(457.2 595.5)" aria-label="Parsley, green leafy herb">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Parsley</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q68315046" data-node="Q68315046" data-kind="thing" transform="translate(502.1 495.4)" aria-label="Rosemary, culinary and medicinal herb">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Rosemary</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q3406628" data-node="Q3406628" data-kind="thing" transform="translate(507.8 596.1)" aria-label="Onion, vegetable">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Onion</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q41534" data-node="Q41534" data-kind="thing" transform="translate(393.0 510.0)" aria-label="Starch, carbohydrate">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Starch</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-post" href="#p-20240724" data-node="p-20240724" transform="translate(194.8 228.5)" aria-label="Note for 24-07-24, post">
+              
+              <rect class="box" x="-48.3" y="-25.5" width="96.6" height="51.0" rx="12"/>
+              <rect class="ring" x="-51.3" y="-28.5" width="102.6" height="57.0" rx="15"/>
+              
+              <text><tspan x="0" y="-3.9">Note for</tspan><tspan x="0" y="13.6">24-07-24</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q184750" data-node="Q184750" data-kind="person" transform="translate(259.6 270.9)" aria-label="Slavoj Žižek, Slovenian philosopher, born 1949">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Slavoj Žižek</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q1724007" data-node="Q1724007" data-kind="idea" transform="translate(168.9 168.3)" aria-label="Kantianism, philosophy originating with Immanuel Kant">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Kantianism</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-post" href="#p-20240720_Chinese_Coinage" data-node="p-20240720_Chinese_Coinage" transform="translate(789.4 555.3)" aria-label="Chinese Coinage, post">
+              
+              <rect class="box" x="-73.55" y="-16.75" width="147.1" height="33.5" rx="12"/>
+              <rect class="ring" x="-76.55" y="-19.75" width="153.1" height="39.5" rx="15"/>
+              
+              <text><tspan x="0" y="4.9">Chinese Coinage</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#35724195" data-node="35724195" data-kind="work" transform="translate(794.3 592.7)" aria-label="《中国货币史》, book, on Douban">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">《中国货币史》</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q4752816" data-node="Q4752816" data-kind="idea" transform="translate(683.2 544.2)" aria-label="Ancient Chinese coinage, coins of ancient China">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Ancient</tspan><tspan x="0" y="38.2">Chinese</tspan><tspan x="0" y="54.5">coinage</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q631286" data-node="Q631286" data-kind="idea" transform="translate(830.7 505.2)" aria-label="Numismatics, study of coins and paper money">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Numismatics</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-post" href="#p-reading202407" data-node="p-reading202407" transform="translate(236.3 416.0)" aria-label="Reading, post">
+              
+              <rect class="box" x="-41.95" y="-16.75" width="83.9" height="33.5" rx="12"/>
+              <rect class="ring" x="-44.95" y="-19.75" width="89.9" height="39.5" rx="15"/>
+              
+              <text><tspan x="0" y="4.9">Reading</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q188903" data-node="Q188903" data-kind="person" transform="translate(316.7 369.5)" aria-label="Mencius, Confucian philosopher, 372–289 BC">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Mencius</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q477291" data-node="Q477291" data-kind="person" transform="translate(137.2 386.2)" aria-label="King Hui of Wei, ruler of Wei, 369–319 BC">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">King Hui of Wei</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-post" href="#p-LifeWriting" data-node="p-LifeWriting" transform="translate(620.9 250.3)" aria-label="LifeWriting 课程小结, post">
+              
+              <rect class="box" x="-78.1" y="-25.5" width="156.2" height="51.0" rx="12"/>
+              <rect class="ring" x="-81.1" y="-28.5" width="162.2" height="57.0" rx="15"/>
+              
+              <text lang="zh-Hans"><tspan x="0" y="-3.9">LifeWriting 课程小</tspan><tspan x="0" y="13.6">结</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q64734865" data-node="Q64734865" data-kind="person" transform="translate(772.9 292.1)" aria-label="Yunte Huang, writer">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Yunte Huang</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q82925" data-node="Q82925" data-kind="person" transform="translate(404.1 212.1)" aria-label="Joseph Conrad, Polish-British writer, 1857–1924">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Joseph Conrad</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q334086" data-node="Q334086" data-kind="person" transform="translate(531.8 289.9)" aria-label="Lin Yutang, novelist and philosopher, 1895–1976">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Lin Yutang</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q314210" data-node="Q314210" data-kind="person" transform="translate(640.4 117.7)" aria-label="Tao Yuanming, poet, 365–427">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Tao Yuanming</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q1154748" data-node="Q1154748" data-kind="person" transform="translate(424.6 308.3)" aria-label="Jin Shengtan, Chinese writer">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Jin Shengtan</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q7635294" data-node="Q7635294" data-kind="person" transform="translate(742.4 241.1)" aria-label="Sui Sin Far, Canadian writer, 1865–1914">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Sui Sin Far</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q220480" data-node="Q220480" data-kind="person" transform="translate(533.2 175.3)" aria-label="Zora Neale Hurston, novelist and folklorist, 1891–1960">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Zora Neale</tspan><tspan x="0" y="38.2">Hurston</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q7091" data-node="Q7091" data-kind="person" transform="translate(640.1 370.5)" aria-label="Évariste Galois, mathematician, 1811–1832">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Évariste Galois</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q154770" data-node="Q154770" data-kind="person" transform="translate(542.6 111.9)" aria-label="Arnold Schoenberg, composer, 1874–1951">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="12"/>
+              <circle class="dot" r="9"/>
+              
+              <text><tspan x="0" y="25.0">Arnold</tspan><tspan x="0" y="41.2">Schoenberg</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q389624" data-node="Q389624" data-kind="person" transform="translate(766.0 199.9)" aria-label="Charlie Chan, fictional character">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Charlie Chan</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q23114" data-node="Q23114" data-kind="person" transform="translate(455.3 252.4)" aria-label="Lu Xun, novelist and essayist, 1881–1936">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Lu Xun</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q1357701" data-node="Q1357701" data-kind="person" transform="translate(568.2 330.2)" aria-label="Fu Manchu, villain of Sax Rohmer&#39;s novels">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Fu Manchu</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q5071586" data-node="Q5071586" data-kind="person" transform="translate(718.9 159.6)" aria-label="Chang Apana, Chinese American police officer">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Chang Apana</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q14981259" data-node="Q14981259" data-kind="work" transform="translate(736.6 333.1)" aria-label="The Woman Warrior, by Maxine Hong Kingston, 1976">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">The Woman</tspan><tspan x="0" y="38.2">Warrior</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q1541161" data-node="Q1541161" data-kind="place" transform="translate(648.7 312.8)" aria-label="Lingnan University, university in Hong Kong">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Lingnan</tspan><tspan x="0" y="38.2">University</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q17148152" data-node="Q17148152" data-kind="idea" transform="translate(570.5 54.6)" aria-label="Life writing, recording of memories and experiences">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Life writing</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-post" href="#p-2017" data-node="p-2017" transform="translate(435.5 30.8)" aria-label="看勳伯格的和聲學, post">
+              
+              <rect class="box" x="-71.8" y="-16.75" width="143.6" height="33.5" rx="12"/>
+              <rect class="ring" x="-74.8" y="-19.75" width="149.6" height="39.5" rx="15"/>
+              
+              <text lang="zh-Hant"><tspan x="0" y="4.9">看勳伯格的和聲學</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q27607412" data-node="Q27607412" data-kind="work" transform="translate(442.3 130.6)" aria-label="Harmonielehre, book by Arnold Schoenberg, 1911">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Harmonielehre</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-thing" href="#Q3029382" data-node="Q3029382" data-kind="idea" transform="translate(359.9 62.4)" aria-label="Consonance and dissonance, categories of sounds heard together">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="9"/>
+              <circle class="dot" r="6"/>
+              
+              <text><tspan x="0" y="22.0">Consonance and</tspan><tspan x="0" y="38.2">dissonance</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-shared" href="#Q28389" data-node="Q28389" transform="translate(292.6 214.7)" aria-label="screenwriter, occupation">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="8"/>
+              <circle class="dot" r="5"/>
+              
+              <text><tspan x="0" y="20.0">screenwriter</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-shared" href="#Q82955" data-node="Q82955" transform="translate(200.7 316.6)" aria-label="politician, occupation">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="8"/>
+              <circle class="dot" r="5"/>
+              
+              <text><tspan x="0" y="20.0">politician</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-shared" href="#Q4964182" data-node="Q4964182" transform="translate(320.3 326.8)" aria-label="philosopher, occupation">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="8"/>
+              <circle class="dot" r="5"/>
+              
+              <text><tspan x="0" y="20.0">philosopher</tspan></text>
+            </a>
+            
+            
+            <a class="g-node g-shared" href="#Q11774202" data-node="Q11774202" transform="translate(349.2 253.3)" aria-label="essayist, occupation">
+              
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="8"/>
+              <circle class="dot" r="5"/>
+              
+              <text><tspan x="0" y="20.0">essayist</tspan></text>
+            </a>
+            
+            <g aria-hidden="true">
+              
+              
+              <text class="g-says" data-says="43" x="742.5" y="179.8">inspired by</text>
+              
+              
+              <text class="g-says" data-says="44" x="85.8" y="544.4">operating system</text>
+              
+              
+              <text class="g-says" data-says="45" x="103.8" y="496.0">operating system</text>
+              
+              
+              <text class="g-says" data-says="46" x="128.3" y="588.5">operating system</text>
+              
+              
+              <text class="g-says" data-says="47" x="83.8" y="590.2">operating system</text>
+              
+              
+              <text class="g-says" data-says="48" x="96.2" y="516.1">part of the series</text>
+              
+              
+              <text class="g-says" data-says="49" x="492.5" y="121.2">author</text>
+              
+            </g>
+          </g>
+        </svg>
+      </div>
+      <aside class="g-panel" id="g-panel" aria-live="polite" aria-label="About what is picked">
+        <p class="hint">Filled boxes are posts. Dots are what they mention, coloured by kind. A ring is something that things in different posts have in common.</p>
+      </aside>
+    </div>
+
+    
+    <section class="g-section" aria-labelledby="g-pairs-title">
+      <h2 id="g-pairs-title">How the posts connect</h2>
+      <ul class="g-pairs">
+        
+        <li>
+          <h3><a href="#p-20240724" data-pick="p-20240724">Note for 24-07-24</a> <span>and</span> <a href="#p-reading202407" data-pick="p-reading202407">Reading</a></h3>
+          <ul>
+            
+            <li><a href="#Q184750" data-pick="Q184750">Slavoj Žižek</a> and <a href="#Q477291" data-pick="Q477291">King Hui of Wei</a> have the same occupation: <a href="#Q82955" data-pick="Q82955">politician</a>.
+              <button type="button" data-path="p-20240724 Q184750 Q82955 Q477291 p-reading202407" hidden>Show</button>
+            </li>
+            
+            <li><a href="#Q184750" data-pick="Q184750">Slavoj Žižek</a> and <a href="#Q188903" data-pick="Q188903">Mencius</a> have the same occupation: <a href="#Q4964182" data-pick="Q4964182">philosopher</a>.
+              <button type="button" data-path="p-20240724 Q184750 Q4964182 Q188903 p-reading202407" hidden>Show</button>
+            </li>
+            
+          </ul>
+        </li>
+        
+        <li>
+          <h3><a href="#p-20240724" data-pick="p-20240724">Note for 24-07-24</a> <span>and</span> <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></h3>
+          <ul>
+            
+            <li><a href="#Q184750" data-pick="Q184750">Slavoj Žižek</a> and <a href="#Q82925" data-pick="Q82925">Joseph Conrad</a> have the same occupation: <a href="#Q28389" data-pick="Q28389">screenwriter</a>.
+              <button type="button" data-path="p-20240724 Q184750 Q28389 Q82925 p-LifeWriting" hidden>Show</button>
+            </li>
+            
+            <li><a href="#Q184750" data-pick="Q184750">Slavoj Žižek</a> and <a href="#Q1154748" data-pick="Q1154748">Jin Shengtan</a> have the same occupation: <a href="#Q4964182" data-pick="Q4964182">philosopher</a>.
+              <button type="button" data-path="p-20240724 Q184750 Q4964182 Q1154748 p-LifeWriting" hidden>Show</button>
+            </li>
+            
+            <li><a href="#Q184750" data-pick="Q184750">Slavoj Žižek</a>, <a href="#Q23114" data-pick="Q23114">Lu Xun</a> and <a href="#Q82925" data-pick="Q82925">Joseph Conrad</a> have the same occupation: <a href="#Q11774202" data-pick="Q11774202">essayist</a>.
+              <button type="button" data-path="p-20240724 Q184750 Q11774202 Q23114 Q82925 p-LifeWriting" hidden>Show</button>
+            </li>
+            
+          </ul>
+        </li>
+        
+        <li>
+          <h3><a href="#p-reading202407" data-pick="p-reading202407">Reading</a> <span>and</span> <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></h3>
+          <ul>
+            
+            <li><a href="#Q188903" data-pick="Q188903">Mencius</a> and <a href="#Q1154748" data-pick="Q1154748">Jin Shengtan</a> have the same occupation: <a href="#Q4964182" data-pick="Q4964182">philosopher</a>.
+              <button type="button" data-path="p-reading202407 Q188903 Q4964182 Q1154748 p-LifeWriting" hidden>Show</button>
+            </li>
+            
+          </ul>
+        </li>
+        
+        <li>
+          <h3><a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a> <span>and</span> <a href="#p-2017" data-pick="p-2017" lang="zh-Hant">看勳伯格的和聲學</a></h3>
+          <ul>
+            
+            <li>Both mention <a href="#Q154770" data-pick="Q154770">Arnold Schoenberg</a>.
+              <button type="button" data-path="p-LifeWriting Q154770 p-2017" hidden>Show</button>
+            </li>
+            
+          </ul>
+        </li>
+        
+      </ul>
+    </section>
+    
+
+    <section class="g-section" aria-labelledby="g-list-title">
+      <h2 id="g-list-title">Everything on it</h2>
+      <div class="g-list">
+        <section>
+          <h3>Posts <span>7</span></h3>
+          <ul>
+            
+            <li id="p-20260917-DailyPost"><a href="/post/20260917-DailyPost.html" lang="en">I bought a Windows Phone in 2026</a>
+              <p>17 September 2026, mentions <a href="#Q30340" data-pick="Q30340">Zhengzhou</a>, <a href="#Q4885200" data-pick="Q4885200">Windows Phone</a>, <a href="#Q17637202" data-pick="Q17637202">Nokia Lumia 635</a>, <a href="#Q617418" data-pick="Q617418">Huawei Ascend W1</a>, <a href="#Q15104802" data-pick="Q15104802">Nokia Lumia 1320</a>, <a href="#Q18845397" data-pick="Q18845397">Windows 10 Mobile</a>, <a href="#Q283233" data-pick="Q283233">WeChat</a> and <a href="#Q1164682" data-pick="Q1164682">MixRadio</a></p></li>
+            
+            <li id="p-20260822-GarlicButterPrawns"><a href="/post/20260822-GarlicButterPrawns.html" lang="en">Garlic Butter Prawns</a>
+              <p>22 August 2026, mentions <a href="#Q34172" data-pick="Q34172">Butter</a>, <a href="#Q7504001" data-pick="Q7504001">Shrimp and prawn</a>, <a href="#Q21546392" data-pick="Q21546392">Garlic</a>, <a href="#Q3215980" data-pick="Q3215980">Thyme</a>, <a href="#Q38859" data-pick="Q38859">Basil</a>, <a href="#Q65522500" data-pick="Q65522500">Parsley</a>, <a href="#Q68315046" data-pick="Q68315046">Rosemary</a>, <a href="#Q3406628" data-pick="Q3406628">Onion</a> and <a href="#Q41534" data-pick="Q41534">Starch</a></p></li>
+            
+            <li id="p-20240724"><a href="/post/20240724.html" lang="en">Note for 24-07-24</a>
+              <p>24 July 2024, mentions <a href="#Q184750" data-pick="Q184750">Slavoj Žižek</a> and <a href="#Q1724007" data-pick="Q1724007">Kantianism</a></p></li>
+            
+            <li id="p-20240720_Chinese_Coinage"><a href="/post/20240720_Chinese_Coinage.html" lang="en">Chinese Coinage</a>
+              <p>20 July 2024, mentions <a href="#35724195" data-pick="35724195">《中国货币史》</a>, <a href="#Q4752816" data-pick="Q4752816">Ancient Chinese coinage</a> and <a href="#Q631286" data-pick="Q631286">Numismatics</a></p></li>
+            
+            <li id="p-reading202407"><a href="/post/reading202407.html" lang="en">Reading</a>
+              <p>20 July 2024, mentions <a href="#Q188903" data-pick="Q188903">Mencius</a> and <a href="#Q477291" data-pick="Q477291">King Hui of Wei</a></p></li>
+            
+            <li id="p-LifeWriting"><a href="/post/LifeWriting.html" lang="zh-Hans">LifeWriting 课程小结</a>
+              <p>10 September 2020, mentions <a href="#Q64734865" data-pick="Q64734865">Yunte Huang</a>, <a href="#Q82925" data-pick="Q82925">Joseph Conrad</a>, <a href="#Q334086" data-pick="Q334086">Lin Yutang</a>, <a href="#Q314210" data-pick="Q314210">Tao Yuanming</a>, <a href="#Q1154748" data-pick="Q1154748">Jin Shengtan</a>, <a href="#Q7635294" data-pick="Q7635294">Sui Sin Far</a>, <a href="#Q220480" data-pick="Q220480">Zora Neale Hurston</a>, <a href="#Q7091" data-pick="Q7091">Évariste Galois</a>, <a href="#Q154770" data-pick="Q154770">Arnold Schoenberg</a>, <a href="#Q389624" data-pick="Q389624">Charlie Chan</a>, <a href="#Q23114" data-pick="Q23114">Lu Xun</a>, <a href="#Q1357701" data-pick="Q1357701">Fu Manchu</a>, <a href="#Q5071586" data-pick="Q5071586">Chang Apana</a>, <a href="#Q14981259" data-pick="Q14981259">The Woman Warrior</a>, <a href="#Q1541161" data-pick="Q1541161">Lingnan University</a> and <a href="#Q17148152" data-pick="Q17148152">Life writing</a></p></li>
+            
+            <li id="p-2017"><a href="/post/2017.html" lang="zh-Hant">看勳伯格的和聲學</a>
+              <p>1 January 2017, mentions <a href="#Q154770" data-pick="Q154770">Arnold Schoenberg</a>, <a href="#Q27607412" data-pick="Q27607412">Harmonielehre</a> and <a href="#Q3029382" data-pick="Q3029382">Consonance and dissonance</a></p></li>
+            
+          </ul>
+        </section>
+        
+        
+        
+        <section data-kind="person">
+          <h3><i></i>People <span>16</span></h3>
+          <ul>
+            
+            <li id="Q154770"><a href="http://www.wikidata.org/entity/Q154770" lang="en">Arnold Schoenberg</a>, composer, 1874–1951
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a> and <a href="#p-2017" data-pick="p-2017" lang="zh-Hant">看勳伯格的和聲學</a></p></li>
+            
+            <li id="Q5071586"><a href="http://www.wikidata.org/entity/Q5071586" lang="en">Chang Apana</a>, Chinese American police officer
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></p></li>
+            
+            <li id="Q389624"><a href="http://www.wikidata.org/entity/Q389624" lang="en">Charlie Chan</a>, fictional character
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a>. Inspired by: <a href="#Q5071586" data-pick="Q5071586">Chang Apana</a></p></li>
+            
+            <li id="Q1357701"><a href="http://www.wikidata.org/entity/Q1357701" lang="en">Fu Manchu</a>, villain of Sax Rohmer&#39;s novels
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></p></li>
+            
+            <li id="Q1154748"><a href="http://www.wikidata.org/entity/Q1154748" lang="en">Jin Shengtan</a>, Chinese writer
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a>. Occupation: <a href="#Q4964182" data-pick="Q4964182">philosopher</a></p></li>
+            
+            <li id="Q82925"><a href="http://www.wikidata.org/entity/Q82925" lang="en">Joseph Conrad</a>, Polish-British writer, 1857–1924
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a>. Occupation: <a href="#Q28389" data-pick="Q28389">screenwriter</a>. Occupation: <a href="#Q11774202" data-pick="Q11774202">essayist</a></p></li>
+            
+            <li id="Q477291"><a href="http://www.wikidata.org/entity/Q477291" lang="en">King Hui of Wei</a>, ruler of Wei, 369–319 BC
+              <p>In <a href="#p-reading202407" data-pick="p-reading202407">Reading</a>. Occupation: <a href="#Q82955" data-pick="Q82955">politician</a></p></li>
+            
+            <li id="Q334086"><a href="http://www.wikidata.org/entity/Q334086" lang="en">Lin Yutang</a>, novelist and philosopher, 1895–1976
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></p></li>
+            
+            <li id="Q23114"><a href="http://www.wikidata.org/entity/Q23114" lang="en">Lu Xun</a>, novelist and essayist, 1881–1936
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a>. Occupation: <a href="#Q11774202" data-pick="Q11774202">essayist</a></p></li>
+            
+            <li id="Q188903"><a href="http://www.wikidata.org/entity/Q188903" lang="en">Mencius</a>, Confucian philosopher, 372–289 BC
+              <p>In <a href="#p-reading202407" data-pick="p-reading202407">Reading</a>. Occupation: <a href="#Q4964182" data-pick="Q4964182">philosopher</a></p></li>
+            
+            <li id="Q184750"><a href="http://www.wikidata.org/entity/Q184750" lang="en">Slavoj Žižek</a>, Slovenian philosopher, born 1949
+              <p>In <a href="#p-20240724" data-pick="p-20240724">Note for 24-07-24</a>. Occupation: <a href="#Q28389" data-pick="Q28389">screenwriter</a>. Occupation: <a href="#Q82955" data-pick="Q82955">politician</a>. Occupation: <a href="#Q4964182" data-pick="Q4964182">philosopher</a>. Occupation: <a href="#Q11774202" data-pick="Q11774202">essayist</a></p></li>
+            
+            <li id="Q7635294"><a href="http://www.wikidata.org/entity/Q7635294" lang="en">Sui Sin Far</a>, Canadian writer, 1865–1914
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></p></li>
+            
+            <li id="Q314210"><a href="http://www.wikidata.org/entity/Q314210" lang="en">Tao Yuanming</a>, poet, 365–427
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></p></li>
+            
+            <li id="Q64734865"><a href="http://www.wikidata.org/entity/Q64734865" lang="en">Yunte Huang</a>, writer
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></p></li>
+            
+            <li id="Q220480"><a href="http://www.wikidata.org/entity/Q220480" lang="en">Zora Neale Hurston</a>, novelist and folklorist, 1891–1960
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></p></li>
+            
+            <li id="Q7091"><a href="http://www.wikidata.org/entity/Q7091" lang="en">Évariste Galois</a>, mathematician, 1811–1832
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></p></li>
+            
+          </ul>
+        </section>
+        
+        
+        
+        
+        <section data-kind="work">
+          <h3><i></i>Works <span>3</span></h3>
+          <ul>
+            
+            <li id="Q27607412"><a href="http://www.wikidata.org/entity/Q27607412" lang="en">Harmonielehre</a>, book by Arnold Schoenberg, 1911
+              <p>In <a href="#p-2017" data-pick="p-2017" lang="zh-Hant">看勳伯格的和聲學</a>. Author: <a href="#Q154770" data-pick="Q154770">Arnold Schoenberg</a></p></li>
+            
+            <li id="Q14981259"><a href="http://www.wikidata.org/entity/Q14981259" lang="en">The Woman Warrior</a>, by Maxine Hong Kingston, 1976
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></p></li>
+            
+            <li id="35724195"><a href="https://book.douban.com/subject/35724195/" lang="en">《中国货币史》</a>, book, on Douban
+              <p>In <a href="#p-20240720_Chinese_Coinage" data-pick="p-20240720_Chinese_Coinage">Chinese Coinage</a></p></li>
+            
+          </ul>
+        </section>
+        
+        
+        
+        
+        <section data-kind="place">
+          <h3><i></i>Places <span>2</span></h3>
+          <ul>
+            
+            <li id="Q1541161"><a href="http://www.wikidata.org/entity/Q1541161" lang="en">Lingnan University</a>, university in Hong Kong
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></p></li>
+            
+            <li id="Q30340"><a href="http://www.wikidata.org/entity/Q30340" lang="en">Zhengzhou</a>, capital of Henan, China
+              <p>In <a href="#p-20260917-DailyPost" data-pick="p-20260917-DailyPost">I bought a Windows Phone in 2026</a></p></li>
+            
+          </ul>
+        </section>
+        
+        
+        
+        
+        <section data-kind="idea">
+          <h3><i></i>Ideas <span>5</span></h3>
+          <ul>
+            
+            <li id="Q4752816"><a href="http://www.wikidata.org/entity/Q4752816" lang="en">Ancient Chinese coinage</a>, coins of ancient China
+              <p>In <a href="#p-20240720_Chinese_Coinage" data-pick="p-20240720_Chinese_Coinage">Chinese Coinage</a></p></li>
+            
+            <li id="Q3029382"><a href="http://www.wikidata.org/entity/Q3029382" lang="en">Consonance and dissonance</a>, categories of sounds heard together
+              <p>In <a href="#p-2017" data-pick="p-2017" lang="zh-Hant">看勳伯格的和聲學</a></p></li>
+            
+            <li id="Q1724007"><a href="http://www.wikidata.org/entity/Q1724007" lang="en">Kantianism</a>, philosophy originating with Immanuel Kant
+              <p>In <a href="#p-20240724" data-pick="p-20240724">Note for 24-07-24</a></p></li>
+            
+            <li id="Q17148152"><a href="http://www.wikidata.org/entity/Q17148152" lang="en">Life writing</a>, recording of memories and experiences
+              <p>In <a href="#p-LifeWriting" data-pick="p-LifeWriting" lang="zh-Hans">LifeWriting 课程小结</a></p></li>
+            
+            <li id="Q631286"><a href="http://www.wikidata.org/entity/Q631286" lang="en">Numismatics</a>, study of coins and paper money
+              <p>In <a href="#p-20240720_Chinese_Coinage" data-pick="p-20240720_Chinese_Coinage">Chinese Coinage</a></p></li>
+            
+          </ul>
+        </section>
+        
+        
+        
+        
+        <section data-kind="thing">
+          <h3><i></i>Things <span>16</span></h3>
+          <ul>
+            
+            <li id="Q38859"><a href="http://www.wikidata.org/entity/Q38859" lang="en">Basil</a>, herb
+              <p>In <a href="#p-20260822-GarlicButterPrawns" data-pick="p-20260822-GarlicButterPrawns">Garlic Butter Prawns</a></p></li>
+            
+            <li id="Q34172"><a href="http://www.wikidata.org/entity/Q34172" lang="en">Butter</a>, dairy product
+              <p>In <a href="#p-20260822-GarlicButterPrawns" data-pick="p-20260822-GarlicButterPrawns">Garlic Butter Prawns</a></p></li>
+            
+            <li id="Q21546392"><a href="http://www.wikidata.org/entity/Q21546392" lang="en">Garlic</a>, culinary ingredient
+              <p>In <a href="#p-20260822-GarlicButterPrawns" data-pick="p-20260822-GarlicButterPrawns">Garlic Butter Prawns</a></p></li>
+            
+            <li id="Q617418"><a href="http://www.wikidata.org/entity/Q617418" lang="en">Huawei Ascend W1</a>, smartphone
+              <p>In <a href="#p-20260917-DailyPost" data-pick="p-20260917-DailyPost">I bought a Windows Phone in 2026</a></p></li>
+            
+            <li id="Q1164682"><a href="http://www.wikidata.org/entity/Q1164682" lang="en">MixRadio</a>, music streaming service
+              <p>In <a href="#p-20260917-DailyPost" data-pick="p-20260917-DailyPost">I bought a Windows Phone in 2026</a>. Operating system: <a href="#Q4885200" data-pick="Q4885200">Windows Phone</a>. Operating system: <a href="#Q18845397" data-pick="Q18845397">Windows 10 Mobile</a></p></li>
+            
+            <li id="Q15104802"><a href="http://www.wikidata.org/entity/Q15104802" lang="en">Nokia Lumia 1320</a>, Windows Phone smartphone by Nokia
+              <p>In <a href="#p-20260917-DailyPost" data-pick="p-20260917-DailyPost">I bought a Windows Phone in 2026</a>. Operating system: <a href="#Q4885200" data-pick="Q4885200">Windows Phone</a></p></li>
+            
+            <li id="Q17637202"><a href="http://www.wikidata.org/entity/Q17637202" lang="en">Nokia Lumia 635</a>, smartphone
+              <p>In <a href="#p-20260917-DailyPost" data-pick="p-20260917-DailyPost">I bought a Windows Phone in 2026</a>. Operating system: <a href="#Q4885200" data-pick="Q4885200">Windows Phone</a></p></li>
+            
+            <li id="Q3406628"><a href="http://www.wikidata.org/entity/Q3406628" lang="en">Onion</a>, vegetable
+              <p>In <a href="#p-20260822-GarlicButterPrawns" data-pick="p-20260822-GarlicButterPrawns">Garlic Butter Prawns</a></p></li>
+            
+            <li id="Q65522500"><a href="http://www.wikidata.org/entity/Q65522500" lang="en">Parsley</a>, green leafy herb
+              <p>In <a href="#p-20260822-GarlicButterPrawns" data-pick="p-20260822-GarlicButterPrawns">Garlic Butter Prawns</a></p></li>
+            
+            <li id="Q68315046"><a href="http://www.wikidata.org/entity/Q68315046" lang="en">Rosemary</a>, culinary and medicinal herb
+              <p>In <a href="#p-20260822-GarlicButterPrawns" data-pick="p-20260822-GarlicButterPrawns">Garlic Butter Prawns</a></p></li>
+            
+            <li id="Q7504001"><a href="http://www.wikidata.org/entity/Q7504001" lang="en">Shrimp and prawn</a>, seafood
+              <p>In <a href="#p-20260822-GarlicButterPrawns" data-pick="p-20260822-GarlicButterPrawns">Garlic Butter Prawns</a></p></li>
+            
+            <li id="Q41534"><a href="http://www.wikidata.org/entity/Q41534" lang="en">Starch</a>, carbohydrate
+              <p>In <a href="#p-20260822-GarlicButterPrawns" data-pick="p-20260822-GarlicButterPrawns">Garlic Butter Prawns</a></p></li>
+            
+            <li id="Q3215980"><a href="http://www.wikidata.org/entity/Q3215980" lang="en">Thyme</a>, culinary and medicinal herb
+              <p>In <a href="#p-20260822-GarlicButterPrawns" data-pick="p-20260822-GarlicButterPrawns">Garlic Butter Prawns</a></p></li>
+            
+            <li id="Q283233"><a href="http://www.wikidata.org/entity/Q283233" lang="en">WeChat</a>, messaging, social media and payment app
+              <p>In <a href="#p-20260917-DailyPost" data-pick="p-20260917-DailyPost">I bought a Windows Phone in 2026</a></p></li>
+            
+            <li id="Q18845397"><a href="http://www.wikidata.org/entity/Q18845397" lang="en">Windows 10 Mobile</a>, mobile operating system by Microsoft
+              <p>In <a href="#p-20260917-DailyPost" data-pick="p-20260917-DailyPost">I bought a Windows Phone in 2026</a>. Part of the series: <a href="#Q4885200" data-pick="Q4885200">Windows Phone</a></p></li>
+            
+            <li id="Q4885200"><a href="http://www.wikidata.org/entity/Q4885200" lang="en">Windows Phone</a>, mobile operating system by Microsoft
+              <p>In <a href="#p-20260917-DailyPost" data-pick="p-20260917-DailyPost">I bought a Windows Phone in 2026</a></p></li>
+            
+          </ul>
+        </section>
+        
+        
+        
+        
+        
+        
+        <section>
+          <h3>In common <span>4</span></h3>
+          <ul>
+            
+            <li id="Q11774202"><a href="http://www.wikidata.org/entity/Q11774202">Essayist</a>, occupation
+              <p><a href="#Q23114" data-pick="Q23114">Lu Xun</a>, <a href="#Q82925" data-pick="Q82925">Joseph Conrad</a> and <a href="#Q184750" data-pick="Q184750">Slavoj Žižek</a></p></li>
+            
+            <li id="Q4964182"><a href="http://www.wikidata.org/entity/Q4964182">Philosopher</a>, occupation
+              <p><a href="#Q184750" data-pick="Q184750">Slavoj Žižek</a>, <a href="#Q188903" data-pick="Q188903">Mencius</a> and <a href="#Q1154748" data-pick="Q1154748">Jin Shengtan</a></p></li>
+            
+            <li id="Q82955"><a href="http://www.wikidata.org/entity/Q82955">Politician</a>, occupation
+              <p><a href="#Q184750" data-pick="Q184750">Slavoj Žižek</a> and <a href="#Q477291" data-pick="Q477291">King Hui of Wei</a></p></li>
+            
+            <li id="Q28389"><a href="http://www.wikidata.org/entity/Q28389">Screenwriter</a>, occupation
+              <p><a href="#Q82925" data-pick="Q82925">Joseph Conrad</a> and <a href="#Q184750" data-pick="Q184750">Slavoj Žižek</a></p></li>
+            
+          </ul>
+        </section>
+        
+      </div>
+      <p class="g-source">Names, descriptions and facts from <a href="https://www.wikidata.org">Wikidata</a>. Which post mentions what is also in <a href="/posts_metadata.jsonld">posts_metadata.jsonld</a>.</p>
+    </section>
+  </main>
+
+  
+
+<footer class="site-foot">
+
+  
+  <section class="site-aph" aria-roledescription="carousel" aria-label="Aphorisms">
+    <div class="site-aph-head">
+      <span class="label">Aphorisms</span>
+      
+      <span class="site-aph-timer" hidden><i></i></span>
+    </div>
+    <div class="site-aph-body">
+      <p class="site-aph-text" lang="zh-Hant" aria-live="off"><span>天之蒼蒼，其正色邪</span></p>
+      <div class="site-aph-ctrl" hidden>
+        <button type="button" data-step="-1" aria-label="Previous aphorism">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 5.3 8 12l6.7 6.7 1.4-1.4L10.8 12l5.3-5.3z"/></svg>
+        </button>
+        <button type="button" data-pause aria-label="Pause">
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button type="button" data-step="1" aria-label="Next aphorism">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 5.3 16 12l-6.7 6.7-1.4-1.4 5.3-5.3-5.3-5.3z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+  
+
+  <div class="site-foot-main">
+    <div class="site-foot-top">
+      <nav aria-label="Footer">
+        <a href="/blog_index.html">All posts</a>
+        <a href="/table.html">The table</a>
+        <a href="/graph.html">The graph</a>
+        <a href="/page/about.html">About</a>
+        
+        <a href="/feed.html">Subscribe</a>
+        <a href="https://puyuwang.org">Main site</a>
+      </nav>
+      <div class="site-socials">
+        <a href="https://x.com/puyu1001" aria-label="X (Twitter)">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://github.com/paulwang1905" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/puyu-wang" aria-label="LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://eng.ox.ac.uk/people/puyu-wang/" aria-label="Oxford profile">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2 0 5.5 8 9l6-2.625V11h1V5.9375L16 5.5 8 2z"/><path d="M3.5 8.2v2.55C3.5 11.99 5.51 13 8 13s4.5-1.01 4.5-2.25V8.2L8 10.17 3.5 8.2z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <p class="site-foot-word" aria-hidden="true">Puyu's Blog</p>
+
+    <div class="site-foot-bottom">
+      <span>&copy; <span id="footer-year">2026</span> Puyu Wang</span>
+      <span>Built with <a href="https://github.com/PaulWang1905/oxie">oxie</a> · <a href="/posts_metadata.jsonld">JSON-LD</a> · <a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+
+</footer>
+
+<script>
+  (() => {
+    // Keep the copyright year current
+    const year = document.getElementById('footer-year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    // ----- Aphorisms, in a random order. Each turn draws a line at random
+    // from the ones not yet shown on this visit, like dealing from a
+    // shuffled deck: nothing repeats until every line has had its turn, and
+    // then the deck is shuffled again (never starting with the line on
+    // screen). The timer line fills (a CSS animation); when it is full, the
+    // next line rolls in. Back and forward step through the lines shown so
+    // far, like a browser's history.
+    //
+    // Hovering, keyboard focus, the pause button and being off screen all
+    // stop the timer, so nothing moves unseen. With reduced motion there is
+    // no timer, and the lines change only when asked.
+    const band = document.querySelector('.site-aph');
+    const phrases = ["\u5929\u4e4b\u84bc\u84bc\uff0c\u5176\u6b63\u8272\u90aa", "\u543e\u65e5\u4e09\u7701\u543e\u8eab", "\u77e5\u884c\u5408\u4e00", "\u884c\u6709\u9918\u529b\uff0c\u5247\u4ee5\u5b78\u6587", "\u601d\u7121\u90aa", "\u5148\u884c\u5176\u8a00\uff0c\u800c\u5f8c\u5f9e\u4e4b", "\u76e1\u7f8e\u77e3\uff0c\u53c8\u76e1\u5584\u4e5f", "\u597d\u4ec1\u8005\uff0c\u7121\u4ee5\u5c1a\u4e4b", "\u7121\u6240\u5f9e\u4f86\uff0c\u4ea6\u7121\u6240\u53bb", "\u6240\u8b02\u4f5b\u6cd5\u8005\uff0c\u5373\u975e\u4f5b\u6cd5", "\u9053\u6cd5\u81ea\u7136", "\u5929\u4e0b\u5927\u4e8b\uff0c\u5fc5\u4f5c\u65bc\u7d30", "\u70ba\u7121\u70ba\uff0c\u4e8b\u7121\u4e8b\uff0c\u5473\u7121\u5473", "\u5468\u96d6\u820a\u90a6,\u5176\u547d\u7dad\u65b0", "\u5fb7\u4e0d\u5b64\uff0c\u5fc5\u6709\u9130", "\u4e14\u6709\u771f\u4eba\uff0c\u800c\u5f8c\u6709\u771f\u77e5"];
+    const n = phrases.length;
+    if (!band || n < 2) return;
+
+    const text = band.querySelector('.site-aph-text');
+    const timer = band.querySelector('.site-aph-timer');
+    const prev = band.querySelector('[data-step="-1"]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    timer.hidden = reduce;
+    band.querySelector('.site-aph-ctrl').hidden = false;
+
+    let deck = [];             // lines not yet shown in this round
+    const history = [];        // every line shown, in order
+    let h = -1;                // where we are in that history
+    let shown = text.firstElementChild;
+
+    // The next line from the deck, chosen at random
+    const deal = () => {
+      if (!deck.length) deck = [...Array(n).keys()].filter((k) => k !== history[h]);
+      return deck.splice(Math.floor(Math.random() * deck.length), 1)[0];
+    };
+
+    // Start the timer over, for the full few seconds
+    const restart = () => {
+      timer.classList.remove('run');
+      void timer.offsetWidth;
+      timer.classList.add('run');
+    };
+
+    const show = (k, { dir = 1, manual = false, roll = !reduce } = {}) => {
+      prev.disabled = h <= 0;
+      // Screen readers hear the line when the visitor changed it, not on
+      // every automatic turn
+      text.setAttribute('aria-live', manual ? 'polite' : 'off');
+
+      const line = document.createElement('span');
+      line.textContent = phrases[k];
+      if (!roll) {
+        text.replaceChildren(line);
+      } else {
+        line.className = dir > 0 ? 'below' : 'above';
+        text.append(line);
+        void line.offsetWidth;          // start from below (or above), so the roll animates
+        line.className = '';
+        shown.className = dir > 0 ? 'above' : 'below';
+        const old = shown;
+        setTimeout(() => old.remove(), 700);
+      }
+      shown = line;
+      restart();
+    };
+
+    // Forward: on through the history if the visitor went back, else a new
+    // random line
+    const forward = (manual) => {
+      if (h < history.length - 1) {
+        h += 1;
+      } else {
+        history.push(deal());
+        h = history.length - 1;
+      }
+      show(history[h], { dir: 1, manual });
+    };
+    const back = () => {
+      if (h <= 0) return;
+      h -= 1;
+      show(history[h], { dir: -1, manual: true });
+    };
+
+    // A random line to start each page with
+    band.classList.add('idle');
+    history.push(deal());
+    h = 0;
+    show(history[0], { roll: false });
+
+    // Only move while it is on screen
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        band.classList.toggle('idle', !entry.isIntersecting);
+      }, { threshold: 0.5 }).observe(band);
+    } else {
+      band.classList.remove('idle');
+    }
+
+    timer.addEventListener('animationend', () => forward(false));
+    prev.addEventListener('click', back);
+    band.querySelector('[data-step="1"]').addEventListener('click', () => forward(true));
+    text.addEventListener('click', () => forward(true));
+    band.querySelector('[data-pause]').addEventListener('click', (e) => {
+      const paused = band.classList.toggle('paused');
+      e.currentTarget.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+    });
+  })();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="application/json" id="g-data">{"edges": [{"from": "p-20260917-DailyPost", "to": "Q30340", "type": "mention", "words": "Zhengzhou"}, {"from": "p-20260917-DailyPost", "to": "Q4885200", "type": "mention", "words": "Windows Phone"}, {"from": "p-20260917-DailyPost", "to": "Q17637202", "type": "mention", "words": "Nokia Lumia 635"}, {"from": "p-20260917-DailyPost", "to": "Q617418", "type": "mention", "words": "Huawei W1"}, {"from": "p-20260917-DailyPost", "to": "Q15104802", "type": "mention", "words": "Lumia 1320"}, {"from": "p-20260917-DailyPost", "to": "Q18845397", "type": "mention", "words": "windows 10 mobile"}, {"from": "p-20260917-DailyPost", "to": "Q283233", "type": "mention", "words": "WeChat"}, {"from": "p-20260917-DailyPost", "to": "Q1164682", "type": "mention", "words": "MixRadio"}, {"from": "p-20260822-GarlicButterPrawns", "to": "Q34172", "type": "mention", "words": "butter"}, {"from": "p-20260822-GarlicButterPrawns", "to": "Q7504001", "type": "mention", "words": "Prawns"}, {"from": "p-20260822-GarlicButterPrawns", "to": "Q21546392", "type": "mention", "words": "Garlic"}, {"from": "p-20260822-GarlicButterPrawns", "to": "Q3215980", "type": "mention", "words": "Thyme"}, {"from": "p-20260822-GarlicButterPrawns", "to": "Q38859", "type": "mention", "words": "Basil"}, {"from": "p-20260822-GarlicButterPrawns", "to": "Q65522500", "type": "mention", "words": "Parsley"}, {"from": "p-20260822-GarlicButterPrawns", "to": "Q68315046", "type": "mention", "words": "Rosemary"}, {"from": "p-20260822-GarlicButterPrawns", "to": "Q3406628", "type": "mention", "words": "Onion"}, {"from": "p-20260822-GarlicButterPrawns", "to": "Q41534", "type": "mention", "words": "Starch"}, {"from": "p-20240724", "to": "Q184750", "type": "mention", "words": "Zizek"}, {"from": "p-20240724", "to": "Q1724007", "type": "mention", "words": "Kantian"}, {"from": "p-20240720_Chinese_Coinage", "to": "35724195", "type": "mention", "words": "\u300a\u4e2d\u56fd\u8d27\u5e01\u53f2\u300b"}, {"from": "p-20240720_Chinese_Coinage", "to": "Q4752816", "type": "mention", "words": "Chinese Coinage"}, {"from": "p-20240720_Chinese_Coinage", "to": "Q631286", "type": "mention", "words": "numismatic"}, {"from": "p-reading202407", "to": "Q188903", "type": "mention", "words": "\u5b5f\u5b50"}, {"from": "p-reading202407", "to": "Q477291", "type": "mention", "words": "\u6881\u60e0\u738b"}, {"from": "p-LifeWriting", "to": "Q64734865", "type": "mention", "words": "\u9ec4\u8fd0\u7279"}, {"from": "p-LifeWriting", "to": "Q82925", "type": "mention", "words": "Joseph Conrad"}, {"from": "p-LifeWriting", "to": "Q334086", "type": "mention", "words": "\u6797\u8bed\u5802"}, {"from": "p-LifeWriting", "to": "Q314210", "type": "mention", "words": "\u9676\u6e0a\u660e"}, {"from": "p-LifeWriting", "to": "Q1154748", "type": "mention", "words": "\u91d1\u5723\u53f9"}, {"from": "p-LifeWriting", "to": "Q7635294", "type": "mention", "words": "Sui Sin Far"}, {"from": "p-LifeWriting", "to": "Q220480", "type": "mention", "words": "Zora Neale Hurston"}, {"from": "p-LifeWriting", "to": "Q7091", "type": "mention", "words": "\u4f3d\u7f57\u534e"}, {"from": "p-LifeWriting", "to": "Q154770", "type": "mention", "words": "\u52cb\u4f2f\u683c"}, {"from": "p-LifeWriting", "to": "Q389624", "type": "mention", "words": "\u9648\u67e5\u7406"}, {"from": "p-LifeWriting", "to": "Q23114", "type": "mention", "words": "\u9c81\u8fc5"}, {"from": "p-LifeWriting", "to": "Q1357701", "type": "mention", "words": "\u5085\u6ee1\u6d32"}, {"from": "p-LifeWriting", "to": "Q5071586", "type": "mention", "words": "\u90d1\u963f\u5e73"}, {"from": "p-LifeWriting", "to": "Q14981259", "type": "mention", "words": "The Woman Warrior"}, {"from": "p-LifeWriting", "to": "Q1541161", "type": "mention", "words": "\u5cad\u5357\u5927\u5b66"}, {"from": "p-LifeWriting", "to": "Q17148152", "type": "mention", "words": "Life Writing"}, {"from": "p-2017", "to": "Q154770", "type": "mention", "words": "SCHOENBERG"}, {"from": "p-2017", "to": "Q27607412", "type": "mention", "words": "\u548c\u8072\u5b78"}, {"from": "p-2017", "to": "Q3029382", "type": "mention", "words": "\"\u5354\u548c\"\"\u4e0d\u5354\u548c\""}, {"from": "Q389624", "property": "P941", "says": "inspired by", "to": "Q5071586", "type": "fact"}, {"from": "Q1164682", "property": "P306", "says": "operating system", "to": "Q4885200", "type": "fact"}, {"from": "Q1164682", "property": "P306", "says": "operating system", "to": "Q18845397", "type": "fact"}, {"from": "Q15104802", "property": "P306", "says": "operating system", "to": "Q4885200", "type": "fact"}, {"from": "Q17637202", "property": "P306", "says": "operating system", "to": "Q4885200", "type": "fact"}, {"from": "Q18845397", "property": "P179", "says": "part of the series", "to": "Q4885200", "type": "fact"}, {"from": "Q27607412", "property": "P50", "says": "author", "to": "Q154770", "type": "fact"}, {"from": "Q82925", "property": "P106", "says": "occupation", "to": "Q28389", "type": "shared"}, {"from": "Q184750", "property": "P106", "says": "occupation", "to": "Q28389", "type": "shared"}, {"from": "Q184750", "property": "P106", "says": "occupation", "to": "Q82955", "type": "shared"}, {"from": "Q477291", "property": "P106", "says": "occupation", "to": "Q82955", "type": "shared"}, {"from": "Q184750", "property": "P106", "says": "occupation", "to": "Q4964182", "type": "shared"}, {"from": "Q188903", "property": "P106", "says": "occupation", "to": "Q4964182", "type": "shared"}, {"from": "Q1154748", "property": "P106", "says": "occupation", "to": "Q4964182", "type": "shared"}, {"from": "Q23114", "property": "P106", "says": "occupation", "to": "Q11774202", "type": "shared"}, {"from": "Q82925", "property": "P106", "says": "occupation", "to": "Q11774202", "type": "shared"}, {"from": "Q184750", "property": "P106", "says": "occupation", "to": "Q11774202", "type": "shared"}], "kinds": {"idea": "Idea", "other": "Other", "person": "Person", "place": "Place", "thing": "Thing", "work": "Work"}, "nodes": [{"about": null, "date": "17 September 2026", "id": "p-20260917-DailyPost", "iri": "https://blog.puyuwang.org/post/20260917-DailyPost.html", "kind": null, "label": "I bought a Windows Phone in 2026", "lang": "en", "summary": "I bought a Windows Phone in 2026. Am I being nostalgic? Maybe.", "tx": 222.2, "ty": 835.8, "type": "post", "url": "/post/20260917-DailyPost.html", "x": 207.5, "y": 552.4}, {"about": "capital of Henan, China", "date": null, "id": "Q30340", "iri": "http://www.wikidata.org/entity/Q30340", "kind": "place", "label": "Zhengzhou", "lang": "en", "summary": null, "tx": 285.1, "ty": 904.4, "type": "thing", "url": null, "x": 270.4, "y": 620.9}, {"about": "mobile operating system by Microsoft", "date": null, "id": "Q4885200", "iri": "http://www.wikidata.org/entity/Q4885200", "kind": "thing", "label": "Windows Phone", "lang": "en", "summary": null, "tx": 93.0, "ty": 848.0, "type": "thing", "url": null, "x": 78.3, "y": 564.5}, {"about": "smartphone", "date": null, "id": "Q17637202", "iri": "http://www.wikidata.org/entity/Q17637202", "kind": "thing", "label": "Nokia Lumia 635", "lang": "en", "summary": null, "tx": 104.1, "ty": 899.4, "type": "thing", "url": null, "x": 89.4, "y": 615.9}, {"about": "smartphone", "date": null, "id": "Q617418", "iri": "http://www.wikidata.org/entity/Q617418", "kind": "thing", "label": "Huawei Ascend W1", "lang": "en", "summary": null, "tx": 239.1, "ty": 749.2, "type": "thing", "url": null, "x": 224.4, "y": 465.8}, {"about": "Windows Phone smartphone by Nokia", "date": null, "id": "Q15104802", "iri": "http://www.wikidata.org/entity/Q15104802", "kind": "thing", "label": "Nokia Lumia 1320", "lang": "en", "summary": null, "tx": 193.0, "ty": 895.9, "type": "thing", "url": null, "x": 178.3, "y": 612.4}, {"about": "mobile operating system by Microsoft", "date": null, "id": "Q18845397", "iri": "http://www.wikidata.org/entity/Q18845397", "kind": "thing", "label": "Windows 10 Mobile", "lang": "en", "summary": null, "tx": 128.9, "ty": 751.1, "type": "thing", "url": null, "x": 114.2, "y": 467.7}, {"about": "messaging, social media and payment app", "date": null, "id": "Q283233", "iri": "http://www.wikidata.org/entity/Q283233", "kind": "thing", "label": "WeChat", "lang": "en", "summary": null, "tx": 324.2, "ty": 816.4, "type": "thing", "url": null, "x": 309.5, "y": 533.0}, {"about": "music streaming service", "date": null, "id": "Q1164682", "iri": "http://www.wikidata.org/entity/Q1164682", "kind": "thing", "label": "MixRadio", "lang": "en", "summary": null, "tx": 108.1, "ty": 807.6, "type": "thing", "url": null, "x": 93.4, "y": 524.2}, {"about": null, "date": "22 August 2026", "id": "p-20260822-GarlicButterPrawns", "iri": "https://blog.puyuwang.org/post/20260822-GarlicButterPrawns.html", "kind": null, "label": "Garlic Butter Prawns", "lang": "en", "summary": "I cooked this at a friend\u0027s place. According to myself and my friend, it was good.", "tx": 179.8, "ty": 1035.4, "type": "post", "url": "/post/20260822-GarlicButterPrawns.html", "x": 480.4, "y": 555.9}, {"about": "dairy product", "date": null, "id": "Q34172", "iri": "http://www.wikidata.org/entity/Q34172", "kind": "thing", "label": "Butter", "lang": "en", "summary": null, "tx": 92.4, "ty": 1029.8, "type": "thing", "url": null, "x": 393.0, "y": 550.3}, {"about": "seafood", "date": null, "id": "Q7504001", "iri": "http://www.wikidata.org/entity/Q7504001", "kind": "thing", "label": "Shrimp and prawn", "lang": "en", "summary": null, "tx": 281.7, "ty": 999.4, "type": "thing", "url": null, "x": 582.2, "y": 519.9}, {"about": "culinary ingredient", "date": null, "id": "Q21546392", "iri": "http://www.wikidata.org/entity/Q21546392", "kind": "thing", "label": "Garlic", "lang": "en", "summary": null, "tx": 265.2, "ty": 1056.0, "type": "thing", "url": null, "x": 565.8, "y": 576.5}, {"about": "culinary and medicinal herb", "date": null, "id": "Q3215980", "iri": "http://www.wikidata.org/entity/Q3215980", "kind": "thing", "label": "Thyme", "lang": "en", "summary": null, "tx": 103.2, "ty": 1082.0, "type": "thing", "url": null, "x": 403.8, "y": 602.5}, {"about": "herb", "date": null, "id": "Q38859", "iri": "http://www.wikidata.org/entity/Q38859", "kind": "thing", "label": "Basil", "lang": "en", "summary": null, "tx": 146.2, "ty": 976.6, "type": "thing", "url": null, "x": 446.7, "y": 497.1}, {"about": "green leafy herb", "date": null, "id": "Q65522500", "iri": "http://www.wikidata.org/entity/Q65522500", "kind": "thing", "label": "Parsley", "lang": "en", "summary": null, "tx": 156.7, "ty": 1075.0, "type": "thing", "url": null, "x": 457.2, "y": 595.5}, {"about": "culinary and medicinal herb", "date": null, "id": "Q68315046", "iri": "http://www.wikidata.org/entity/Q68315046", "kind": "thing", "label": "Rosemary", "lang": "en", "summary": null, "tx": 201.5, "ty": 974.9, "type": "thing", "url": null, "x": 502.1, "y": 495.4}, {"about": "vegetable", "date": null, "id": "Q3406628", "iri": "http://www.wikidata.org/entity/Q3406628", "kind": "thing", "label": "Onion", "lang": "en", "summary": null, "tx": 207.2, "ty": 1075.6, "type": "thing", "url": null, "x": 507.8, "y": 596.1}, {"about": "carbohydrate", "date": null, "id": "Q41534", "iri": "http://www.wikidata.org/entity/Q41534", "kind": "thing", "label": "Starch", "lang": "en", "summary": null, "tx": 92.5, "ty": 989.5, "type": "thing", "url": null, "x": 393.0, "y": 510.0}, {"about": null, "date": "24 July 2024", "id": "p-20240724", "iri": "https://blog.puyuwang.org/post/20240724.html", "kind": null, "label": "Note for 24-07-24", "lang": "en", "summary": "Note for 24-07-24 updates", "tx": 137.1, "ty": 81.2, "type": "post", "url": "/post/20240724.html", "x": 194.8, "y": 228.5}, {"about": "Slovenian philosopher, born 1949", "date": null, "id": "Q184750", "iri": "http://www.wikidata.org/entity/Q184750", "kind": "person", "label": "Slavoj \u017di\u017eek", "lang": "en", "summary": null, "tx": 124.5, "ty": 179.4, "type": "thing", "url": null, "x": 259.6, "y": 270.9}, {"about": "philosophy originating with Immanuel Kant", "date": null, "id": "Q1724007", "iri": "http://www.wikidata.org/entity/Q1724007", "kind": "idea", "label": "Kantianism", "lang": "en", "summary": null, "tx": 111.2, "ty": 21.0, "type": "thing", "url": null, "x": 168.9, "y": 168.3}, {"about": null, "date": "20 July 2024", "id": "p-20240720_Chinese_Coinage", "iri": "https://blog.puyuwang.org/post/20240720_Chinese_Coinage.html", "kind": null, "label": "Chinese Coinage", "lang": "en", "summary": "A note on reading a book about Chinese Coinage", "tx": 219.2, "ty": 1191.4, "type": "post", "url": "/post/20240720_Chinese_Coinage.html", "x": 789.4, "y": 555.3}, {"about": "book, on Douban", "date": null, "id": "35724195", "iri": "https://book.douban.com/subject/35724195/", "kind": "work", "label": "\u300a\u4e2d\u56fd\u8d27\u5e01\u53f2\u300b", "lang": "en", "summary": null, "tx": 224.1, "ty": 1228.9, "type": "thing", "url": null, "x": 794.3, "y": 592.7}, {"about": "coins of ancient China", "date": null, "id": "Q4752816", "iri": "http://www.wikidata.org/entity/Q4752816", "kind": "idea", "label": "Ancient Chinese coinage", "lang": "en", "summary": null, "tx": 112.9, "ty": 1180.3, "type": "thing", "url": null, "x": 683.2, "y": 544.2}, {"about": "study of coins and paper money", "date": null, "id": "Q631286", "iri": "http://www.wikidata.org/entity/Q631286", "kind": "idea", "label": "Numismatics", "lang": "en", "summary": null, "tx": 260.5, "ty": 1141.3, "type": "thing", "url": null, "x": 830.7, "y": 505.2}, {"about": null, "date": "20 July 2024", "id": "p-reading202407", "iri": "https://blog.puyuwang.org/post/reading202407.html", "kind": null, "label": "Reading", "lang": "en", "summary": "Reading notes on Mencius, \u6881\u60e0\u738b\u4e0a (King Hui of Liang), in Chinese with an English translation.", "tx": 91.9, "ty": 402.0, "type": "post", "url": "/post/reading202407.html", "x": 236.3, "y": 416.0}, {"about": "Confucian philosopher, 372\u2013289 BC", "date": null, "id": "Q188903", "iri": "http://www.wikidata.org/entity/Q188903", "kind": "person", "label": "Mencius", "lang": "en", "summary": null, "tx": 125.1, "ty": 351.9, "type": "thing", "url": null, "x": 316.7, "y": 369.5}, {"about": "ruler of Wei, 369\u2013319 BC", "date": null, "id": "Q477291", "iri": "http://www.wikidata.org/entity/Q477291", "kind": "person", "label": "King Hui of Wei", "lang": "en", "summary": null, "tx": 64.7, "ty": 310.8, "type": "thing", "url": null, "x": 137.2, "y": 386.2}, {"about": null, "date": "10 September 2020", "id": "p-LifeWriting", "iri": "https://blog.puyuwang.org/post/LifeWriting.html", "kind": null, "label": "LifeWriting \u8bfe\u7a0b\u5c0f\u7ed3", "lang": "zh-Hans", "summary": "Life Writing\u8bfe\u7a0b\u5c0f\u7ed3", "tx": 275.6, "ty": 320.1, "type": "post", "url": "/post/LifeWriting.html", "x": 620.9, "y": 250.3}, {"about": "writer", "date": null, "id": "Q64734865", "iri": "http://www.wikidata.org/entity/Q64734865", "kind": "person", "label": "Yunte Huang", "lang": "en", "summary": null, "tx": 309.8, "ty": 480.4, "type": "thing", "url": null, "x": 772.9, "y": 292.1}, {"about": "Polish-British writer, 1857\u20131924", "date": null, "id": "Q82925", "iri": "http://www.wikidata.org/entity/Q82925", "kind": "person", "label": "Joseph Conrad", "lang": "en", "summary": null, "tx": 219.9, "ty": 160.9, "type": "thing", "url": null, "x": 404.1, "y": 212.1}, {"about": "novelist and philosopher, 1895\u20131976", "date": null, "id": "Q334086", "iri": "http://www.wikidata.org/entity/Q334086", "kind": "person", "label": "Lin Yutang", "lang": "en", "summary": null, "tx": 335.5, "ty": 261.2, "type": "thing", "url": null, "x": 531.8, "y": 289.9}, {"about": "poet, 365\u2013427", "date": null, "id": "Q314210", "iri": "http://www.wikidata.org/entity/Q314210", "kind": "person", "label": "Tao Yuanming", "lang": "en", "summary": null, "tx": 267.1, "ty": 26.1, "type": "thing", "url": null, "x": 640.4, "y": 117.7}, {"about": "Chinese writer", "date": null, "id": "Q1154748", "iri": "http://www.wikidata.org/entity/Q1154748", "kind": "person", "label": "Jin Shengtan", "lang": "en", "summary": null, "tx": 201.6, "ty": 359.6, "type": "thing", "url": null, "x": 424.6, "y": 308.3}, {"about": "Canadian writer, 1865\u20131914", "date": null, "id": "Q7635294", "iri": "http://www.wikidata.org/entity/Q7635294", "kind": "person", "label": "Sui Sin Far", "lang": "en", "summary": null, "tx": 334.1, "ty": 359.6, "type": "thing", "url": null, "x": 742.4, "y": 241.1}, {"about": "novelist and folklorist, 1891\u20131960", "date": null, "id": "Q220480", "iri": "http://www.wikidata.org/entity/Q220480", "kind": "person", "label": "Zora Neale Hurston", "lang": "en", "summary": null, "tx": 340.7, "ty": 404.4, "type": "thing", "url": null, "x": 533.2, "y": 175.3}, {"about": "mathematician, 1811\u20131832", "date": null, "id": "Q7091", "iri": "http://www.wikidata.org/entity/Q7091", "kind": "person", "label": "\u00c9variste Galois", "lang": "en", "summary": null, "tx": 213.5, "ty": 480.3, "type": "thing", "url": null, "x": 640.1, "y": 370.5}, {"about": "composer, 1874\u20131951", "date": null, "id": "Q154770", "iri": "http://www.wikidata.org/entity/Q154770", "kind": "person", "label": "Arnold Schoenberg", "lang": "en", "summary": null, "tx": 97.0, "ty": 557.1, "type": "thing", "url": null, "x": 542.6, "y": 111.9}, {"about": "fictional character", "date": null, "id": "Q389624", "iri": "http://www.wikidata.org/entity/Q389624", "kind": "person", "label": "Charlie Chan", "lang": "en", "summary": null, "tx": 327.2, "ty": 180.7, "type": "thing", "url": null, "x": 766.0, "y": 199.9}, {"about": "novelist and essayist, 1881\u20131936", "date": null, "id": "Q23114", "iri": "http://www.wikidata.org/entity/Q23114", "kind": "person", "label": "Lu Xun", "lang": "en", "summary": null, "tx": 219.3, "ty": 257.8, "type": "thing", "url": null, "x": 455.3, "y": 252.4}, {"about": "villain of Sax Rohmer\u0027s novels", "date": null, "id": "Q1357701", "iri": "http://www.wikidata.org/entity/Q1357701", "kind": "person", "label": "Fu Manchu", "lang": "en", "summary": null, "tx": 253.5, "ty": 440.1, "type": "thing", "url": null, "x": 568.2, "y": 330.2}, {"about": "Chinese American police officer", "date": null, "id": "Q5071586", "iri": "http://www.wikidata.org/entity/Q5071586", "kind": "person", "label": "Chang Apana", "lang": "en", "summary": null, "tx": 315.2, "ty": 221.0, "type": "thing", "url": null, "x": 718.9, "y": 159.6}, {"about": "by Maxine Hong Kingston, 1976", "date": null, "id": "Q14981259", "iri": "http://www.wikidata.org/entity/Q14981259", "kind": "work", "label": "The Woman Warrior", "lang": "en", "summary": null, "tx": 66.4, "ty": 488.5, "type": "thing", "url": null, "x": 736.6, "y": 333.1}, {"about": "university in Hong Kong", "date": null, "id": "Q1541161", "iri": "http://www.wikidata.org/entity/Q1541161", "kind": "place", "label": "Lingnan University", "lang": "en", "summary": null, "tx": 307.0, "ty": 124.2, "type": "thing", "url": null, "x": 648.7, "y": 312.8}, {"about": "recording of memories and experiences", "date": null, "id": "Q17148152", "iri": "http://www.wikidata.org/entity/Q17148152", "kind": "idea", "label": "Life writing", "lang": "en", "summary": null, "tx": 319.2, "ty": 549.9, "type": "thing", "url": null, "x": 570.5, "y": 54.6}, {"about": null, "date": "1 January 2017", "id": "p-2017", "iri": "https://blog.puyuwang.org/post/2017.html", "kind": null, "label": "\u770b\u52f3\u4f2f\u683c\u7684\u548c\u8072\u5b78", "lang": "zh-Hant", "summary": "\u9019\u4e9b\u5929\u6211\u4e00\u76f4\u5728\u770bSCHOENBERG\u7684\u66f8", "tx": 101.8, "ty": 628.8, "type": "post", "url": "/post/2017.html", "x": 435.5, "y": 30.8}, {"about": "book by Arnold Schoenberg, 1911", "date": null, "id": "Q27607412", "iri": "http://www.wikidata.org/entity/Q27607412", "kind": "work", "label": "Harmonielehre", "lang": "en", "summary": null, "tx": 242.1, "ty": 622.3, "type": "thing", "url": null, "x": 442.3, "y": 130.6}, {"about": "categories of sounds heard together", "date": null, "id": "Q3029382", "iri": "http://www.wikidata.org/entity/Q3029382", "kind": "idea", "label": "Consonance and dissonance", "lang": "en", "summary": null, "tx": 112.8, "ty": 673.7, "type": "thing", "url": null, "x": 359.9, "y": 62.4}, {"about": "occupation", "date": null, "id": "Q28389", "iri": "http://www.wikidata.org/entity/Q28389", "kind": null, "label": "screenwriter", "lang": "en", "summary": null, "tx": 176.2, "ty": 122.9, "type": "shared", "url": null, "x": 292.6, "y": 214.7}, {"about": "occupation", "date": null, "id": "Q82955", "iri": "http://www.wikidata.org/entity/Q82955", "kind": null, "label": "politician", "lang": "en", "summary": null, "tx": 104.7, "ty": 247.4, "type": "shared", "url": null, "x": 200.7, "y": 316.6}, {"about": "occupation", "date": null, "id": "Q4964182", "iri": "http://www.wikidata.org/entity/Q4964182", "kind": null, "label": "philosopher", "lang": "en", "summary": null, "tx": 156.1, "ty": 298.1, "type": "shared", "url": null, "x": 320.3, "y": 326.8}, {"about": "occupation", "date": null, "id": "Q11774202", "iri": "http://www.wikidata.org/entity/Q11774202", "kind": null, "label": "essayist", "lang": "en", "summary": null, "tx": 171.8, "ty": 218.8, "type": "shared", "url": null, "x": 349.2, "y": 253.3}], "tall": [390, 1270], "wide": [900, 673]}</script>
+<script>
+  (() => {
+    const data = JSON.parse(document.getElementById('g-data').textContent);
+    const stage = document.getElementById('g-stage');
+    const svg = document.getElementById('g-svg');
+    const view = document.getElementById('g-view');
+    const panel = document.getElementById('g-panel');
+    const search = document.getElementById('g-search');
+    const hint = panel.innerHTML;
+    const nodes = new Map(data.nodes.map((node) => [node.id, node]));
+    const edges = data.edges;
+    for (const node of nodes.values()) {
+      node.el = svg.querySelector(`[data-node="${CSS.escape(node.id)}"]`);
+      node.near = new Set();
+      node.edges = [];
+    }
+    edges.forEach((edge, i) => {
+      edge.line = svg.querySelector(`[data-edge="${i}"]`);
+      edge.text = svg.querySelector(`[data-says="${i}"]`);
+      for (const [one, other] of [[edge.from, edge.to], [edge.to, edge.from]]) {
+        nodes.get(one).near.add(other);
+        nodes.get(one).edges.push(edge);
+      }
+    });
+
+    // --- Where things are: the wide drawing or the tall one, then dragged
+    const narrow = window.matchMedia('(max-width: 860px)');
+    let size = data.wide;
+    function draw(ids) {
+      for (const id of ids || nodes.keys()) {
+        const node = nodes.get(id);
+        node.el.setAttribute('transform', `translate(${node.px} ${node.py})`);
+        for (const edge of node.edges) {
+          const a = nodes.get(edge.from), b = nodes.get(edge.to);
+          for (const [name, value] of [['x1', a.px], ['y1', a.py], ['x2', b.px], ['y2', b.py]]) edge.line.setAttribute(name, value);
+          if (edge.text) {
+            edge.text.setAttribute('x', (a.px + b.px) / 2);
+            edge.text.setAttribute('y', (a.py + b.py) / 2);
+          }
+        }
+      }
+    }
+    function lay() {
+      const tall = narrow.matches;
+      size = tall ? data.tall : data.wide;
+      stage.classList.toggle('tall', tall);
+      svg.setAttribute('viewBox', `0 0 ${size[0]} ${size[1]}`);
+      for (const node of nodes.values()) {
+        node.px = tall ? node.tx : node.x;
+        node.py = tall ? node.ty : node.y;
+      }
+      draw();
+      zoomTo(1);
+    }
+
+    // --- Zoom and pan. At full size there is nothing to pan, so on a phone
+    // a finger scrolls the page; zoomed in, it moves the graph.
+    let zoom = 1, panX = 0, panY = 0;
+    const clamp = (value, least, most) => Math.min(most, Math.max(least, value));
+    function show() {
+      panX = clamp(panX, size[0] * (1 - zoom), 0);
+      panY = clamp(panY, size[1] * (1 - zoom), 0);
+      view.setAttribute('transform', `translate(${panX} ${panY}) scale(${zoom})`);
+      stage.classList.toggle('zoomed', zoom > 1);
+    }
+    function zoomTo(next, x = size[0] / 2, y = size[1] / 2) {
+      next = clamp(next, 1, 5);
+      panX = x - (x - panX) * next / zoom;   // the point (x, y) stays put
+      panY = y - (y - panY) * next / zoom;
+      zoom = next;
+      show();
+    }
+    // Screen px to the drawing's own units
+    function at(event) {
+      const box = svg.getBoundingClientRect();
+      const scale = size[0] / (box.width || size[0]);
+      return [(event.clientX - box.left) * scale, (event.clientY - box.top) * scale];
+    }
+    stage.addEventListener('wheel', (event) => {
+      if (!event.ctrlKey && !event.metaKey) return;   // a plain wheel scrolls the page
+      event.preventDefault();
+      zoomTo(zoom * Math.exp(-event.deltaY * 0.01), ...at(event));
+    }, { passive: false });
+
+    // --- What stands out: `ids` and the lines given; null for everything
+    function focus(ids, lines) {
+      svg.classList.toggle('focused', !!ids);
+      for (const node of nodes.values()) node.el.classList.toggle('on', !!ids && ids.has(node.id));
+      for (const edge of edges) {
+        const on = !!ids && lines(edge);
+        edge.line.classList.toggle('on', on);
+        if (edge.text) edge.text.classList.toggle('on', on);
+      }
+    }
+    const around = (id) => focus(new Set([id, ...nodes.get(id).near]), (edge) => edge.from === id || edge.to === id);
+
+    let picked = null;   // a node's id
+    let path = null;     // or the ids on the way between two posts
+    let found = null;    // or what the search matches
+    function settle() {
+      if (picked) around(picked);
+      else if (path) focus(path, (edge) => path.has(edge.from) && path.has(edge.to));
+      else if (found) focus(found, () => false);
+      else focus(null);
+    }
+
+    // --- The panel. Everything goes in as text, never as HTML.
+    function make(tag, props = {}, ...children) {
+      const el = document.createElement(tag);
+      for (const [name, value] of Object.entries(props)) if (value != null) el.setAttribute(name, value);
+      el.append(...children);
+      return el;
+    }
+    const link = (id) => {
+      const node = nodes.get(id);
+      return make('a', { href: '#' + id, 'data-pick': id, lang: node.lang }, node.label);
+    };
+    function about(id) {
+      const node = nodes.get(id);
+      const close = make('button', { type: 'button', 'data-close': '' }, 'Close');
+      const what = make('p', { class: 'what', 'data-kind': node.kind }, make('i'),
+        node.type === 'post' ? 'Post, ' + node.date : node.type === 'shared' ? 'In common: ' + node.about : data.kinds[node.kind], close);
+      const parts = [what, make('h2', { lang: node.lang }, node.label)];
+      const list = (title, rows) => rows.length && parts.push(make('h3', {}, title), make('ul', {}, ...rows));
+      const mentions = node.edges.filter((edge) => edge.type === 'mention');
+      if (node.type === 'post') {
+        if (node.summary) parts.push(make('p', { lang: node.lang }, node.summary));
+        parts.push(make('a', { class: 'go', href: node.url }, 'Read the post'));
+        list('Mentions', mentions.map((edge) => make('li', {}, link(edge.to))));
+      } else {
+        if (node.type === 'thing' && node.about) parts.push(make('p', {}, node.about));
+        list('In the posts', mentions.map((edge) => {
+          const post = nodes.get(edge.from);
+          return make('li', {}, link(edge.from), ' ', make('span', { class: 'words' }, 'as ', make('span', { lang: post.lang }, edge.words)));
+        }));
+        // Facts read the way they are stated: thing, what is said, thing
+        list(node.type === 'shared' ? 'Shared by' : 'Facts', node.edges.filter((edge) => edge.type !== 'mention').map((edge) =>
+          node.type === 'shared' ? make('li', {}, link(edge.from))
+            : make('li', {}, edge.from === id ? node.label : link(edge.from), ` · ${edge.says} · `, edge.to === id ? node.label : link(edge.to))));
+        parts.push(make('a', { class: 'go', href: node.iri }, node.iri.includes('wikidata.org') ? 'On Wikidata' : 'Its page'));
+      }
+      panel.replaceChildren(...parts);
+      panel.classList.add('open');
+    }
+
+    function pick(id, scroll) {
+      if (picked) nodes.get(picked).el.classList.remove('picked');
+      picked = id;
+      path = null;
+      if (id) {
+        const node = nodes.get(id);
+        if (node.el.classList.contains('off')) showAll();
+        node.el.classList.add('picked');
+        about(id);
+      } else {
+        panel.innerHTML = hint;
+        panel.classList.remove('open');
+      }
+      history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
+      settle();
+      if (scroll) stage.scrollIntoView({ block: 'nearest' });
+    }
+
+    // --- Search: what matches stands out; Enter picks the first
+    const words = new Map();
+    for (const node of nodes.values()) {
+      const own = node.edges.filter((edge) => edge.type === 'mention' && edge.to === node.id).map((edge) => edge.words);
+      words.set(node.id, [node.label, node.about, node.summary, ...own].filter(Boolean).join(' ').toLowerCase());
+    }
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      if (picked || path) pick(null);
+      found = query ? new Set([...nodes.keys()].filter((id) => words.get(id).includes(query) && !nodes.get(id).el.classList.contains('off'))) : null;
+      settle();
+    });
+    search.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || !found || !found.size) return;
+      // A label that matches comes before a description that does
+      const query = search.value.trim().toLowerCase();
+      pick([...found].find((id) => nodes.get(id).label.toLowerCase().includes(query)) || [...found][0]);
+    });
+
+    // --- Filters: a kind of thing, or the facts, on and off
+    const toggles = [...document.querySelectorAll('[data-show]')];
+    function filter() {
+      const hidden = new Set(toggles.filter((b) => b.getAttribute('aria-pressed') === 'false').map((b) => b.dataset.show));
+      for (const node of nodes.values()) {
+        node.off = node.type === 'thing' ? hidden.has(node.kind) : node.type === 'shared' && hidden.has('facts');
+      }
+      for (const node of nodes.values()) {
+        // Something in common needs two things to be common to
+        if (node.type === 'shared' && [...node.near].filter((id) => !nodes.get(id).off).length < 2) node.off = true;
+        node.el.classList.toggle('off', node.off);
+      }
+      for (const edge of edges) {
+        const off = nodes.get(edge.from).off || nodes.get(edge.to).off || (edge.type !== 'mention' && hidden.has('facts'));
+        edge.line.classList.toggle('off', off);
+        if (edge.text) edge.text.classList.toggle('off', off);
+      }
+      if (picked && nodes.get(picked).off) pick(null);
+    }
+    function showAll() {
+      for (const button of toggles) button.setAttribute('aria-pressed', 'true');
+      filter();
+    }
+    for (const button of toggles) button.addEventListener('click', () => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') === 'false'));
+      filter();
+    });
+
+    // --- Pointing, picking and dragging. With a mouse, a node can be moved:
+    // what it is joined to follows part of the way, and what those are
+    // joined to a little. A finger only picks, so the page can scroll.
+    let drag = null;
+    let dragged = false;
+    const nodeOf = (event) => event.target.closest && event.target.closest('[data-node]');
+    svg.addEventListener('pointerover', (event) => {
+      const el = nodeOf(event);
+      if (el && !drag && event.pointerType !== 'touch') around(el.dataset.node);
+    });
+    svg.addEventListener('pointerout', (event) => { if (nodeOf(event) && !drag) settle(); });
+    svg.addEventListener('focusin', (event) => { const el = nodeOf(event); if (el) around(el.dataset.node); });
+    svg.addEventListener('focusout', settle);
+    svg.addEventListener('dragstart', (event) => event.preventDefault());
+
+    stage.addEventListener('pointerdown', (event) => {
+      dragged = false;
+      if (event.button) return;
+      const el = nodeOf(event);
+      const [x, y] = at(event);
+      if (el && event.pointerType !== 'touch') {
+        const id = el.dataset.node;
+        const pull = new Map([[id, 1]]);
+        for (const near of nodes.get(id).near) pull.set(near, 0.45);
+        for (const near of nodes.get(id).near) for (const far of nodes.get(near).near) if (!pull.has(far)) pull.set(far, 0.15);
+        drag = { x, y, pull, from: new Map([...pull.keys()].map((i) => [i, [nodes.get(i).px, nodes.get(i).py]])) };
+      } else if (zoom > 1) {
+        drag = { x, y, panX, panY };
+      }
+    });
+    window.addEventListener('pointermove', (event) => {
+      if (!drag) return;
+      const [x, y] = at(event);
+      const dx = x - drag.x, dy = y - drag.y;
+      if (!dragged && Math.hypot(dx, dy) < 4) return;   // a click with a shaky hand
+      dragged = true;
+      stage.classList.add('moving');
+      if (drag.pull) {
+        for (const [id, part] of drag.pull) {
+          const node = nodes.get(id), [fromX, fromY] = drag.from.get(id);
+          node.px = clamp(fromX + dx / zoom * part, 0, size[0]);
+          node.py = clamp(fromY + dy / zoom * part, 0, size[1]);
+        }
+        draw(drag.pull.keys());
+      } else {
+        panX = drag.panX + dx;
+        panY = drag.panY + dy;
+        show();
+      }
+    });
+    for (const end of ['pointerup', 'pointercancel']) window.addEventListener(end, () => {
+      drag = null;
+      stage.classList.remove('moving');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const el = nodeOf(event);
+      const to = event.target.closest('[data-pick]');
+      const button = event.target.closest('button');
+      if (el) {
+        event.preventDefault();
+        if (!dragged) pick(el.dataset.node === picked ? null : el.dataset.node);
+      } else if (to) {
+        event.preventDefault();
+        pick(to.dataset.pick, !panel.contains(to));
+      } else if (button && 'close' in button.dataset) {
+        const was = nodes.get(picked);
+        pick(null);
+        if (was) was.el.focus({ preventScroll: true });
+        settle();
+      } else if (button && button.dataset.path) {
+        pick(null);
+        showAll();
+        path = new Set(button.dataset.path.split(' '));
+        settle();
+        stage.scrollIntoView({ block: 'nearest' });
+      } else if (button && button.dataset.zoom) {
+        const way = button.dataset.zoom;
+        if (way === 'reset') { search.value = ''; found = null; pick(null); showAll(); lay(); }
+        else zoomTo(zoom * (way === 'in' ? 1.5 : 1 / 1.5));
+      } else if (stage.contains(event.target) && !dragged) {
+        pick(null);
+      }
+      dragged = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && (picked || path)) pick(null);
+    });
+
+    // --- Ready. A link to /graph.html#Q154770 opens with that picked.
+    document.getElementById('g-tools').hidden = false;
+    for (const button of document.querySelectorAll('[data-path]')) button.hidden = false;
+    stage.classList.add('scripted');
+    narrow.addEventListener('change', lay);
+    lay();
+    const open = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (nodes.has(id)) pick(id, true);
+    };
+    window.addEventListener('hashchange', open);
+    open();
+  })();
+</script>
+
+</body>
+</html>

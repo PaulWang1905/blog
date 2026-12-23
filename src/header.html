@@ -6,7 +6,7 @@
    included from pages at the site root *and* from docs/post/*.html.
 
    Including templates may set `nav_active` beforehand to mark the current
-   section — 'home', 'blog', 'table' or 'about'. Anything else (or unset)
+   section — 'home', 'blog', 'table', 'graph' or 'about'. Anything else (or unset)
    simply leaves nothing highlighted.
 
    The pill (.site-top in styles.css) is liquid glass and stays at the top
@@ -22,6 +22,7 @@
      ('/index.html',          'Home',      'home',  false),
      ('/blog_index.html',     'Blog',      'blog',  false),
      ('/table.html',          'Table',     'table', false),
+     ('/graph.html',          'Graph',     'graph', false),
      ('/page/about.html',     'About',     'about', false),
      ('https://puyuwang.org', 'Main site', 'main',  true ),
    ] %}

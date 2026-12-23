@@ -1,0 +1,19 @@
+# What connects the things the posts link to, from Wikidata, for the graph
+# page. Written by wikidata.py, which replaces the whole file.
+
+# One thing says something about another: thing, property, its name, thing
+facts:
+  - [wd:Q389624, P941, "inspired by", wd:Q5071586]  # Charlie Chan, Chang Apana
+  - [wd:Q1164682, P306, "operating system", wd:Q4885200]  # MixRadio, Windows Phone
+  - [wd:Q1164682, P306, "operating system", wd:Q18845397]  # MixRadio, Windows 10 Mobile
+  - [wd:Q15104802, P306, "operating system", wd:Q4885200]  # Nokia Lumia 1320, Windows Phone
+  - [wd:Q17637202, P306, "operating system", wd:Q4885200]  # Nokia Lumia 635, Windows Phone
+  - [wd:Q18845397, P179, "part of the series", wd:Q4885200]  # Windows 10 Mobile, Windows Phone
+  - [wd:Q27607412, P50, "author", wd:Q154770]  # Schoenberg, Arnold, 1874-1951. Harmonielehre, Arnold Schoenberg
+
+# Things in different posts have something in common
+shared:
+  - {property: P106, says: "occupation", value: wd:Q28389, name: "screenwriter", things: [wd:Q82925, wd:Q184750]}
+  - {property: P106, says: "occupation", value: wd:Q82955, name: "politician", things: [wd:Q184750, wd:Q477291]}
+  - {property: P106, says: "occupation", value: wd:Q4964182, name: "philosopher", things: [wd:Q184750, wd:Q188903, wd:Q1154748]}
+  - {property: P106, says: "occupation", value: wd:Q11774202, name: "essayist", things: [wd:Q23114, wd:Q82925, wd:Q184750]}

@@ -7,7 +7,8 @@
 #
 # Names and descriptions are Wikidata's, shortened. Something a post links to
 # that is not listed here still shows, in grey, in the post's own words; the
-# build prints which ones are missing. Prefixes are those in workspace.yaml.
+# build prints which ones are missing. `python wikidata.py` adds them for you.
+# Prefixes are those in workspace.yaml.
 
 # People, real and fictional
 wd:Q154770: {kind: person, name: Arnold Schoenberg, about: "composer, 1874–1951"}

@@ -1,0 +1,637 @@
+{# The graph (docs/graph.html): every post that links to something, the
+   things they mention, and what connects those things, as one drawing.
+
+   Rendered by build_graph_page() in graph.py after Site.build(). The
+   drawing is finished here, at build time: without JavaScript it is still
+   the whole graph, its things linking to their entries in the list below.
+   The script adds picking things out, search, filters, dragging and zoom.
+
+   Context: meta_data, phrases, post_count,
+     nodes   by id; type post, thing or shared (something things in different
+             posts have in common), label, lines (the label, broken), w and h
+             or r, x and y on the wide drawing, tx and ty on the tall one
+     edges   from, to; type mention (with words, the post's own), fact or
+             shared (with says, the property's name)
+     pairs   how posts connect: posts, and ways (type, things, path)
+     wide, tall (width, height), sizes. #}
+{% import 'macros.html' as m %}
+{% set kinds = {'person': ['People', 'Person'], 'work': ['Works', 'CreativeWork'], 'place': ['Places', 'Place'], 'idea': ['Ideas', 'DefinedTerm'], 'thing': ['Things', 'Thing'], 'other': ['Other', 'Thing']} %}
+{% set posts = nodes.values() | selectattr('type', 'equalto', 'post') | list %}
+{% set things = nodes.values() | selectattr('type', 'equalto', 'thing') | list %}
+{% set shared = nodes.values() | selectattr('type', 'equalto', 'shared') | list %}
+{% set mentions = edges | selectattr('type', 'equalto', 'mention') | list %}
+{% set facts = edges | rejectattr('type', 'equalto', 'mention') | list %}
+
+{#- A thing, linked to its entry in the list; the script picks it out on
+    the graph instead -#}
+{% macro ref(id) -%}
+<a href="#{{ id }}" data-pick="{{ id }}"{% if nodes[id].lang != 'en' %} lang="{{ nodes[id].lang | e }}"{% endif %}>{{ nodes[id].label | e }}</a>
+{%- endmacro %}
+{% macro listed(ids) -%}
+{% for id in ids %}{{ ref(id) }}{% if not loop.last %}{{ ' and ' if loop.revindex0 == 1 else ', ' }}{% endif %}{% endfor %}
+{%- endmacro %}
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% include 'theme_head.html' %}
+<meta name="description" content="What the posts on {{ meta_data.title | e }} mention, and what connects them.">
+<link rel="canonical" href="{{ meta_data.link | e }}/graph.html">
+<link href="/styles.css" rel="stylesheet">
+<link rel="alternate" type="application/rss+xml" title="{{ meta_data.title | e }}" href="/feed.xml">
+<link rel="alternate" type="application/ld+json" title="{{ meta_data.title | e }} — post metadata" href="/posts_metadata.jsonld">
+<title>The graph — {{ meta_data.title | e }}</title>
+{#- The same graph for machines. @vocab rather than schema.org's own context,
+    so the addresses match the ones in the posts. -#}
+{% set ld = namespace(items=[]) %}
+{% for post in posts %}
+{% set ids = mentions | selectattr('from', 'equalto', post.id) | map(attribute='to') | list %}
+{% set ns = namespace(refs=[]) %}
+{% for id in ids %}{% set ns.refs = ns.refs + [{'@id': nodes[id].iri}] %}{% endfor %}
+{% set ld.items = ld.items + [{'@id': post.iri, '@type': 'BlogPosting', 'name': post.label, 'mentions': ns.refs}] %}
+{% endfor %}
+{% for thing in things + shared %}
+{% set entry = {'@id': thing.iri, 'name': thing.label} %}
+{% if thing.type == 'thing' %}
+{% set _ = entry.update({'@type': kinds[thing.kind][1]}) %}
+{% if thing.about %}{% set _ = entry.update({'description': thing.about}) %}{% endif %}
+{% endif %}
+{% for fact in facts if fact.from == thing.id %}
+{% set _ = entry.update({'wdt:' ~ fact.property: entry.get('wdt:' ~ fact.property, []) + [{'@id': nodes[fact.to].iri}]}) %}
+{% endfor %}
+{% set ld.items = ld.items + [entry] %}
+{% endfor %}
+<script type="application/ld+json">
+{{ {'@context': {'@vocab': 'https://schema.org/', 'wdt': 'http://www.wikidata.org/prop/direct/'}, '@graph': ld.items} | tojson }}
+</script>
+<style>
+  .g { --muted: color-mix(in srgb, var(--color-base-content) 66%, transparent); --rule: color-mix(in srgb, var(--color-base-content) 14%, transparent); padding: clamp(48px, 6vw, 80px) var(--edge) 0; }
+  .g h1 { font-size: clamp(48px, 7vw, 96px); font-weight: 900; font-stretch: 112%; line-height: .95; letter-spacing: -.045em; }
+  .g h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+  .g-intro { margin-top: 18px; max-width: 56ch; font-family: var(--font-text); font-size: 18px; line-height: 1.5; }
+  .g-intro span { color: var(--muted); }
+  .g :focus-visible { outline: 2px solid var(--color-base-content); outline-offset: 2px; }
+
+  /* One row of tools over the graph: search, what to show, zoom. All of it
+     needs the script, which takes the `hidden` off. */
+  .g-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 32px; }
+  .g-tools[hidden] { display: none; }
+  .g-search { flex: 0 1 240px; min-width: 0; height: 38px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 999px; background: transparent; font-size: 15px; color: inherit; }
+  .g-search::placeholder { color: var(--muted); opacity: 1; }
+  .g-tools button { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .g-tools button:hover { background: color-mix(in srgb, var(--color-base-content) 9%, transparent); }
+  .g-tools button span { font-weight: 400; color: var(--muted); }
+  .g-tools i { width: 10px; height: 10px; border-radius: 50%; background: var(--k); }
+  .g-tools i.line { width: 16px; height: 2px; border-radius: 0; background: var(--muted); }
+  .g-tools [aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+  .g-tools [aria-pressed="false"] i { background: transparent; box-shadow: inset 0 0 0 2px var(--k, var(--muted)); }
+  .g-zoom { display: flex; margin-left: auto; }
+  .g-zoom button { min-width: 38px; justify-content: center; padding: 0 10px; font-size: 16px; }
+
+  .g-board { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; margin-top: 16px; }
+  .g-stage { overflow: hidden; border-radius: var(--radius-box); background: var(--sheet); touch-action: pan-y; }
+  .g-stage svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+  .g-stage.zoomed { cursor: grab; touch-action: none; }
+  .g-stage.moving { cursor: grabbing; }
+
+  /* Lines: a mention in the colour of what is mentioned, a fact in ink */
+  .g-line { stroke: var(--k, var(--color-base-content)); stroke-width: 1.75px; stroke-linecap: round; opacity: .6; transition: opacity .2s, stroke-width .2s; }
+  .g-line.fact, .g-line.shared { stroke-width: 1.25px; opacity: .4; }
+  .g-says { font: 600 11px var(--font-sans); fill: var(--color-base-content); text-anchor: middle; paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; opacity: 0; transition: opacity .2s; pointer-events: none; }
+
+  .g-node { cursor: pointer; transition: opacity .2s; }
+  .g-node text { text-anchor: middle; fill: var(--color-base-content); }
+  .g-node .hit { fill: transparent; }
+  .g-post rect { fill: var(--color-base-content); }
+  .g-post text { font: 700 {{ sizes.post }}px var(--font-sans); fill: var(--color-base-100); }
+  /* An outline of the sheet's own colour keeps a label clear of the lines */
+  .g-thing text, .g-shared text { font-family: var(--font-text); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+  .g-thing text { font-size: {{ sizes.thing }}px; font-weight: 500; }
+  .g-shared text { font-size: {{ sizes.shared }}px; font-style: italic; }
+  .g-thing .dot { fill: var(--k); stroke: var(--sheet); stroke-width: 2px; }
+  .g-shared .dot { fill: var(--sheet); stroke: color-mix(in srgb, var(--color-base-content) 55%, var(--sheet)); stroke-width: 2px; }
+  .g-node:focus { outline: none; }
+  .g-node.picked .ring { stroke: var(--gaslight); stroke-width: 4px; }
+  .g-node:focus-visible .ring { stroke: var(--color-base-content); stroke-width: 2px; }
+  .g-node .ring { fill: none; }
+
+  /* Something is picked, pointed at or searched for: the rest steps back */
+  .focused .g-node:not(.on) { opacity: .16; }
+  .focused .g-line:not(.on) { opacity: .07; }
+  .focused .g-line.on { opacity: 1; stroke-width: 2.5px; }
+  .focused .g-says.on { opacity: 1; }
+  .g-stage .off { display: none; }
+
+  .g-panel { font-family: var(--font-text); font-size: 15px; line-height: 1.5; }
+  .g-panel h2 { font-family: var(--font-display); font-size: 24px; }
+  .g-panel .what { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .g-panel .what i { width: 10px; height: 10px; border-radius: 50%; background: var(--k, var(--color-base-content)); }
+  .g-panel .what button { margin-left: auto; padding: 4px 8px; border-radius: 999px; cursor: pointer; }
+  .g-panel .what button:hover { background: color-mix(in srgb, var(--color-base-content) 9%, transparent); }
+  .g-panel h3 { margin-top: 18px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .g-panel li { padding: 5px 0; border-bottom: 1px solid var(--rule); }
+  .g-panel .words { color: var(--muted); }
+  .g-panel a, .g-list a, .g-pairs a { font-weight: 600; text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; }
+  .g-panel a:hover, .g-list a:hover, .g-pairs a:hover { text-decoration-color: currentColor; }
+  .g-panel .go { display: inline-block; margin-top: 18px; }
+  .g-panel .hint { color: var(--muted); }
+
+  .g-section { margin-top: 72px; }
+  .g-section > p { margin-top: 10px; max-width: 60ch; font-family: var(--font-text); color: var(--muted); }
+  .g-pairs { margin-top: 24px; border-top: 1px solid var(--rule); font-family: var(--font-text); font-size: 16px; line-height: 1.5; }
+  .g-pairs > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px 32px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+  .g-pairs h3 { font-family: var(--font-display); font-size: 18px; font-weight: 800; line-height: 1.3; }
+  .g-pairs h3 span { font-weight: 400; color: var(--muted); }
+  .g-pairs h3 a { font-weight: inherit; }
+  .g-pairs button { margin-left: 6px; padding: 2px 10px; border: 1px solid var(--rule); border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .g-pairs button:hover { background: color-mix(in srgb, var(--color-base-content) 9%, transparent); }
+
+  .g-list { columns: 3 300px; column-gap: 40px; margin-top: 24px; font-family: var(--font-text); font-size: 15px; line-height: 1.5; }
+  .g-list section { margin-bottom: 32px; }
+  .g-list h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; break-after: avoid; font-family: var(--font-display); font-size: 18px; font-weight: 800; }
+  .g-list h3 i { width: 11px; height: 11px; border-radius: 50%; background: var(--k); }
+  .g-list h3 span { font-size: 15px; font-weight: 400; color: var(--muted); }
+  .g-list li { break-inside: avoid; padding: 8px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 90px; }
+  .g-list li:target { background: color-mix(in srgb, var(--gaslight) 30%, transparent); }
+  .g-list p { color: var(--muted); }
+  .g-list p a { font-weight: 400; }
+  .g-source { margin-top: 28px; font-size: 14px; color: var(--muted); }
+  .g-source a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Too narrow for a panel beside the drawing: it becomes a card at the
+     bottom of the screen, there while something is picked */
+  @media (max-width: 1180px) {
+    .g-board { grid-template-columns: minmax(0, 1fr); }
+    .g-panel:not(.open) { display: none; }
+    .g-panel { position: sticky; z-index: 5; bottom: 12px; max-height: 46vh; overflow-y: auto; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--radius-box); background: var(--color-base-100); box-shadow: 0 14px 40px -14px rgba(16, 27, 63, .5); }
+  }
+  /* Phones: the tall drawing takes over (the script swaps them). Without the
+     script the wide one scrolls sideways. */
+  @media (max-width: 860px) {
+    .g-stage:not(.scripted) { overflow-x: auto; touch-action: auto; }
+    .g-stage:not(.scripted) svg { width: {{ wide[0] }}px; max-width: none; }
+    .g-stage.tall svg { max-width: 560px; margin: 0 auto; }
+    .g-search { flex: 1 1 100%; }
+    .g-pairs > li { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { .g-line, .g-node, .g-says { transition: none; } }
+</style>
+</head>
+<body>
+
+  {% set nav_active = 'graph' %}
+  {% include 'header.html' %}
+
+  <main class="g">
+    <h1>The graph</h1>
+    <p class="g-intro">What the posts mention, and what connects them. Pick anything to follow its lines.
+      <span>{{ posts | length }} of {{ post_count }} posts, {{ things | length }} things, {{ facts | length }} facts from Wikidata.</span></p>
+
+    <div class="g-tools" id="g-tools" hidden>
+      <input class="g-search" id="g-search" type="search" aria-label="Find on the graph" placeholder="Find a person, a book, 勋伯格…">
+      {% for kind in kinds if things | selectattr('kind', 'equalto', kind) | list %}
+      <button type="button" data-kind="{{ kind }}" data-show="{{ kind }}" aria-pressed="true"><i></i>{{ kinds[kind][0] }} <span>{{ things | selectattr('kind', 'equalto', kind) | list | length }}</span></button>
+      {% endfor %}
+      {% if facts %}<button type="button" data-show="facts" aria-pressed="true"><i class="line"></i>Facts <span>{{ facts | length }}</span></button>{% endif %}
+      <div class="g-zoom" role="group" aria-label="Zoom">
+        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        <button type="button" data-zoom="reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="g-board">
+      <div class="g-stage" id="g-stage">
+        <svg id="g-svg" viewBox="0 0 {{ wide[0] }} {{ wide[1] }}" role="group" aria-label="The graph. Everything on it is also in the list below.">
+          <g id="g-view">
+            <g aria-hidden="true">
+              {% for edge in edges %}
+              {% set a, b = nodes[edge.from], nodes[edge.to] %}
+              <line class="g-line {{ edge.type }}" data-edge="{{ loop.index0 }}"{% if edge.type == 'mention' %} data-kind="{{ b.kind }}"{% endif %} x1="{{ a.x }}" y1="{{ a.y }}" x2="{{ b.x }}" y2="{{ b.y }}"/>
+              {% endfor %}
+            </g>
+            {% for node in nodes.values() %}
+            {% set size = sizes[node.type] %}
+            {#- Baselines: a post's lines are centred in its box, the others
+                start under the dot -#}
+            {% set first = (-(node.lines | length - 1) * size * sizes.line / 2 + size * 0.35) if node.type == 'post' else (node.r + 3 + size) %}
+            <a class="g-node g-{{ node.type }}" href="#{{ node.id }}" data-node="{{ node.id }}"{% if node.kind %} data-kind="{{ node.kind }}"{% endif %} transform="translate({{ node.x }} {{ node.y }})" aria-label="{{ node.label | e }}{{ ', post' if node.type == 'post' }}{{ ', ' ~ (node.about | e) if node.about }}">
+              {% if node.type == 'post' %}
+              <rect class="box" x="{{ -node.w / 2 }}" y="{{ -node.h / 2 }}" width="{{ node.w }}" height="{{ node.h }}" rx="12"/>
+              <rect class="ring" x="{{ -node.w / 2 - 3 }}" y="{{ -node.h / 2 - 3 }}" width="{{ node.w + 6 }}" height="{{ node.h + 6 }}" rx="15"/>
+              {% else %}
+              <circle class="hit" r="18"/>
+              <circle class="ring" r="{{ node.r + 3 }}"/>
+              <circle class="dot" r="{{ node.r }}"/>
+              {% endif %}
+              <text{% if node.lang != 'en' %} lang="{{ node.lang | e }}"{% endif %}>
+                {%- for line in node.lines %}<tspan x="0" y="{{ (first + loop.index0 * size * sizes.line) | round(1) }}">{{ line | e }}</tspan>{% endfor -%}
+              </text>
+            </a>
+            {% endfor %}
+            <g aria-hidden="true">
+              {% for edge in edges if edge.type == 'fact' %}
+              {% set a, b = nodes[edge.from], nodes[edge.to] %}
+              <text class="g-says" data-says="{{ edges.index(edge) }}" x="{{ ((a.x + b.x) / 2) | round(1) }}" y="{{ ((a.y + b.y) / 2) | round(1) }}">{{ edge.says | e }}</text>
+              {% endfor %}
+            </g>
+          </g>
+        </svg>
+      </div>
+      <aside class="g-panel" id="g-panel" aria-live="polite" aria-label="About what is picked">
+        <p class="hint">Filled boxes are posts. Dots are what they mention, coloured by kind. A ring is something that things in different posts have in common.</p>
+      </aside>
+    </div>
+
+    {% if pairs %}
+    <section class="g-section" aria-labelledby="g-pairs-title">
+      <h2 id="g-pairs-title">How the posts connect</h2>
+      <ul class="g-pairs">
+        {% for pair in pairs %}
+        <li>
+          <h3>{{ ref(pair.posts[0]) }} <span>and</span> {{ ref(pair.posts[1]) }}</h3>
+          <ul>
+            {% for way in pair.ways %}
+            <li>
+              {%- if way.type == 'same' %}Both mention {{ listed(way.things) }}.
+              {%- elif way.type == 'shared' %}{{ listed(way.things) }} have the same {{ nodes[way.shared].about | e }}: {{ ref(way.shared) }}.
+              {%- else %}{{ ref(way.fact.from) }}, {{ way.fact.says | e }}: {{ ref(way.fact.to) }}.
+              {%- endif %}
+              <button type="button" data-path="{{ way.path | join(' ') }}" hidden>Show</button>
+            </li>
+            {% endfor %}
+          </ul>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="g-section" aria-labelledby="g-list-title">
+      <h2 id="g-list-title">Everything on it</h2>
+      <div class="g-list">
+        <section>
+          <h3>Posts <span>{{ posts | length }}</span></h3>
+          <ul>
+            {% for post in posts %}
+            <li id="{{ post.id }}"><a href="{{ post.url | urlencode }}" lang="{{ post.lang | e }}">{{ post.label | e }}</a>
+              <p>{{ post.date }}, mentions {{ listed(mentions | selectattr('from', 'equalto', post.id) | map(attribute='to') | list) }}</p></li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% for kind, names in kinds.items() %}
+        {% set group = things | selectattr('kind', 'equalto', kind) | sort(attribute='label') | list %}
+        {% if group %}
+        <section data-kind="{{ kind }}">
+          <h3><i></i>{{ names[0] }} <span>{{ group | length }}</span></h3>
+          <ul>
+            {% for thing in group %}
+            <li id="{{ thing.id }}"><a href="{{ thing.iri | e }}" lang="{{ thing.lang | e }}">{{ thing.label | e }}</a>{% if thing.about %}, {{ thing.about | e }}{% endif %}
+              <p>In {{ listed(mentions | selectattr('to', 'equalto', thing.id) | map(attribute='from') | list) }}
+                {%- for fact in facts if fact.from == thing.id %}. {{ fact.says | capitalize | e }}: {{ ref(fact.to) }}{% endfor %}</p></li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+        {% endfor %}
+        {% if shared %}
+        <section>
+          <h3>In common <span>{{ shared | length }}</span></h3>
+          <ul>
+            {% for item in shared | sort(attribute='label') %}
+            <li id="{{ item.id }}"><a href="{{ item.iri | e }}">{{ item.label | capitalize | e }}</a>, {{ item.about | e }}
+              <p>{{ listed(facts | selectattr('to', 'equalto', item.id) | map(attribute='from') | list) }}</p></li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+      </div>
+      <p class="g-source">Names, descriptions and facts from <a href="https://www.wikidata.org">Wikidata</a>. Which post mentions what is also in <a href="/posts_metadata.jsonld">posts_metadata.jsonld</a>.</p>
+    </section>
+  </main>
+
+  {% include 'footer.html' %}
+
+{% set plain = namespace(nodes=[]) %}
+{% for node in nodes.values() %}
+{% set plain.nodes = plain.nodes + [{'id': node.id, 'type': node.type, 'kind': node.kind or none, 'label': node.label, 'about': node.about or none, 'iri': node.iri, 'url': node.url or none, 'lang': node.lang, 'date': node.date or none, 'summary': node.summary or none, 'x': node.x, 'y': node.y, 'tx': node.tx, 'ty': node.ty}] %}
+{% endfor %}
+<script type="application/json" id="g-data">{{ {'nodes': plain.nodes, 'edges': edges, 'wide': wide, 'tall': tall, 'kinds': {'person': 'Person', 'work': 'Work', 'place': 'Place', 'idea': 'Idea', 'thing': 'Thing', 'other': 'Other'}} | tojson }}</script>
+<script>
+  (() => {
+    const data = JSON.parse(document.getElementById('g-data').textContent);
+    const stage = document.getElementById('g-stage');
+    const svg = document.getElementById('g-svg');
+    const view = document.getElementById('g-view');
+    const panel = document.getElementById('g-panel');
+    const search = document.getElementById('g-search');
+    const hint = panel.innerHTML;
+    const nodes = new Map(data.nodes.map((node) => [node.id, node]));
+    const edges = data.edges;
+    for (const node of nodes.values()) {
+      node.el = svg.querySelector(`[data-node="${CSS.escape(node.id)}"]`);
+      node.near = new Set();
+      node.edges = [];
+    }
+    edges.forEach((edge, i) => {
+      edge.line = svg.querySelector(`[data-edge="${i}"]`);
+      edge.text = svg.querySelector(`[data-says="${i}"]`);
+      for (const [one, other] of [[edge.from, edge.to], [edge.to, edge.from]]) {
+        nodes.get(one).near.add(other);
+        nodes.get(one).edges.push(edge);
+      }
+    });
+
+    // --- Where things are: the wide drawing or the tall one, then dragged
+    const narrow = window.matchMedia('(max-width: 860px)');
+    let size = data.wide;
+    function draw(ids) {
+      for (const id of ids || nodes.keys()) {
+        const node = nodes.get(id);
+        node.el.setAttribute('transform', `translate(${node.px} ${node.py})`);
+        for (const edge of node.edges) {
+          const a = nodes.get(edge.from), b = nodes.get(edge.to);
+          for (const [name, value] of [['x1', a.px], ['y1', a.py], ['x2', b.px], ['y2', b.py]]) edge.line.setAttribute(name, value);
+          if (edge.text) {
+            edge.text.setAttribute('x', (a.px + b.px) / 2);
+            edge.text.setAttribute('y', (a.py + b.py) / 2);
+          }
+        }
+      }
+    }
+    function lay() {
+      const tall = narrow.matches;
+      size = tall ? data.tall : data.wide;
+      stage.classList.toggle('tall', tall);
+      svg.setAttribute('viewBox', `0 0 ${size[0]} ${size[1]}`);
+      for (const node of nodes.values()) {
+        node.px = tall ? node.tx : node.x;
+        node.py = tall ? node.ty : node.y;
+      }
+      draw();
+      zoomTo(1);
+    }
+
+    // --- Zoom and pan. At full size there is nothing to pan, so on a phone
+    // a finger scrolls the page; zoomed in, it moves the graph.
+    let zoom = 1, panX = 0, panY = 0;
+    const clamp = (value, least, most) => Math.min(most, Math.max(least, value));
+    function show() {
+      panX = clamp(panX, size[0] * (1 - zoom), 0);
+      panY = clamp(panY, size[1] * (1 - zoom), 0);
+      view.setAttribute('transform', `translate(${panX} ${panY}) scale(${zoom})`);
+      stage.classList.toggle('zoomed', zoom > 1);
+    }
+    function zoomTo(next, x = size[0] / 2, y = size[1] / 2) {
+      next = clamp(next, 1, 5);
+      panX = x - (x - panX) * next / zoom;   // the point (x, y) stays put
+      panY = y - (y - panY) * next / zoom;
+      zoom = next;
+      show();
+    }
+    // Screen px to the drawing's own units
+    function at(event) {
+      const box = svg.getBoundingClientRect();
+      const scale = size[0] / (box.width || size[0]);
+      return [(event.clientX - box.left) * scale, (event.clientY - box.top) * scale];
+    }
+    stage.addEventListener('wheel', (event) => {
+      if (!event.ctrlKey && !event.metaKey) return;   // a plain wheel scrolls the page
+      event.preventDefault();
+      zoomTo(zoom * Math.exp(-event.deltaY * 0.01), ...at(event));
+    }, { passive: false });
+
+    // --- What stands out: `ids` and the lines given; null for everything
+    function focus(ids, lines) {
+      svg.classList.toggle('focused', !!ids);
+      for (const node of nodes.values()) node.el.classList.toggle('on', !!ids && ids.has(node.id));
+      for (const edge of edges) {
+        const on = !!ids && lines(edge);
+        edge.line.classList.toggle('on', on);
+        if (edge.text) edge.text.classList.toggle('on', on);
+      }
+    }
+    const around = (id) => focus(new Set([id, ...nodes.get(id).near]), (edge) => edge.from === id || edge.to === id);
+
+    let picked = null;   // a node's id
+    let path = null;     // or the ids on the way between two posts
+    let found = null;    // or what the search matches
+    function settle() {
+      if (picked) around(picked);
+      else if (path) focus(path, (edge) => path.has(edge.from) && path.has(edge.to));
+      else if (found) focus(found, () => false);
+      else focus(null);
+    }
+
+    // --- The panel. Everything goes in as text, never as HTML.
+    function make(tag, props = {}, ...children) {
+      const el = document.createElement(tag);
+      for (const [name, value] of Object.entries(props)) if (value != null) el.setAttribute(name, value);
+      el.append(...children);
+      return el;
+    }
+    const link = (id) => {
+      const node = nodes.get(id);
+      return make('a', { href: '#' + id, 'data-pick': id, lang: node.lang }, node.label);
+    };
+    function about(id) {
+      const node = nodes.get(id);
+      const close = make('button', { type: 'button', 'data-close': '' }, 'Close');
+      const what = make('p', { class: 'what', 'data-kind': node.kind }, make('i'),
+        node.type === 'post' ? 'Post, ' + node.date : node.type === 'shared' ? 'In common: ' + node.about : data.kinds[node.kind], close);
+      const parts = [what, make('h2', { lang: node.lang }, node.label)];
+      const list = (title, rows) => rows.length && parts.push(make('h3', {}, title), make('ul', {}, ...rows));
+      const mentions = node.edges.filter((edge) => edge.type === 'mention');
+      if (node.type === 'post') {
+        if (node.summary) parts.push(make('p', { lang: node.lang }, node.summary));
+        parts.push(make('a', { class: 'go', href: node.url }, 'Read the post'));
+        list('Mentions', mentions.map((edge) => make('li', {}, link(edge.to))));
+      } else {
+        if (node.type === 'thing' && node.about) parts.push(make('p', {}, node.about));
+        list('In the posts', mentions.map((edge) => {
+          const post = nodes.get(edge.from);
+          return make('li', {}, link(edge.from), ' ', make('span', { class: 'words' }, 'as ', make('span', { lang: post.lang }, edge.words)));
+        }));
+        // Facts read the way they are stated: thing, what is said, thing
+        list(node.type === 'shared' ? 'Shared by' : 'Facts', node.edges.filter((edge) => edge.type !== 'mention').map((edge) =>
+          node.type === 'shared' ? make('li', {}, link(edge.from))
+            : make('li', {}, edge.from === id ? node.label : link(edge.from), ` · ${edge.says} · `, edge.to === id ? node.label : link(edge.to))));
+        parts.push(make('a', { class: 'go', href: node.iri }, node.iri.includes('wikidata.org') ? 'On Wikidata' : 'Its page'));
+      }
+      panel.replaceChildren(...parts);
+      panel.classList.add('open');
+    }
+
+    function pick(id, scroll) {
+      if (picked) nodes.get(picked).el.classList.remove('picked');
+      picked = id;
+      path = null;
+      if (id) {
+        const node = nodes.get(id);
+        if (node.el.classList.contains('off')) showAll();
+        node.el.classList.add('picked');
+        about(id);
+      } else {
+        panel.innerHTML = hint;
+        panel.classList.remove('open');
+      }
+      history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
+      settle();
+      if (scroll) stage.scrollIntoView({ block: 'nearest' });
+    }
+
+    // --- Search: what matches stands out; Enter picks the first
+    const words = new Map();
+    for (const node of nodes.values()) {
+      const own = node.edges.filter((edge) => edge.type === 'mention' && edge.to === node.id).map((edge) => edge.words);
+      words.set(node.id, [node.label, node.about, node.summary, ...own].filter(Boolean).join(' ').toLowerCase());
+    }
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      if (picked || path) pick(null);
+      found = query ? new Set([...nodes.keys()].filter((id) => words.get(id).includes(query) && !nodes.get(id).el.classList.contains('off'))) : null;
+      settle();
+    });
+    search.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || !found || !found.size) return;
+      // A label that matches comes before a description that does
+      const query = search.value.trim().toLowerCase();
+      pick([...found].find((id) => nodes.get(id).label.toLowerCase().includes(query)) || [...found][0]);
+    });
+
+    // --- Filters: a kind of thing, or the facts, on and off
+    const toggles = [...document.querySelectorAll('[data-show]')];
+    function filter() {
+      const hidden = new Set(toggles.filter((b) => b.getAttribute('aria-pressed') === 'false').map((b) => b.dataset.show));
+      for (const node of nodes.values()) {
+        node.off = node.type === 'thing' ? hidden.has(node.kind) : node.type === 'shared' && hidden.has('facts');
+      }
+      for (const node of nodes.values()) {
+        // Something in common needs two things to be common to
+        if (node.type === 'shared' && [...node.near].filter((id) => !nodes.get(id).off).length < 2) node.off = true;
+        node.el.classList.toggle('off', node.off);
+      }
+      for (const edge of edges) {
+        const off = nodes.get(edge.from).off || nodes.get(edge.to).off || (edge.type !== 'mention' && hidden.has('facts'));
+        edge.line.classList.toggle('off', off);
+        if (edge.text) edge.text.classList.toggle('off', off);
+      }
+      if (picked && nodes.get(picked).off) pick(null);
+    }
+    function showAll() {
+      for (const button of toggles) button.setAttribute('aria-pressed', 'true');
+      filter();
+    }
+    for (const button of toggles) button.addEventListener('click', () => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') === 'false'));
+      filter();
+    });
+
+    // --- Pointing, picking and dragging. With a mouse, a node can be moved:
+    // what it is joined to follows part of the way, and what those are
+    // joined to a little. A finger only picks, so the page can scroll.
+    let drag = null;
+    let dragged = false;
+    const nodeOf = (event) => event.target.closest && event.target.closest('[data-node]');
+    svg.addEventListener('pointerover', (event) => {
+      const el = nodeOf(event);
+      if (el && !drag && event.pointerType !== 'touch') around(el.dataset.node);
+    });
+    svg.addEventListener('pointerout', (event) => { if (nodeOf(event) && !drag) settle(); });
+    svg.addEventListener('focusin', (event) => { const el = nodeOf(event); if (el) around(el.dataset.node); });
+    svg.addEventListener('focusout', settle);
+    svg.addEventListener('dragstart', (event) => event.preventDefault());
+
+    stage.addEventListener('pointerdown', (event) => {
+      dragged = false;
+      if (event.button) return;
+      const el = nodeOf(event);
+      const [x, y] = at(event);
+      if (el && event.pointerType !== 'touch') {
+        const id = el.dataset.node;
+        const pull = new Map([[id, 1]]);
+        for (const near of nodes.get(id).near) pull.set(near, 0.45);
+        for (const near of nodes.get(id).near) for (const far of nodes.get(near).near) if (!pull.has(far)) pull.set(far, 0.15);
+        drag = { x, y, pull, from: new Map([...pull.keys()].map((i) => [i, [nodes.get(i).px, nodes.get(i).py]])) };
+      } else if (zoom > 1) {
+        drag = { x, y, panX, panY };
+      }
+    });
+    window.addEventListener('pointermove', (event) => {
+      if (!drag) return;
+      const [x, y] = at(event);
+      const dx = x - drag.x, dy = y - drag.y;
+      if (!dragged && Math.hypot(dx, dy) < 4) return;   // a click with a shaky hand
+      dragged = true;
+      stage.classList.add('moving');
+      if (drag.pull) {
+        for (const [id, part] of drag.pull) {
+          const node = nodes.get(id), [fromX, fromY] = drag.from.get(id);
+          node.px = clamp(fromX + dx / zoom * part, 0, size[0]);
+          node.py = clamp(fromY + dy / zoom * part, 0, size[1]);
+        }
+        draw(drag.pull.keys());
+      } else {
+        panX = drag.panX + dx;
+        panY = drag.panY + dy;
+        show();
+      }
+    });
+    for (const end of ['pointerup', 'pointercancel']) window.addEventListener(end, () => {
+      drag = null;
+      stage.classList.remove('moving');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const el = nodeOf(event);
+      const to = event.target.closest('[data-pick]');
+      const button = event.target.closest('button');
+      if (el) {
+        event.preventDefault();
+        if (!dragged) pick(el.dataset.node === picked ? null : el.dataset.node);
+      } else if (to) {
+        event.preventDefault();
+        pick(to.dataset.pick, !panel.contains(to));
+      } else if (button && 'close' in button.dataset) {
+        const was = nodes.get(picked);
+        pick(null);
+        if (was) was.el.focus({ preventScroll: true });
+        settle();
+      } else if (button && button.dataset.path) {
+        pick(null);
+        showAll();
+        path = new Set(button.dataset.path.split(' '));
+        settle();
+        stage.scrollIntoView({ block: 'nearest' });
+      } else if (button && button.dataset.zoom) {
+        const way = button.dataset.zoom;
+        if (way === 'reset') { search.value = ''; found = null; pick(null); showAll(); lay(); }
+        else zoomTo(zoom * (way === 'in' ? 1.5 : 1 / 1.5));
+      } else if (stage.contains(event.target) && !dragged) {
+        pick(null);
+      }
+      dragged = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && (picked || path)) pick(null);
+    });
+
+    // --- Ready. A link to /graph.html#Q154770 opens with that picked.
+    document.getElementById('g-tools').hidden = false;
+    for (const button of document.querySelectorAll('[data-path]')) button.hidden = false;
+    stage.classList.add('scripted');
+    narrow.addEventListener('change', lay);
+    lay();
+    const open = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (nodes.has(id)) pick(id, true);
+    };
+    window.addEventListener('hashchange', open);
+    open();
+  })();
+</script>
+
+</body>
+</html>

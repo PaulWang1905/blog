@@ -11,6 +11,8 @@ import re
 import yaml
 from oxie import Site, SiteConfig
 
+from graph import build_graph_page, post_id
+
 config = SiteConfig(
     # source/, src/ and docs/ are the defaults; override them if you move things.
     collect_dirs={
@@ -233,9 +235,11 @@ if __name__ == "__main__":
     # For template.html; draw_mentions() fills the maps in
     site.env.globals["mention_maps"] = {}
     site.env.filters["mark_entities"] = mark_entities
+    site.env.filters["graph_id"] = post_id
     site.build()
     merge_mentions(site)
     draw_mentions(site)
+    build_graph_page(site)
     if config.feed:
         build_feed_page(site)
     build_table_page(site)
