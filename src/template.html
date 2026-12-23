@@ -1,6 +1,7 @@
 {# Layout for a single post or page (docs/post/*.html, docs/page/*.html).
    Context: meta_data, post_meta_data, title, author, summary, category,
-   date, last_modified, content, phrases, image, tags, link
+   date, last_modified, content, phrases, image, tags, link,
+   jsonld, linked_data_jsonld, full_link; and mention_maps, from build.py
 
    oxie renders with autoescape off, so every front-matter value is piped
    through `e` (or `urlencode`, inside an href): a stray " or < in a title,
@@ -28,6 +29,11 @@
    so this is true exactly when the post has maths in it. MathJax is ~1 MB,
    so posts without any skip it. #}
 {% set has_math = 'class="arithmatex"' in content %}
+
+{# What the post mentions, worked out by draw_mentions() in build.py: a list
+   of iri, words, kind, name, about and also (the other posts). Empty for a
+   post without linked data. #}
+{% set mentions = (mention_maps or {}).get(link) %}
 <!DOCTYPE html>
 <html lang="{{ page_lang | e }}" data-theme="paper">
 <head>
@@ -54,6 +60,21 @@
      they are handed a page URL rather than the feed URL itself. #}
   <link rel="alternate" type="application/rss+xml" title="{{ meta_data.title | e }}" href="/feed.xml">
   <link rel="alternate" type="application/ld+json" title="{{ meta_data.title | e }} — post metadata" href="/posts_metadata.jsonld">
+  {#- The post itself as a schema.org BlogPosting: its entry in
+     posts_metadata.jsonld. Not for pages such as About, which are not posts.
+     oxie has already escaped it for a script. #}
+  {%- if jsonld and category != 'Page' %}
+  <script type="application/ld+json">
+{{ jsonld }}
+  </script>
+  {%- endif %}
+  {#- What the post mentions and states, as JSON-LD, under the same @id. Only posts with a
+     LinkedData field have any; oxie has already escaped it for a script. #}
+  {%- if linked_data_jsonld %}
+  <script type="application/ld+json">
+{{ linked_data_jsonld }}
+  </script>
+  {%- endif %}
   <title>{{ title | e }} — {{ meta_data.title | e }}</title>
   <style>
     .highlight { position: relative; border-radius: 0.5rem; padding: 1rem; overflow-x: auto; margin: 1rem 0; }
@@ -159,9 +180,60 @@
 
   <div class="enter bg-sheet p-5 rounded-lg" style="--i: 2">
     <article class="prose prose-base max-w-none">
-      {{ content }}
+      {{ content | mark_entities(mentions) }}
     </article>
   </div>
+
+  {# The map of what the post mentions: the post on the left, a curve to each
+     thing, coloured by kind, and a line on to any other post that mentions
+     the same thing. Each row of the list draws its own curve, over the full
+     height of the list; the rows are all one height (styles.css), so the
+     middle of row i of n is at (i + 0.5) / n of it, however the text wraps.
+
+     The attributes (vocab, typeof, resource, property) are RDFa: the same
+     map for machines, with the names and kinds the JSON-LD above leaves
+     out, under the same address for the post. #}
+  {%- if mentions %}
+  {%- set kinds = {'person': ['People', 'Person'], 'work': ['Works', 'CreativeWork'], 'place': ['Places', 'Place'], 'idea': ['Ideas', 'DefinedTerm'], 'thing': ['Things', 'Thing'], none: ['Other', 'Thing']} %}
+  {%- set present = mentions | map(attribute='kind') | unique | list %}
+  <section class="ld enter" style="--i: 3" lang="en" aria-labelledby="ld-title" vocab="https://schema.org/" typeof="BlogPosting" resource="{{ full_link | e }}">
+    <h2 id="ld-title">Mentioned in this post</h2>
+    {%- if present | length > 1 %}
+    <ul class="ld-key" aria-label="Kinds">
+      {%- for kind in present %}
+      <li data-kind="{{ kind or 'other' }}">{{ kinds[kind][0] }} <span>{{ mentions | selectattr('kind', 'equalto', kind) | list | length }}</span></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <div class="ld-map">
+      <p class="ld-root"><span>This post</span></p>
+      <ol>
+        {%- for item in mentions %}
+        {%- set y = ((loop.index0 + 0.5) / mentions | length * 100) | round(2) %}
+        {%- set same = not item.name or item.name | lower == item.words | lower %}
+        <li data-kind="{{ item.kind or 'other' }}" property="mentions" typeof="{{ kinds[item.kind][1] }}" resource="{{ item.iri | e }}">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C50 50 50 {{ y }} 100 {{ y }}" vector-effect="non-scaling-stroke"/></svg>
+          <div class="ld-row">
+            <p>
+              <a href="{{ item.iri | e }}" lang="{{ page_lang | e }}"{% if same %} property="name"{% endif %}>{{ item.words | e }}</a>
+              {%- if not same %} <span property="name">{{ item.name | e }}</span>{% endif %}
+              {%- if item.about %}{{ ',' if not same }} <span property="description">{{ item.about | e }}</span>{% endif %}
+            </p>
+            {%- if item.also %}
+            <p class="ld-also"><span>also mentioned in
+              {%- for other in item.also %}
+              <a href="{{ other.link | urlencode }}" lang="{{ other.post_meta_data.Language | default('en', true) | e }}">{{ other.title | e }}</a>
+              {%- if not loop.last %}{{ ' and' if loop.revindex0 == 1 else ',' }}{% endif %}
+              {%- endfor %}</span></p>
+            {%- endif %}
+          </div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <p class="ld-note">Names and descriptions from <a href="https://www.wikidata.org">Wikidata</a>.</p>
+  </section>
+  {%- endif %}
 
 </div>
 

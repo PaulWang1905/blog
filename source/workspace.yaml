@@ -1,0 +1,14 @@
+# Shared names for linked data (oxie 0.6, through markdown-ld).
+# Guide: https://puyuwang.org/oxie/guide/linked-data/
+#
+# A post takes part when its front matter has a LinkedData field:
+#   LinkedData: {version: 1}
+# Then [Schoenberg](wd:Q154770) in the text links to that Wikidata entity and
+# records that the post mentions it. Find an entity's Q number by searching
+# https://www.wikidata.org.
+version: 1
+language: en
+prefixes:
+  # Wikidata's own entity IRIs are http://, so keep them that way: an https://
+  # one is a different name, and would not match other people's data.
+  wd: "http://www.wikidata.org/entity/"

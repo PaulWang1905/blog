@@ -36,7 +36,33 @@
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://blog.puyuwang.org/post/20260917-DailyPost.html"
-      }
+      },
+      "mentions": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q4885200"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q17637202"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q617418"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q15104802"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q30340"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q18845397"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q283233"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q1164682"
+        }
+      ]
     },
     {
       "@type": "BlogPosting",
@@ -70,7 +96,36 @@
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://blog.puyuwang.org/post/20260822-GarlicButterPrawns.html"
-      }
+      },
+      "mentions": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q34172"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q7504001"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q21546392"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q3215980"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q38859"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q65522500"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q68315046"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q3406628"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q41534"
+        }
+      ]
     },
     {
       "@type": "BlogPosting",
@@ -170,7 +225,15 @@
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://blog.puyuwang.org/post/20240724.html"
-      }
+      },
+      "mentions": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q1724007"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q184750"
+        }
+      ]
     },
     {
       "@type": "BlogPosting",
@@ -204,7 +267,18 @@
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://blog.puyuwang.org/post/20240720_Chinese_Coinage.html"
-      }
+      },
+      "mentions": [
+        {
+          "@id": "https://book.douban.com/subject/35724195/"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q4752816"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q631286"
+        }
+      ]
     },
     {
       "@type": "BlogPosting",
@@ -237,7 +311,15 @@
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://blog.puyuwang.org/post/reading202407.html"
-      }
+      },
+      "mentions": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q188903"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q477291"
+        }
+      ]
     },
     {
       "@type": "BlogPosting",
@@ -270,7 +352,57 @@
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://blog.puyuwang.org/post/LifeWriting.html"
-      }
+      },
+      "mentions": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q1541161"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q64734865"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q17148152"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q82925"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q334086"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q314210"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q1154748"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q7635294"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q220480"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q14981259"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q7091"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q154770"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q389624"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q23114"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q1357701"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q5071586"
+        }
+      ]
     },
     {
       "@type": "BlogPosting",
@@ -304,7 +436,18 @@
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://blog.puyuwang.org/post/2017.html"
-      }
+      },
+      "mentions": [
+        {
+          "@id": "http://www.wikidata.org/entity/Q154770"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q27607412"
+        },
+        {
+          "@id": "http://www.wikidata.org/entity/Q3029382"
+        }
+      ]
     }
   ]
 }

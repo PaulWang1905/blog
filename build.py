@@ -4,8 +4,11 @@ Run with:  python build.py
 Requires:  pip install -r requirements.txt  &&  npm install
 """
 import hashlib
+import html
+import json
 import re
 
+import yaml
 from oxie import Site, SiteConfig
 
 config = SiteConfig(
@@ -21,6 +24,14 @@ config = SiteConfig(
     # Compiles src/styles.css into docs/styles.css with Tailwind + daisyUI.
     # Set to None if you want to manage CSS yourself.
     css_build_command=("npm", "run", "build:css"),
+    # Linked data: a post with a LinkedData field in its front matter can link
+    # to entities such as wd:Q154770; prefixes are in source/workspace.yaml.
+    # Published as JSON-LD in each such page, and in posts_metadata.jsonld by
+    # merge_mentions() below. That is this site's one site-wide data file, so
+    # oxie's own (docs/linked-data/) are off; set linked_data_dir to
+    # "linked-data" to publish them, e.g. once posts state facts.
+    linked_data=True,
+    linked_data_dir=None,
 
     # --- Optional pages -------------------------------------------------
     # Both templates below live in src/ but are switched off, because this
@@ -87,6 +98,111 @@ def build_table_page(site):
     print(f"Table page written to {path} ({len(site.posts)} cards)")
 
 
+# --- Post-build: mentions in the posts metadata --------------------------
+# oxie writes docs/posts_metadata.jsonld from front matter alone. This adds
+# what each post's text refers to, the links such as [Schoenberg](wd:Q154770),
+# as schema.org `mentions` on that post's BlogPosting. A post without any is
+# left as it was.
+POSTS_METADATA = "posts_metadata.jsonld"
+
+
+def merge_mentions(site):
+    """Add each post's linked entities to docs/posts_metadata.jsonld."""
+    path = site.config.output_dir / POSTS_METADATA
+    data = json.loads(path.read_text(encoding="utf-8"))
+    mentions = {
+        post.full_link: [{"@id": triple.object} for triple in post.linked_data.graph.mentions]
+        for post in site.posts if post.linked_data
+    }
+    total = 0
+    for item in data["itemListElement"]:
+        if found := mentions.get(item["@id"]):
+            item["mentions"] = found
+            total += len(found)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"Mentions merged into {path} ({total} in {len(mentions)} posts)")
+
+
+# --- Post-build: the map of mentions -------------------------------------
+# Under each post that links to entities, template.html draws a map: the
+# post, a curve to each thing it mentions, and a line on to any other post
+# that mentions the same thing. source/entities.yaml says what each thing is.
+# A post's map needs every other post's mentions, so posts are rendered once
+# by Site.build(), then the ones with a map again here.
+ENTITIES_FILE = "entities.yaml"
+KINDS = ("person", "work", "place", "idea", "thing")
+LINK = re.compile(r'<a\b[^>]*?\bhref="([^"]*)"[^>]*>(.*?)</a>', re.S)
+
+
+def load_entities(site):
+    """source/entities.yaml, as {full IRI: {kind, name, about}}."""
+    path = site.config.source_dir / ENTITIES_FILE
+    if not path.exists():
+        return {}
+    expand = site.linked_data.workspace.namespaces.expand
+    entities = {}
+    for reference, entry in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).items():
+        if entry.get("kind") not in KINDS:
+            raise ValueError(f"{path}: {reference}: kind must be one of {', '.join(KINDS)}")
+        entities[expand(reference)] = entry
+    return entities
+
+
+def mark_entities(content, mentions):
+    """Give a post's entity links their kind, for the colour, and a tooltip.
+
+    Only attributes are added to the links; the post's text is left alone.
+    """
+    for item in mentions or ():
+        if item["kind"]:
+            title = ", ".join(filter(None, (item["name"], item["about"])))
+            link = f'href="{html.escape(item["iri"])}"'
+            content = content.replace(
+                link, f'{link} data-kind="{item["kind"]}" title="{html.escape(title)}"')
+    return content
+
+
+def draw_mentions(site):
+    """Render again, with its map, every post that mentions something."""
+    posts = [post for post in site.posts if post.linked_data and post.linked_data.graph.mentions]
+    if not posts:
+        return
+    entities = load_entities(site)
+    mentioned_by = {}
+    for post in posts:
+        for triple in post.linked_data.graph.mentions:
+            mentioned_by.setdefault(triple.object, []).append(post)
+
+    missing = set()
+    for post in posts:
+        # The post's own words for each thing, in the order they appear
+        words = {}
+        for iri, text in LINK.findall(post.content):
+            words.setdefault(html.unescape(iri), html.unescape(re.sub(r"<[^>]+>", "", text)))
+        mentions = []
+        for iri, text in words.items():
+            if post not in mentioned_by.get(iri, ()):
+                continue  # an ordinary link
+            entry = entities.get(iri, {})
+            if not entry:
+                missing.add(iri)
+            mentions.append({
+                "iri": iri,
+                "words": text,
+                "kind": entry.get("kind"),
+                "name": entry.get("name"),
+                "about": entry.get("about"),
+                "also": [other for other in mentioned_by[iri] if other is not post],
+            })
+        # Together by kind, so the curves run in bands of one colour
+        mentions.sort(key=lambda item: KINDS.index(item["kind"]) if item["kind"] else len(KINDS))
+        site.env.globals["mention_maps"][post.link] = mentions
+        post.render()
+    print(f"Mentions drawn in {len(posts)} posts")
+    for iri in sorted(missing):
+        print(f"  not in {ENTITIES_FILE}, shown in grey: {iri}")
+
+
 # --- Post-build: a version on the stylesheet ----------------------------
 # Every page links /styles.css. Browsers keep a copy of it for a while
 # (GitHub Pages allows 10 minutes), so just after a deploy a visitor can
@@ -114,7 +230,12 @@ def version_stylesheet(site):
 
 if __name__ == "__main__":
     site = Site(config)
+    # For template.html; draw_mentions() fills the maps in
+    site.env.globals["mention_maps"] = {}
+    site.env.filters["mark_entities"] = mark_entities
     site.build()
+    merge_mentions(site)
+    draw_mentions(site)
     if config.feed:
         build_feed_page(site)
     build_table_page(site)

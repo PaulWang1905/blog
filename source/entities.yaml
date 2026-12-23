@@ -1,0 +1,62 @@
+# What the things your posts link to are, for the map under each post
+# ("Mentioned in this post") and the coloured links in its text.
+#
+#   kind   person, work, place, idea or thing; picks the colour
+#   name   its usual name, shown when the post words it differently
+#   about  a few words on it
+#
+# Names and descriptions are Wikidata's, shortened. Something a post links to
+# that is not listed here still shows, in grey, in the post's own words; the
+# build prints which ones are missing. Prefixes are those in workspace.yaml.
+
+# People, real and fictional
+wd:Q154770: {kind: person, name: Arnold Schoenberg, about: "composer, 1874–1951"}
+wd:Q184750: {kind: person, name: Slavoj Žižek, about: "Slovenian philosopher, born 1949"}
+wd:Q188903: {kind: person, name: Mencius, about: "Confucian philosopher, 372–289 BC"}
+wd:Q477291: {kind: person, name: King Hui of Wei, about: "ruler of Wei, 369–319 BC"}
+wd:Q64734865: {kind: person, name: Yunte Huang, about: writer}
+wd:Q82925: {kind: person, name: Joseph Conrad, about: "Polish-British writer, 1857–1924"}
+wd:Q334086: {kind: person, name: Lin Yutang, about: "novelist and philosopher, 1895–1976"}
+wd:Q314210: {kind: person, name: Tao Yuanming, about: "poet, 365–427"}
+wd:Q1154748: {kind: person, name: Jin Shengtan, about: Chinese writer}
+wd:Q7635294: {kind: person, name: Sui Sin Far, about: "Canadian writer, 1865–1914"}
+wd:Q220480: {kind: person, name: Zora Neale Hurston, about: "novelist and folklorist, 1891–1960"}
+wd:Q7091: {kind: person, name: Évariste Galois, about: "mathematician, 1811–1832"}
+wd:Q23114: {kind: person, name: Lu Xun, about: "novelist and essayist, 1881–1936"}
+wd:Q5071586: {kind: person, name: Chang Apana, about: Chinese American police officer}
+wd:Q389624: {kind: person, name: Charlie Chan, about: fictional character}
+wd:Q1357701: {kind: person, name: Fu Manchu, about: villain of Sax Rohmer's novels}
+
+# Works
+wd:Q27607412: {kind: work, name: Harmonielehre, about: "book by Arnold Schoenberg, 1911"}
+wd:Q14981259: {kind: work, name: The Woman Warrior, about: "by Maxine Hong Kingston, 1976"}
+"https://book.douban.com/subject/35724195/": {kind: work, about: "book, on Douban"}
+
+# Places
+wd:Q30340: {kind: place, name: Zhengzhou, about: "capital of Henan, China"}
+wd:Q1541161: {kind: place, name: Lingnan University, about: university in Hong Kong}
+
+# Ideas and fields
+wd:Q3029382: {kind: idea, name: Consonance and dissonance, about: categories of sounds heard together}
+wd:Q4752816: {kind: idea, name: Ancient Chinese coinage, about: coins of ancient China}
+wd:Q631286: {kind: idea, name: Numismatics, about: "study of coins and paper money"}
+wd:Q1724007: {kind: idea, name: Kantianism, about: philosophy originating with Immanuel Kant}
+wd:Q17148152: {kind: idea, name: Life writing, about: recording of memories and experiences}
+
+# Things
+wd:Q4885200: {kind: thing, name: Windows Phone, about: mobile operating system by Microsoft}
+wd:Q18845397: {kind: thing, name: Windows 10 Mobile, about: mobile operating system by Microsoft}
+wd:Q17637202: {kind: thing, name: Nokia Lumia 635, about: smartphone}
+wd:Q15104802: {kind: thing, name: Nokia Lumia 1320, about: Windows Phone smartphone by Nokia}
+wd:Q617418: {kind: thing, name: Huawei Ascend W1, about: smartphone}
+wd:Q283233: {kind: thing, name: WeChat, about: "messaging, social media and payment app"}
+wd:Q1164682: {kind: thing, name: MixRadio, about: music streaming service}
+wd:Q34172: {kind: thing, name: Butter, about: dairy product}
+wd:Q7504001: {kind: thing, name: Shrimp and prawn, about: seafood}
+wd:Q21546392: {kind: thing, name: Garlic, about: culinary ingredient}
+wd:Q3215980: {kind: thing, name: Thyme, about: culinary and medicinal herb}
+wd:Q38859: {kind: thing, name: Basil, about: herb}
+wd:Q65522500: {kind: thing, name: Parsley, about: green leafy herb}
+wd:Q68315046: {kind: thing, name: Rosemary, about: culinary and medicinal herb}
+wd:Q3406628: {kind: thing, name: Onion, about: vegetable}
+wd:Q41534: {kind: thing, name: Starch, about: carbohydrate}

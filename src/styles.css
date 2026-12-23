@@ -1185,6 +1185,209 @@
 .cpage-empty { padding: 24px 0; color: color-mix(in srgb, var(--color-base-content) 66%, transparent); }
 
 /* ============================================================
+   The map of mentions (template.html, under a post)
+
+   A small drawing of the post's linked data: the post, a curve to
+   each thing it mentions, and a line on to other posts that
+   mention the same thing. Pointing at a row picks out its curve.
+
+   --ld-* are the kinds' colours (source/entities.yaml): the blue,
+   rust, green and ochre of the category colours, and a violet,
+   shifted until every pair can be told apart, with colour
+   blindness too, and each shows (3:1) on the page, in both themes.
+   They are for lines and dots only; text stays in the text colour.
+   The links in the post's text are underlined in the same colours.
+   ============================================================ */
+:root {
+  --ld-person: #2a4f96;
+  --ld-work: #912907;
+  --ld-place: #107c5a;
+  --ld-idea: #9567c5;
+  --ld-thing: #b28319;
+}
+
+[data-theme="dark"] {
+  --ld-person: #4c6eac;
+  --ld-work: #ed733f;
+  --ld-place: #53b08b;
+  --ld-idea: #b37dec;
+  --ld-thing: #8d6813;
+}
+
+[data-kind="person"] { --k: var(--ld-person); }
+[data-kind="work"] { --k: var(--ld-work); }
+[data-kind="place"] { --k: var(--ld-place); }
+[data-kind="idea"] { --k: var(--ld-idea); }
+[data-kind="thing"] { --k: var(--ld-thing); }
+[data-kind="other"] { --k: color-mix(in srgb, var(--color-base-content) 55%, transparent); }
+
+.prose a[data-kind] {
+  text-decoration-color: var(--k);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.ld {
+  --muted: color-mix(in srgb, var(--color-base-content) 66%, transparent);
+  margin-top: 48px;
+  padding: 0 20px;
+}
+
+.ld h2 {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+/* The kinds, with how many of each; only when there is more than one */
+.ld-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ld-key li { display: flex; align-items: center; gap: 7px; }
+.ld-key span { font-weight: 400; color: var(--muted); }
+
+.ld-key li::before,
+.ld-map ol > li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--k);
+}
+
+.ld-map {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  margin-top: 18px;
+}
+
+/* The post: a dot in the middle of the left edge, where every curve starts */
+.ld-root {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ld-root::after {
+  content: "";
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  margin-right: -7px;
+  border-radius: 50%;
+  background: var(--color-base-content);
+}
+
+/* Rows of one height, so the curves meet them in the middle. The rows must
+   not be positioned: each row's curve is placed against the whole list. */
+.ld-map ol {
+  --fan: clamp(44px, 14vw, 160px);
+  position: relative;
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.ld-map ol > li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 5px 0 5px var(--fan);
+}
+
+.ld-map svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--fan);
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.ld-map path {
+  fill: none;
+  stroke: var(--k);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  transition: stroke-width 0.2s;
+}
+
+.ld-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.ld-row a { font-weight: 600; color: var(--color-base-content); }
+.ld-row a:hover { text-decoration: underline 2px var(--k); text-underline-offset: 4px; }
+
+/* On to other posts: the line goes on to a ring, then "also mentioned in"
+   and their titles */
+.ld-also { display: flex; align-items: center; gap: 6px; min-width: 0; }
+
+.ld-also::before {
+  content: "";
+  flex: none;
+  width: clamp(24px, 6vw, 72px);
+  height: 2px;
+  background: var(--k);
+}
+
+.ld-also::after {
+  content: "";
+  flex: none;
+  order: -1;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--k);
+  border-radius: 50%;
+}
+
+.ld-also::before { order: -2; margin-right: -6px; }
+
+/* Pointing at a row (or tabbing to it) picks its curve out of the fan */
+.ld-map ol:is(:hover, :focus-within) > li:not(:hover, :focus-within) svg { opacity: 0.2; }
+.ld-map li:is(:hover, :focus-within) path { stroke-width: 4px; }
+
+.ld-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.ld-note a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Phones: only the dot for the post, and the line to another post goes
+   under the words */
+@media (max-width: 700px) {
+  .ld { padding: 0; }
+  .ld-root span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ld-root { gap: 0; }
+  .ld-row { flex-wrap: wrap; gap: 0 10px; }
+  .ld-row > p:first-of-type { flex: 1; }
+  .ld-also { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-map svg,
+  .ld-map path { transition: none; }
+}
+
+/* ============================================================
    CV timeline (About page)
 
    Plain CSS on top of daisyUI's theme variables. Kept out of

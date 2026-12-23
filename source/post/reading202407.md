@@ -5,10 +5,11 @@ Authors: Puyu Wang
 Date:    2024-07-20
 Category: Notes
 Tags: [Reading]
+LinkedData: {version: 1}
 ---
 ## 梁惠王上
 
-孟子見梁惠王。王曰：「叟不遠千里而來，亦將有以利吾國乎？」  
+[孟子](wd:Q188903)見[梁惠王](wd:Q477291)。王曰：「叟不遠千里而來，亦將有以利吾國乎？」  
 
 <blockquote>
 
